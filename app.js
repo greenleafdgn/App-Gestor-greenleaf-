@@ -38,7 +38,9 @@ function ordenadas(){
   return a}
 
 // Grupos: cada app está en uno o en ninguno. Los propuestos se guardan con «#» y cambian con el idioma; los demás, con su nombre.
-const PROPUESTOS=['#familia','#noticias','#juegos','#compras','#salud'];
+const PROPUESTOS=['#compras','#salud'];
+// Un propuesto que ya no existe deja la app sin grupo
+D.apps.forEach(a=>{if(a.grupo?.[0]==='#'&&!PROPUESTOS.includes(a.grupo))a.grupo=''});
 const nomGrupo=g=>g[0]==='#'?T('g_'+g.slice(1)):g;
 const usados=()=>[...new Set(D.apps.map(a=>a.grupo).filter(Boolean))].sort((x,y)=>nomGrupo(x).localeCompare(nomGrupo(y),I18N.idioma));
 const todosGrupos=()=>[...PROPUESTOS,...usados().filter(g=>!PROPUESTOS.includes(g))];
