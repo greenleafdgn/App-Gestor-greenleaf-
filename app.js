@@ -108,7 +108,7 @@ function pinta(){
   $('tira').replaceChildren(...accesos().map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}),
     el('button',{class:'nuevo',type:'button','aria-label':T('accPon'),onclick:eligeAccesos},el('span',{class:'cubo',html:dib('mas')}),el('span',{class:'nom'},T('accNuevo'))));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>
-    el('button',{class:'ficha',type:'button','data-filtro':f,'data-id':g,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();verFicha(true)}},n)),
+    el('button',{class:'ficha',type:'button','data-filtro':f,'data-id':g,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();verFicha(true)}},el('span',{},n))),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
   bordes();
   const cuadros=D.vista==='cuadros';
