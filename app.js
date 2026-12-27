@@ -89,7 +89,11 @@ menu.addEventListener('keydown',e=>{
 
 // Filas de acceso rápido y de grupos: se deslizan hacia los lados y se difuminan por donde hay más
 const FILAS=[$('tira'),$('fichas')];
-function bordes(){for(const f of FILAS){const x=f.scrollLeft;f.classList.toggle('izq',x>4);f.classList.toggle('der',x<f.scrollWidth-f.clientWidth-4)}}
+function bordes(){for(const f of FILAS){const x=f.scrollLeft;f.classList.toggle('izq',x>4);f.classList.toggle('der',x<f.scrollWidth-f.clientWidth-4)}
+  // Puntos bajo el acceso rápido: por qué parte de la fila se va
+  const t=$('tira'),p=$('paginas'),n=Math.ceil(t.children.length/4),max=t.scrollWidth-t.clientWidth,va=max>4?Math.round(t.scrollLeft/max*(n-1)):0;
+  if(p.children.length!==(n>1?n:0))p.replaceChildren(...Array.from({length:n>1?n:0},()=>el('i')));
+  [...p.children].forEach((e,i)=>e.classList.toggle('va',i===va))}
 function verFicha(foco){
   const f=$('fichas'),b=[...f.children].find(b=>b.dataset.filtro===filtro);if(!b)return;if(foco)b.focus({preventScroll:true});
   f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}

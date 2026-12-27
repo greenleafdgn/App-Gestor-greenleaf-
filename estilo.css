@@ -51,7 +51,7 @@ input::placeholder{color:#5c6874;opacity:1}
 /* Grupos y acceso rápido: en una fila que se desliza hacia los lados, tantos como se quiera */
 :is(.fichas,.tira){position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;--i:0px;--d:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--i),#000 calc(100% - var(--d)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--i),#000 calc(100% - var(--d)),transparent)}
 :is(.fichas,.tira)::-webkit-scrollbar{display:none}
-.fichas.izq{--i:36px}.fichas.der{--d:36px}.tira.izq{--i:16px}.tira.der{--d:16px}
+.fichas.izq{--i:36px}.fichas.der{--d:36px}
 .fichas{gap:10px;margin:-6px -16px;padding:6px 16px}
 .ficha{flex:none;white-space:nowrap;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-height:52px;padding:6px 15px;border-radius:999px;border:1px solid #7f8d9b;background:var(--papel);font-weight:700}
 .ficha.nueva{display:flex;align-items:center;gap:6px;color:#fff;border-color:#fff;border-style:dashed;background:none}
@@ -72,15 +72,20 @@ input::placeholder{color:#5c6874;opacity:1}
 .cubo{--c:#1c4f9c;position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:11px;color:#fff;font-weight:700;font-size:29px;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.5);
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),linear-gradient(150deg,rgba(255,255,255,.38),transparent 42%,rgba(0,0,0,.28)),var(--c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 3px rgba(0,0,0,.3),0 3px 6px rgba(31,41,51,.35)}
-.tira{gap:12px;margin:0 -16px;padding:10px 16px 14px}
-/* Tres casillas justas; si hay más, asoma la cuarta para que se vea que sigue */
-.tira:has(>:nth-child(4))>*{width:max(110px,calc((100% - 36px)/3.35))}
-.tira>*{width:max(110px,calc((100% - 24px)/3));flex:none;display:flex;flex-direction:column;align-items:center;padding:14px 8px 10px;border-radius:20px;text-decoration:none;font-weight:700;font-size:18px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
-.tira .nom{margin:auto 0;padding:9px 0 2px}
-.tira .cubo{width:66px;height:66px;font-size:35px;border-radius:14px}
+/* Acceso rápido: hasta cuatro casillas enteras, repartidas en el ancho de la pantalla; si hay más, se pasa a las siguientes */
+#acceso{container-type:inline-size}
+.tira{gap:8px;justify-content:safe center;margin:0 -7px;padding:10px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
+.moviendo .tira{scroll-snap-type:none}
+.tira>*{flex:1 0 calc((100% - 24px)/4);min-width:0;max-width:calc((100% - 16px)/3);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:12px 2px 9px;border-radius:18px;text-decoration:none;font-weight:700;font-size:clamp(13px,4.2cqw,17px);line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.tira .nom{max-width:100%;margin:auto 0;padding:8px 0 2px}
+.tira .cubo{width:min(16cqw,66px);height:min(16cqw,66px);font-size:min(8.6cqw,35px);border-radius:14px}
+#paginas{display:flex;justify-content:center;gap:9px;margin:-4px 0 6px}
+#paginas:empty{display:none}
+#paginas i{width:9px;height:9px;border-radius:50%;border:1px solid #fff}
+#paginas .va{background:#fff}
 .tira .nuevo{color:#fff;border:1px dashed #fff;background:none}
 .nuevo .cubo{background:none;box-shadow:none}
-.nuevo svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.nuevo svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
 ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 #lista{gap:14px}
