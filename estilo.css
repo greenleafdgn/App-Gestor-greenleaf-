@@ -72,13 +72,14 @@ input::placeholder{color:#5c6874;opacity:1}
 .cubo{--c:#1c4f9c;position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:11px;color:#fff;font-weight:700;font-size:29px;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.5);
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),linear-gradient(150deg,rgba(255,255,255,.38),transparent 42%,rgba(0,0,0,.28)),var(--c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 3px rgba(0,0,0,.3),0 3px 6px rgba(31,41,51,.35)}
-/* Acceso rápido: hasta cuatro casillas enteras, repartidas en el ancho de la pantalla; si hay más, se pasa a las siguientes */
+/* Acceso rápido: casillas cuadradas y pequeñas, cuatro enteras en el ancho de la pantalla; si hay más, se pasa a las siguientes.
+   --l es el lado de cada casilla */
 #acceso{container-type:inline-size}
-.tira{gap:8px;justify-content:safe center;margin:0 -7px;padding:10px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
+.tira{--l:calc((100cqw - 24px)/4);gap:8px;justify-content:safe center;margin:0 -7px;padding:8px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
 .moviendo .tira{scroll-snap-type:none}
-.tira>*{flex:1 0 calc((100% - 24px)/4);min-width:0;max-width:calc((100% - 16px)/3);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:12px 2px 9px;border-radius:18px;text-decoration:none;font-weight:700;font-size:clamp(13px,4.2cqw,17px);line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}
-.tira .nom{max-width:100%;margin:auto 0;padding:8px 0 2px}
-.tira .cubo{width:min(16cqw,66px);height:min(16cqw,66px);font-size:min(8.6cqw,35px);border-radius:14px}
+.tira>*{flex:none;width:var(--l);height:var(--l);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:calc(var(--l)*.07) 2px calc(var(--l)*.05);border-radius:16px;text-decoration:none;font-weight:700;font-size:clamp(12.5px,calc(var(--l)*.17),15.5px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.tira .nom{max-width:100%;margin:auto 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tira .cubo{width:calc(var(--l)*.47);height:calc(var(--l)*.47);font-size:calc(var(--l)*.26);border-radius:calc(var(--l)*.11)}
 #paginas{display:flex;justify-content:center;gap:9px;margin:-4px 0 6px}
 #paginas:empty{display:none}
 #paginas i{width:9px;height:9px;border-radius:50%;border:1px solid #fff}
