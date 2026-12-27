@@ -9,6 +9,7 @@ const PATRON={
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
   paleta:'<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.100-.5-1.500.3-2.600 1.900-2.600H18a2.900 2.900 0 0 0 2.900-3C20.900 7.300 16.900 3.500 12 3.500Z"/><path d="M7.500 12v.01M9.800 8v.01M14.500 7.800v.01" stroke-width="3.2"/>',
   letra:'<path d="M4 19.500 10.800 4.500h2.400L20 19.500M7.300 14h9.400"/>',
+  mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>',
   info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
   micro:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
@@ -221,18 +222,22 @@ function caracteristicas(a){
         el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
     bot('volver','',()=>opciones(a)))}
 
-function ajustes(foco){
+function ajustes(){
   // La «i» de arriba enseña u oculta qué es Gestal
   const ins=el('button',{type:'button'}),que=el('p',{class:'nota',id:'queEs'},T('queEs')),i=el('button',{class:'red',type:'button','aria-label':T('info'),'aria-controls':'queEs',html:dib('info'),onclick(){ve(que.hidden)}});
-  const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(!!foco&&$('queEs')?.hidden===false);
+  const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(false);
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),el('h2',{},T('idioma')),
-    el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idioma')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
-      return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);ajustes(true);hoja.scrollTop=y}},
-        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
-  $('hojaT').after(i);
-  if(foco)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
+  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),bot('idiomas','',idiomas,'mundo'));
+  $('hojaT').after(i)}
+
+// Al tocar un idioma cambia toda la app, también esta ventana
+function idiomas(foco){
+  abreHoja(T('idiomas'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idiomas')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
+      return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);idiomas(true);hoja.scrollTop=y}},
+        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),
+    bot('listo','azul',()=>hoja.close()));
+  if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // Lo que cada persona puede cambiar a su gusto
 function personalizar(){abreHoja(T('personalizar'),bot('colores','',colores,'paleta'),bot('letras','',letras,'letra'))}
