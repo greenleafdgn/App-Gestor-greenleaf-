@@ -17,30 +17,30 @@ const dentroDeApp=!instalada()&&[DENTRO.test(ua),android&&/; wv\)/.test(ua),ios&
 const chrome=android&&/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|; wv\)/.test(ua);
 const INTENT='intent://'+WEB+'/?instalar=1#Intent;scheme=https;package=com.android.chrome;end';
 
-const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#1f2933;text-align:center;
-  font:700 21px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6)}
+const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;text-align:center;
+  font:700 21px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--fondo)}
 #insV.show{display:flex}
 #insV .den{margin:auto;width:100%;max-width:1060px;padding:max(22px,env(safe-area-inset-top)) 20px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px}
 #insV h2{margin:0;font-size:clamp(27px,4.6vmin,38px);line-height:1.15;text-wrap:balance;outline:0}
 #insV p:not(.credit){margin:0;max-width:34em;text-wrap:balance}
 #insV ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-#insV li{position:relative;border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
+#insV li{position:relative;color:#1f2933;border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
 #insV li svg{width:100%;max-width:215px;height:auto;flex:none}
 #insV li small{display:block;margin-top:6px;font-size:18px;font-weight:400;color:#46525e}
 #insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1c3f7c;color:#fff;font-size:24px;line-height:1}
 @media(max-width:700px){#insV ol{grid-template-columns:1fr}}
 @media(orientation:portrait) and (min-width:560px){#insV ol{grid-template-columns:1fr}#insV li{flex-direction:row;text-align:left;padding:14px 20px 14px 64px;gap:24px}#insV li svg{width:230px}}
 #insV .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-#insV .dir{font-size:24px;color:#1c3f7c;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+#insV .dir{font-size:24px;color:#fff;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 #insV .fin{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
 #insV .fin img{width:62px;height:62px;border-radius:15px;box-shadow:0 2px 6px rgba(31,41,51,.35);flex:none}
 #insV .ok:empty{display:none}
 .insB{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 26px;border-radius:999px;cursor:pointer;text-decoration:none;
   font:700 21px/1.15 "Atkinson Hyperlegible",system-ui,sans-serif;color:#1f2933;border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
   box-shadow:0 2px 6px rgba(31,41,51,.25),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
-.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:#fff;border-color:#122c5a;background:linear-gradient(#2f62b0,#1c3f7c);box-shadow:0 4px 12px rgba(28,63,124,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:#fff;border-color:#dbe6f3;background:linear-gradient(#2f62b0,#1c3f7c);box-shadow:0 4px 12px rgba(28,63,124,.45),inset 0 1px 0 rgba(255,255,255,.45)}
 .insB:active{transform:scale(.97)}
-.insB:focus-visible{outline:4px solid #c77700;outline-offset:4px}
+.insB:focus-visible{outline:4px solid #ffc94d;outline-offset:4px}
 .insB[hidden]{display:none}
 .insB[aria-pressed=false]{opacity:.6}
 .insB svg{width:28px;height:28px;flex:none}`;

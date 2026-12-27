@@ -1,10 +1,13 @@
-:root{color-scheme:light;--tinta:#1f2933;--gris:#46525e;--azul:#1c3f7c;--borde:#aeb9c5;--papel:#f8fafb;--oro:#c77700}
+:root{color-scheme:light;--fondo:linear-gradient(160deg,#577ba9,#42648f 55%,#2b4872);--foco:#ffc94d;--tinta:#1f2933;--gris:#46525e;--azul:#1c3f7c;--borde:#aeb9c5;--papel:#f8fafb;--oro:#c77700}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;color:var(--tinta);font:400 20px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:#b4c9e2;-webkit-tap-highlight-color:transparent}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6)}
-button,input,select{font:inherit;color:inherit}
+body{margin:0;min-height:100dvh;color:var(--tinta);font:400 20px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:#42648f;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fondo)}
+button,input,select{font:inherit;color:var(--tinta)}
 button{cursor:pointer}
-:focus-visible{outline:4px solid var(--oro);outline-offset:2px}
+:focus-visible{outline:4px solid var(--foco);outline-offset:2px}
+:is(.cab,.vacio,#lista) :focus-visible{outline-color:var(--oro)}
+/* Lo que va escrito directamente sobre el fondo, en blanco */
+:is(#acceso,.orden,.arriba,.cuerpo) h2,.tira a,.cuerpo :is(p,label,legend){color:#fff}
 [hidden]{display:none!important}
 .col{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column}
 main{display:flex;flex-direction:column;gap:16px;margin-top:14px}
@@ -30,7 +33,7 @@ h1{margin:0;font-size:68px;line-height:1.05}
 .red svg{width:28px;height:28px}
 .bot{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 24px;border-radius:999px;border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);box-shadow:0 2px 6px rgba(31,41,51,.22);font-weight:700;font-size:21px;line-height:1.15;text-decoration:none;color:inherit}
 .bot svg{width:26px;height:26px;stroke-width:2.8;flex:none}
-.bot.azul{color:#fff;border-color:#122c5a;background:linear-gradient(#2f62b0,#1c3f7c)}
+.bot.azul{color:#fff;border-color:#dbe6f3;background:linear-gradient(#2f62b0,#1c3f7c)}
 .bot.rojo{color:#9b1c1c;border-color:#9b1c1c}
 :is(.red,.bot,.ficha):active{transform:scale(.97)}
 
@@ -41,9 +44,9 @@ input,select{min-height:58px;width:100%;padding:8px 18px;border-radius:18px;bord
 input::placeholder{color:#5c6874;opacity:1}
 .fichas{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
 .ficha{min-height:52px;max-width:100%;overflow-wrap:anywhere;padding:6px 15px;border-radius:999px;border:1px solid #7f8d9b;background:var(--papel);font-weight:700}
-.ficha.nueva{display:flex;align-items:center;gap:6px;border-style:dashed;background:none}
+.ficha.nueva{display:flex;align-items:center;gap:6px;color:#fff;border-color:#fff;border-style:dashed;background:none}
 .ficha.nueva svg{width:22px;height:22px}
-.ficha[aria-pressed=true]{color:#fff;background:var(--azul);border-color:var(--azul)}
+.ficha[aria-pressed=true]{color:#fff;background:var(--azul);border-color:#fff}
 .orden{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .orden h2{white-space:nowrap;margin-right:auto}
 .orden select{width:auto;min-width:0;min-height:50px;padding:6px 10px;font-size:18px}
@@ -53,7 +56,7 @@ input::placeholder{color:#5c6874;opacity:1}
   background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),linear-gradient(150deg,rgba(255,255,255,.38),transparent 42%,rgba(0,0,0,.28)),var(--c);
   box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 3px rgba(0,0,0,.3),0 3px 6px rgba(31,41,51,.35)}
 .tira{display:flex;gap:12px;overflow-x:auto;padding:10px 2px 8px;scrollbar-width:none}
-.tira a{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;color:inherit;text-decoration:none;font-size:18px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.tira a{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;font-size:18px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
 .tira .cubo{width:68px;height:68px;font-size:36px;border-radius:14px}
 
 ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -78,15 +81,17 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .vacio .bot{margin:16px auto 0}
 
 footer{margin-top:auto;padding-top:26px}
-.credit{margin:0;padding-bottom:14px;text-align:center;color:#4C7A0E;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 7px #fff,0 0 10px rgba(255,255,255,.9);font-weight:700;font-size:.85rem;line-height:1.15}
+.credit{margin:0;padding-bottom:14px;text-align:center;color:#4C7A0E;font-weight:700;font-size:.85rem;line-height:1.15}
 .credit .lk{display:inline-flex;align-items:center;gap:7px}
 .credit .lgo{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.credit small{display:block;font-size:11px;font-weight:400;color:#46525e}
+/* El verde de la marca es oscuro: sobre este fondo va perfilado en blanco */
+.credit .lk span{-webkit-text-stroke:4px #fff;paint-order:stroke fill;stroke-linejoin:round;letter-spacing:.02em}
+.credit small{display:block;margin-top:3px;font-size:11px;font-weight:400;color:#d3dbe4}
 
 /* Abajo del todo, siempre a la vista: «Añadir apps» y el pie. La lista pasa por detrás de una franja con el mismo fondo de la pantalla */
 html{overflow-x:hidden}
 .abajo{--alto:calc(132px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5;margin-top:auto;padding-top:22px;display:flex;flex-direction:column}
-.abajo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);bottom:-3px;width:100vw;height:calc(100vh + 3px);height:calc(100dvh + 3px);pointer-events:none;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6);
+.abajo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);bottom:-3px;width:100vw;height:calc(100vh + 3px);height:calc(100dvh + 3px);pointer-events:none;background:var(--fondo);
   -webkit-mask-image:linear-gradient(to top,#000 calc(var(--alto)),transparent calc(var(--alto) + 18px));mask-image:linear-gradient(to top,#000 calc(var(--alto)),transparent calc(var(--alto) + 18px))}
 .abajo footer{padding-top:14px;padding-bottom:env(safe-area-inset-bottom)}
 .col:has(>.abajo){padding-bottom:0}
@@ -96,14 +101,14 @@ main{padding-bottom:6px}
 @media(max-height:560px){.abajo{position:static}.abajo::before{display:none}#aviso{bottom:max(20px,env(safe-area-inset-bottom))}}
 
 /* Pantallas que se abren encima: añadir, opciones, ajustes y voz */
-dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6);overscroll-behavior:contain}
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:var(--fondo);overscroll-behavior:contain}
 .arriba{display:flex;align-items:center;gap:12px}
 .arriba h2{flex:1;font-size:27px;outline:0;overflow-wrap:anywhere}
 .cuerpo{display:flex;flex-direction:column;gap:14px;margin-top:16px}
 .cuerpo p{margin:0}
 .cuerpo label{font-weight:700}
 .cuerpo label input{margin-top:6px;font-weight:400}
-.error{color:#9b1c1c;font-weight:700}
+.error{color:#ffdcd6;font-weight:700}
 .error:empty{display:none}
 .catalogo button{width:100%;min-height:70px;display:flex;align-items:center;gap:14px;padding:8px 14px 8px 8px;border-radius:18px;border:1px solid var(--borde);background:var(--papel);font-weight:700;font-size:21px;text-align:left}
 .catalogo button>span:nth-child(2){flex:1}
@@ -115,8 +120,8 @@ legend{padding:0;font-weight:700}
 .colores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;justify-items:center}
 .colores label{position:relative;cursor:pointer}
 .colores input{position:absolute;opacity:0;inset:0;min-height:0;margin:0}
-.colores input:checked+.cubo{outline:4px solid var(--tinta);outline-offset:3px}
-.colores input:focus-visible+.cubo{outline:4px solid var(--oro);outline-offset:3px}
+.colores input:checked+.cubo{outline:4px solid #fff;outline-offset:3px}
+.colores input:focus-visible+.cubo{outline:4px solid var(--foco);outline-offset:3px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dos .bot{padding:8px 10px;font-size:19px}
 .grande{align-self:center}
