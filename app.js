@@ -85,7 +85,7 @@ function pinta(){
   const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
   $('conApps').hidden=!hay;
   $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
-  $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),el('small',{},T('abrir')))));
+  $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{class:'nom'},a.nombre))));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...usados().map(g=>['g:'+g,nomGrupo(g)])].map(([f,n])=>
     el('button',{class:'ficha',type:'button','data-filtro':f,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();[...$('fichas').children].find(b=>b.dataset.filtro===f)?.focus({preventScroll:true})}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
@@ -93,8 +93,7 @@ function pinta(){
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
-  $('lista').replaceChildren(...ver.map(a=>el('li',{},cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null,
-    enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros?el('span',{class:'abre'},T('abrir')):null),
+  $('lista').replaceChildren(...ver.map(a=>el('li',{},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){a.fav=!a.fav;guarda();pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
