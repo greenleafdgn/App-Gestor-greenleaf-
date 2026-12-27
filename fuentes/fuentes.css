@@ -1,0 +1,4 @@
+/* Letras guardadas en la propia web: Caveat Brush (título y versión) y Atkinson Hyperlegible (textos). Licencia OFL. */
+@font-face{font-family:"Caveat Brush";font-weight:400;font-display:swap;src:url(CaveatBrush-latin.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(AtkinsonHyperlegible-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(AtkinsonHyperlegible-700-latin.woff2) format("woff2")}
