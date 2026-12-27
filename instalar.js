@@ -17,28 +17,28 @@ const dentroDeApp=!instalada()&&[DENTRO.test(ua),android&&/; wv\)/.test(ua),ios&
 const chrome=android&&/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|; wv\)/.test(ua);
 const INTENT='intent://'+WEB+'/?instalar=1#Intent;scheme=https;package=com.android.chrome;end';
 
-const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#fff;text-align:center;
+const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--sobre);text-align:center;
   font:700 21px/1.35 "Lora",Georgia,serif;background:var(--fondo)}
 #insV.show{display:flex}
 #insV .den{margin:auto;width:100%;max-width:1060px;padding:max(22px,env(safe-area-inset-top)) 20px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px}
 #insV h2{margin:0;font-size:clamp(27px,4.6vmin,38px);line-height:1.15;text-wrap:balance;outline:0}
 #insV p:not(.credit){margin:0;max-width:34em;text-wrap:balance}
 #insV ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-#insV li{position:relative;color:#1f2933;border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
+#insV li{position:relative;color:var(--tinta);border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
 #insV li svg{width:100%;max-width:215px;height:auto;flex:none}
-#insV li small{display:block;margin-top:6px;font-size:18px;font-weight:500;color:#46525e}
-#insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1c3f7c;color:#fff;font-size:24px;line-height:1}
+#insV li small{display:block;margin-top:6px;font-size:18px;font-weight:500;color:var(--gris)}
+#insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--enazul);font-size:24px;line-height:1}
 @media(max-width:700px){#insV ol{grid-template-columns:1fr}}
 @media(orientation:portrait) and (min-width:560px){#insV ol{grid-template-columns:1fr}#insV li{flex-direction:row;text-align:left;padding:14px 20px 14px 64px;gap:24px}#insV li svg{width:230px}}
 #insV .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-#insV .dir{font-size:24px;color:#fff;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+#insV .dir{font-size:24px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 #insV .fin{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
 #insV .fin img{width:62px;height:62px;border-radius:15px;box-shadow:0 2px 6px rgba(31,41,51,.35);flex:none}
 #insV .ok:empty{display:none}
 .insB{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 26px;border-radius:999px;cursor:pointer;text-decoration:none;
-  font:700 21px/1.15 "Lora",Georgia,serif;color:#1f2933;border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
+  font:700 21px/1.15 "Lora",Georgia,serif;color:var(--tinta);border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
   box-shadow:0 2px 6px rgba(31,41,51,.25),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
-.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:#fff;border-color:#dbe6f3;background:linear-gradient(#2f62b0,#1c3f7c);box-shadow:0 4px 12px rgba(28,63,124,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:var(--enazul);border-color:#dbe6f3;background:linear-gradient(var(--azul1),var(--azul));box-shadow:0 4px 12px rgba(31,41,51,.4),inset 0 1px 0 rgba(255,255,255,.45)}
 .insB:active{transform:scale(.97)}
 .insB:focus-visible{outline:4px solid #ffc94d;outline-offset:4px}
 .insB[hidden]{display:none}
@@ -117,7 +117,7 @@ addEventListener('beforeinstallprompt',e=>{if(!android)return;e.preventDefault()
 addEventListener('appinstalled',()=>{oferta=null;cierra();botones.forEach(b=>b.hidden=true)});
 I18N.alCambiar(()=>{ponBotones();if(V&&V.classList.contains('show'))pinta()});
 window.INSTALAR={
-  boton(b){b.classList.add('insB','gr');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14M7.5 10l4.5 4.5L16.5 10M4.5 17v3.5h15V17"/></svg><span></span>';
+  boton(b){b.classList.add('insB','gr');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14M7.5 10l4.5 4.5L16.5 10M4.5 17v3.5h15V17"/></svg><span></span>';
     botones.push(b);ponBotones();
     b.addEventListener('click',e=>{e.stopPropagation();if(dentroDeApp)abre('app');else if(android&&oferta)instala();else abre(android?'android':ios?'ipad':'pc')})},
   // Al entrar: dentro de otra app sale el aviso (una vez por visita). La dirección lleva ?instalar=1 para que, al abrirla

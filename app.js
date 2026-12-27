@@ -7,6 +7,7 @@ const PATRON={
   puntos:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="4"/>', estrella:'<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9L6.700 19.900l1.1-6L3.400 9.800l6-.8z"/>',
   cuadros:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
+  paleta:'<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.100-.5-1.500.3-2.600 1.900-2.600H18a2.900 2.900 0 0 0 2.900-3C20.900 7.300 16.900 3.500 12 3.500Z"/><path d="M7.500 12v.01M9.800 8v.01M14.500 7.800v.01" stroke-width="3.2"/>',
   info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
   micro:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
@@ -225,12 +226,26 @@ function ajustes(foco){
   const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(!!foco&&$('queEs')?.hidden===false);
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),que,ins,el('h2',{},T('idioma')),
+  abreHoja(T('ajustes'),que,ins,bot('colores','',colores,'paleta'),el('h2',{},T('idioma')),
     el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idioma')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);ajustes(true);hoja.scrollTop=y}},
         el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   $('hojaT').after(i);
   if(foco)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
+
+// Colores de fondo, botones y texto: se ven al momento; colores.js los guarda y cuida que se lea bien
+function colores(){
+  const ejemplo=document.querySelector('.saludo').cloneNode(true);ejemplo.setAttribute('aria-hidden','true');ejemplo.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  const parte=p=>{
+    const lista=COLOR.lista[p],ya=COLOR.elegido(p),suyo=!lista.some(c=>c[1]===ya),letra=p==='texto'?'A':'';
+    const otro=el('input',{type:'color',value:ya,class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});
+    const pinta=c=>cubo.style.background=c;if(suyo)pinta(ya);
+    const radios=lista.map(([n,c])=>{const r=el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';COLOR.pon(p,c)}});
+      return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c},letra))});
+    otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value)});
+    return el('fieldset',{},el('legend',{},T('co_'+p)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)))};
+  abreHoja(T('colores'),ejemplo,...['fondo','botones','texto'].map(parte),el('p',{style:'font-size:18px'},T('co_nota')),
+    bot('listo','azul',()=>hoja.close()),bot('co_serie','',()=>{COLOR.deSerie();colores()}))}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
 const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor abra inicie lanca o os as aplicacao aplicativo ouvre ouvrir ouvrez lancer demarre demarrer l le les application appli s il te vous plait'.split(' '));

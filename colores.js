@@ -1,0 +1,45 @@
+// COLORES que elige cada persona (Ajustes > Colores): fondo, botones y texto. Se guardan en su dispositivo.
+// Va en <head> para que la pantalla ya salga con ellos. Sin elegir nada, valen los de estilo.css.
+// De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
+(function(){
+const CLAVE='gestal-tema',PARTES=['fondo','botones','texto'],BLANCO='#ffffff',NEGRO='#000000',TINTA='#1f2933';
+const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#2f62b0','#1c3f7c']};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mezcla=(a,b,n)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*n).toString(16).padStart(2,'0')).join('')};
+const luz=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const contraste=(a,b)=>{const [x,y]=[luz(a),luz(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const peor=(c,tonos)=>Math.min(...tonos.map(t=>contraste(c,t)));
+// Acerca un color al blanco o al negro hasta que se cumpla la condición; si no basta, se queda en ese extremo
+const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return tonos;tonos=tonos.map(t=>mezcla(t,hacia,.05))}return tonos.map(()=>hacia)};
+const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
+let D={};
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase()}catch(e){}
+function aplica(){
+  const v={};let {fondo,metal,azul}=SERIE;
+  if(D.fondo){
+    const c=D.fondo,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=claro?TINTA:BLANCO;
+    fondo=lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
+    v.fondo=`linear-gradient(160deg,${fondo[0]},${fondo[1]} 55%,${fondo[2]})`;v.liso=fondo[1];v.sobre=t;v.sobre2=legible(mezcla(t,c,.2),fondo);v.error=legible('#c22f1f',fondo)}
+  if(D.botones){
+    const c=D.botones;
+    metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
+    const [b]=lleva([c],NEGRO,([x])=>contraste(BLANCO,x)>=6.5);azul=[lleva([mezcla(b,BLANCO,.16)],NEGRO,([x])=>contraste(BLANCO,x)>=4.5)[0],b];
+    v.metal=`linear-gradient(115deg,${metal[0]},${metal[1]} 55%,${metal[2]})`;v.linea=mezcla(c,mezcla(metal[2],BLANCO,.1),.55);v.canto=mezcla(c,metal[2],.5);
+    v.azul1=azul[0];v.azul=azul[1];v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
+  if(D.texto){
+    const c=D.texto,claros=[...metal,'#d5dde5'];
+    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul)}
+  const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
+window.COLOR={
+  // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
+  lista:{
+    fondo:[['azul','#42648f'],['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480'],['gris','#59636e'],['claro','#e4ebf2']],
+    botones:[['azul','#1c3f7c'],['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
+    texto:[['auto',TINTA],['azul','#1c3f7c'],['verde','#23633b'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#14606b'],['marron','#7a4a12']]},
+  elegido:p=>D[p]||COLOR.lista[p][0][1],
+  pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
+  deSerie(){D={};COLOR.guarda()},
+  guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
+aplica();
+})();
