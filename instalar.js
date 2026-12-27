@@ -18,7 +18,7 @@ const chrome=android&&/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|Duc
 const INTENT='intent://'+WEB+'/?instalar=1#Intent;scheme=https;package=com.android.chrome;end';
 
 const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--sobre);text-align:center;
-  font:700 21px/1.35 "Lora",Georgia,serif;background:var(--fondo)}
+  font:700 21px/1.35 var(--letra);background:var(--fondo)}
 #insV.show{display:flex}
 #insV .den{margin:auto;width:100%;max-width:1060px;padding:max(22px,env(safe-area-inset-top)) 20px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px}
 #insV h2{margin:0;font-size:clamp(27px,4.6vmin,38px);line-height:1.15;text-wrap:balance;outline:0}
@@ -36,7 +36,7 @@ const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;
 #insV .fin img{width:62px;height:62px;border-radius:15px;box-shadow:0 2px 6px rgba(31,41,51,.35);flex:none}
 #insV .ok:empty{display:none}
 .insB{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 26px;border-radius:999px;cursor:pointer;text-decoration:none;
-  font:700 21px/1.15 "Lora",Georgia,serif;color:var(--tinta);border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
+  font:700 21px/1.15 var(--letra);color:var(--tinta);border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
   box-shadow:0 2px 6px rgba(31,41,51,.25),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
 .insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:var(--enazul);border-color:#dbe6f3;background:linear-gradient(var(--azul1),var(--azul));box-shadow:0 4px 12px rgba(31,41,51,.4),inset 0 1px 0 rgba(255,255,255,.45)}
 .insB:active{transform:scale(.97)}
@@ -49,7 +49,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 // ---- DIBUJOS (200 x 130): azul acero sobre claro; lo que hay que tocar va en dorado, como los cubos ----
 const ORO='#c77700',TINTA='#1f2933';
 const FLECHA=`<path d="M12 15V4M8 7.5 12 3.5l4 4M8 11H6v9.5h12V11h-2" fill="none" stroke="${TINTA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-const svg=d=>`<svg viewBox="0 0 200 130" aria-hidden="true" font-family="Lora,Georgia,serif" font-weight="700">${d}</svg>`;
+const svg=d=>`<svg viewBox="0 0 200 130" aria-hidden="true" font-weight="700">${d}</svg>`;
 const texto=(s,x,y,t=14,c=TINTA,a='start')=>s.split('|').map((l,i,L)=>`<text x="${x}" y="${y+(i-(L.length-1)/2)*(t+1)+t*.35}" font-size="${t}" fill="${c}" text-anchor="${a}">${l}</text>`).join('');
 const aro=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,190,60,.3)" stroke="${ORO}" stroke-width="4"/>`;
 const puntos=(x,y,v)=>[-7,0,7].map(d=>`<circle cx="${x+(v?0:d)}" cy="${y+(v?d:0)}" r="2.8" fill="${TINTA}"/>`).join('');

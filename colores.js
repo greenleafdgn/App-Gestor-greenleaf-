@@ -1,4 +1,4 @@
-// COLORES que elige cada persona (Ajustes > Colores): fondo, botones y texto. Se guardan en su dispositivo.
+// COLORES y LETRA que elige cada persona en Ajustes: fondo, botones, texto y estilo de texto. Se guardan en su dispositivo.
 // Va en <head> para que la pantalla ya salga con ellos. Sin elegir nada, valen los de estilo.css.
 // De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
 (function(){
@@ -12,10 +12,12 @@ const peor=(c,tonos)=>Math.min(...tonos.map(t=>contraste(c,t)));
 // Acerca un color al blanco o al negro hasta que se cumpla la condición; si no basta, se queda en ese extremo
 const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return tonos;tonos=tonos.map(t=>mezcla(t,hacia,.05))}return tonos.map(()=>hacia)};
 const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
+// Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera es la de siempre. El título «Gestal» no cambia
+const LETRAS={clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif',mano:'"Caveat Brush","Lora",cursive'};
 let D={};
-try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase()}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra}catch(e){}
 function aplica(){
-  const v={};let {fondo,metal,azul}=SERIE;
+  const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
   if(D.fondo){
     const c=D.fondo,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=claro?TINTA:BLANCO;
     fondo=lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
@@ -39,7 +41,8 @@ window.COLOR={
     texto:[['auto',TINTA],['azul','#1c3f7c'],['verde','#23633b'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#14606b'],['marron','#7a4a12']]},
   elegido:p=>D[p]||COLOR.lista[p][0][1],
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
-  deSerie(){D={};COLOR.guarda()},
+  deSerie(){for(const p of PARTES)delete D[p];COLOR.guarda()},
+  letras:LETRAS,get letra(){return D.letra||'clasica'},ponLetra(l){if(l==='clasica')delete D.letra;else D.letra=l;COLOR.guarda()},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
 aplica();
 })();
