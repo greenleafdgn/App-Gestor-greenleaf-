@@ -62,6 +62,9 @@ input::placeholder{color:#5c6874;opacity:1}
 .ficha[aria-pressed=true]{color:#fff;background:var(--azul);border-color:#fff}
 .orden{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .orden h2{white-space:nowrap;margin-right:auto}
+.orden .red{position:relative;width:40px;height:40px}
+.orden .red::after{content:"";position:absolute;inset:-5px}
+.orden .red svg{width:24px;height:24px}
 /* Menú de ordenar: panel oscuro por encima de todo */
 #menuOrden{position:absolute;right:0;top:calc(100% + 8px);z-index:10;width:max-content;min-width:270px;max-width:100%;padding:8px 0;border-radius:18px;border:1px solid #8ba3c2;background:#17212f;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 #menuOrden.sube{top:auto;bottom:calc(100% + 8px)}
@@ -77,13 +80,14 @@ input::placeholder{color:#5c6874;opacity:1}
   box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 3px rgba(0,0,0,.3),0 3px 6px rgba(31,41,51,.35)}
 /* Acceso rápido: casillas cuadradas y pequeñas, cuatro enteras en el ancho de la pantalla; si hay más, se pasa a las siguientes.
    --l es el lado de cada casilla */
-#acceso{container-type:inline-size}
-.tira{--l:calc((100cqw - 24px)/4);gap:8px;justify-content:safe center;margin:0 -7px;padding:8px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
+/* La misma distancia del título a las casillas que de las casillas a «Mis apps» */
+#acceso{container-type:inline-size;position:relative;margin-bottom:-25px}
+.tira{--l:calc((100cqw - 24px)/4);gap:8px;justify-content:safe center;margin:0 -7px;padding:10.5px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
 .moviendo .tira{scroll-snap-type:none}
 .tira>*{flex:none;width:var(--l);height:var(--l);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:calc(var(--l)*.07) 2px calc(var(--l)*.05);border-radius:16px;text-decoration:none;font-weight:700;font-size:clamp(12.5px,calc(var(--l)*.17),15.5px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 .tira .nom{max-width:100%;margin:auto 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:.12em}
 .tira .cubo{width:calc(var(--l)*.47);height:calc(var(--l)*.47);font-size:calc(var(--l)*.26);border-radius:calc(var(--l)*.11)}
-#paginas{display:flex;justify-content:center;gap:9px;margin:-4px 0 6px}
+#paginas{position:absolute;right:2px;top:10px;display:flex;gap:9px}
 #paginas:empty{display:none}
 #paginas i{width:9px;height:9px;border-radius:50%;border:1px solid #fff}
 #paginas .va{background:#fff}
@@ -115,7 +119,8 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 #lista.cuadros .lis:last-child{right:auto;left:0}
 
 /* Mover con el dedo */
-#pista{margin:-8px 0 0;color:#fff;font-size:18px}
+#pista[hidden]+#lista{margin-top:-6px}
+#pista{margin:-10px 0 0;color:#fff;font-size:18px}
 :is(#lista li,.tira a){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .ficha.lleva{z-index:8;box-shadow:0 0 0 3px var(--foco)}
 :is(#lista li,.tira a).lleva{position:relative;z-index:8;cursor:grabbing;box-shadow:inset 0 2px 1px #fff,0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.5)}
