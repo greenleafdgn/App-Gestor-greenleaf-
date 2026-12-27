@@ -92,21 +92,19 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 #lista{gap:14px}
 :is(#lista li,.tira a){color:var(--tinta);background:var(--metal);border:1px solid #7d95b3;
   box-shadow:var(--relieve)}
-:is(#lista li:has(:is(a,.pon):active),.tira a:active){transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(38,66,104,.45),0 1px 2px rgba(20,38,64,.3)}
+:is(#lista li:has(a:active),.tira a:active){transform:translateY(2px);box-shadow:inset 0 3px 6px rgba(38,66,104,.45),0 1px 2px rgba(20,38,64,.3)}
 #lista li{display:flex;align-items:center;gap:4px;padding:8px;border-radius:18px}
-#lista :is(a,.pon){flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-weight:700;font-size:21px;line-height:1.2}
+#lista a{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none;font-weight:700;font-size:21px;line-height:1.2}
 #lista .nom{min-width:0;overflow-wrap:anywhere}
 .lis{width:48px;height:52px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:none;color:var(--gris)}
 .lis svg{width:28px;height:28px}
-#lista .pon{padding:0;border:0;background:none;text-align:left}
-.lis.mas{color:var(--azul);pointer-events:none}
 .lis[aria-pressed=true]{color:var(--oro)}
 .lis[aria-pressed=true] svg{fill:currentColor}
 /* En cuadros: casillas cuadradas, de tres en tres. Opciones y estrella en las esquinas; el resto se toca entero para abrir.
    Las medidas van con el ancho de la casilla (cqw) */
 #lista.cuadros{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #lista.cuadros li{container-type:inline-size;position:relative;align-items:stretch;align-self:start;aspect-ratio:1;padding:0;border-radius:18px}
-#lista.cuadros :is(a,.pon){flex-direction:column;gap:0;min-height:0;padding:9cqw 3cqw 5cqw;border-radius:18px;text-align:center;font-size:clamp(13px,14cqw,17px);line-height:1.15;hyphens:auto}
+#lista.cuadros a{flex-direction:column;gap:0;min-height:0;padding:9cqw 3cqw 5cqw;border-radius:18px;text-align:center;font-size:clamp(13px,14cqw,17px);line-height:1.15;hyphens:auto}
 #lista.cuadros .cubo{width:44cqw;height:44cqw;font-size:24cqw;border-radius:10cqw}
 #lista.cuadros .nom{max-width:100%;margin:auto 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #lista.cuadros .lis{position:absolute;right:0;top:0;width:28cqw;height:44px}
