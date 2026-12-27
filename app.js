@@ -62,6 +62,23 @@ function aviso(texto,accion,fn){
   clearTimeout(reloj);$('aviso').replaceChildren(el('span',{},texto),...(accion?[el('button',{type:'button',onclick(){$('aviso').replaceChildren();fn()}},accion)]:[]));
   reloj=setTimeout(()=>$('aviso').replaceChildren(),accion?8000:3500)}
 
+// ---- MENÚ DE ORDENAR: se abre junto a su botón, hacia abajo o hacia arriba según el sitio que haya ----
+const ORDENES=[['nombre','oNombre'],['uso','oUso'],['nuevas','oNuevas'],['mio','oMio']];
+if(!ORDENES.some(o=>o[0]===D.orden))D.orden='nombre';
+const menu=$('menuOrden');
+function cierraMenu(foco){if(menu.hidden)return;menu.hidden=true;$('orden').setAttribute('aria-expanded','false');if(foco)$('orden').focus({preventScroll:true})}
+function abreMenu(){
+  menu.replaceChildren(...ORDENES.map(([v,k])=>el('button',{type:'button',role:'menuitemradio','aria-checked':String(v===D.orden),onclick(){D.orden=v;guarda();pinta();cierraMenu(true)}},el('span',{},T(k)),v===D.orden?el('span',{html:dib('bien'),style:'display:flex'}):null)));
+  menu.hidden=false;$('orden').setAttribute('aria-expanded','true');
+  const r=$('orden').getBoundingClientRect(),h=menu.offsetHeight+16;menu.classList.toggle('sube',r.bottom+h>innerHeight&&r.top>h);
+  menu.querySelector('[aria-checked=true]').focus({preventScroll:true})}
+$('orden').addEventListener('click',()=>menu.hidden?abreMenu():cierraMenu());
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menuOrden,#orden'))cierraMenu()});
+menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#menuOrden,#orden'))cierraMenu()});
+menu.addEventListener('keydown',e=>{
+  const l=[...menu.children],i=l.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:l.length-1}[e.key];
+  if(e.key==='Escape'){e.preventDefault();cierraMenu(true)}else if(n!==undefined){e.preventDefault();l[(n+l.length)%l.length].focus()}});
+
 // ---- PANTALLA PRINCIPAL ----
 function pinta(){
   if(filtro.startsWith('g:')&&!usados().includes(filtro.slice(2)))filtro='todas';
@@ -74,7 +91,7 @@ function pinta(){
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
   const cuadros=D.vista==='cuadros';
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
-  $('orden').value=D.orden;$('lista').className=cuadros?'cuadros':'';
+  $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
   $('lista').replaceChildren(...ver.map(a=>el('li',{},cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null,
     enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros?el('span',{class:'abre'},T('abrir')):null),
@@ -185,7 +202,6 @@ function voz(){
 // ---- ARRANQUE ----
 $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
-$('orden').addEventListener('change',e=>{D.orden=e.target.value;guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('voz').addEventListener('click',voz);
 I18N.alCambiar(()=>{tictac();pinta()});
