@@ -37,15 +37,18 @@ function ordenadas(){
   if(D.orden==='nombre')a.sort(n);else if(D.orden==='uso')a.sort((x,y)=>(y.usos||0)-(x.usos||0)||n(x,y));else if(D.orden==='nuevas')a.sort((x,y)=>y.fecha-x.fecha);
   return a}
 
-// Grupos: cada app está en uno o en ninguno. Los propuestos se guardan con «#» y cambian con el idioma; los demás, con su nombre.
+// Grupos: los que cree cada persona, en D.grupos y en su orden, aunque estén vacíos. Cada app está en uno o en ninguno.
+// Los propuestos se guardan con «#» y cambian con el idioma; los demás, con su nombre.
 const PROPUESTOS=['#compras','#salud'];
 // Un propuesto que ya no existe deja la app sin grupo
 D.apps.forEach(a=>{if(a.grupo?.[0]==='#'&&!PROPUESTOS.includes(a.grupo))a.grupo=''});
 const nomGrupo=g=>g[0]==='#'?T('g_'+g.slice(1)):g;
-const usados=()=>[...new Set(D.apps.map(a=>a.grupo).filter(Boolean))].sort((x,y)=>nomGrupo(x).localeCompare(nomGrupo(y),I18N.idioma));
-const todosGrupos=()=>[...PROPUESTOS,...usados().filter(g=>!PROPUESTOS.includes(g))];
+const asegura=g=>{if(g&&!D.grupos.includes(g))D.grupos=[...D.grupos,g]};
+D.grupos=(Array.isArray(D.grupos)?D.grupos:[]).filter(g=>typeof g==='string'&&(g[0]!=='#'||PROPUESTOS.includes(g)));
+D.apps.forEach(a=>asegura(a.grupo));
+const ideas=()=>PROPUESTOS.filter(g=>!D.grupos.includes(g)),todosGrupos=()=>[...D.grupos,...ideas()];
 // Si ya hay un grupo con ese nombre, se usa ese
-const grupoDe=s=>{s=s.replace(/^[#\s]+/,'').trim();return s&&(todosGrupos().find(g=>normal(nomGrupo(g))===normal(s))||s)};
+const grupoDe=s=>{s=s.replace(/^[#\s]+/,'').trim();const n=x=>normal(x)||x;return s&&(todosGrupos().find(g=>n(nomGrupo(g))===n(s))||s)};
 const enFiltro=a=>filtro==='todas'||(filtro==='favoritas'?a.fav:a.grupo===filtro.slice(2));
 
 // ---- PIEZAS ----
@@ -79,16 +82,24 @@ menu.addEventListener('keydown',e=>{
   const l=[...menu.children],i=l.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:l.length-1}[e.key];
   if(e.key==='Escape'){e.preventDefault();cierraMenu(true)}else if(n!==undefined){e.preventDefault();l[(n+l.length)%l.length].focus()}});
 
+// Fila de grupos: se desliza hacia los lados y se difumina por donde hay más
+function bordes(){const f=$('fichas'),x=f.scrollLeft;f.classList.toggle('izq',x>4);f.classList.toggle('der',x<f.scrollWidth-f.clientWidth-4)}
+function verFicha(foco){
+  const f=$('fichas'),b=[...f.children].find(b=>b.dataset.filtro===filtro);if(!b)return;if(foco)b.focus({preventScroll:true});
+  f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('fichas').addEventListener('scroll',bordes,{passive:true});addEventListener('resize',bordes);
+
 // ---- PANTALLA PRINCIPAL ----
 function pinta(){
-  if(filtro.startsWith('g:')&&!usados().includes(filtro.slice(2)))filtro='todas';
+  if(filtro.startsWith('g:')&&!D.grupos.includes(filtro.slice(2)))filtro='todas';
   const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
   $('conApps').hidden=!hay;
   $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
   $('tira').replaceChildren(...fav.map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}));
-  $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...usados().map(g=>['g:'+g,nomGrupo(g)])].map(([f,n])=>
-    el('button',{class:'ficha',type:'button','data-filtro':f,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();[...$('fichas').children].find(b=>b.dataset.filtro===f)?.focus({preventScroll:true})}},n)),
+  $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>
+    el('button',{class:'ficha',type:'button','data-filtro':f,'data-id':g,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();verFicha(true)}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
+  bordes();
   const cuadros=D.vista==='cuadros';
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
@@ -98,8 +109,9 @@ function pinta(){
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
   $('pista').hidden=!!D.movida||ver.length<2;
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
-  const k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:['favoritas','nadaF'];
-  $('vacioT').textContent=T(k[0]);$('vacioP').textContent=T(k[1])}
+  const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:['favoritas','nadaF'];
+  $('verTodas').textContent=T(g?'gElegir':'verTodas');
+  $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
 function tictac(){
   const d=new Date(),h=d.getHours(),l=I18N.idioma==='es'?'es-ES':'en-GB';
   $('saludo').textContent=T(h>=6&&h<14?'dias':h>=14&&h<21?'tardes':'noches');
@@ -138,20 +150,31 @@ function anadir(){
 function otra(){abreHoja(T('otra'),formulario(null,o=>{mete(o);hoja.close();aviso(T('guardada',{n:o.nombre}))}))}
 
 // Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
-function nuevoGrupo(fn){
-  const i=el('input',{type:'text',maxlength:'24',autocomplete:'off'});
-  return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();const g=grupoDe(i.value);if(g)fn(g);else i.focus()}},
-    el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot',type:'submit'},T('gCrear')))}
+// Con «g», cambia el nombre de ese grupo
+function nuevoGrupo(fn,g){
+  const i=el('input',{type:'text',maxlength:'24',autocomplete:'off'}),suyo=g?nomGrupo(g):'';i.value=suyo;
+  return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
+      const t=i.value.replace(/^[#\s]+/,'').trim(),n=g&&t&&normal(t)===normal(suyo)?(t===suyo?g:t):grupoDe(t);if(n)fn(n);else i.focus()}},
+    g?null:el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot azul',type:'submit'},T(g?'guardar':'gCrear')))}
 const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
-const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:todosGrupos().indexOf(g)%COLORES.length});
+const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%COLORES.length});
 function grupos(){
-  abreHoja(T('grupos'),el('p',{},T('gElige')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>{const n=D.apps.filter(a=>a.grupo===g).length;return fila(cuboGrupo(g),nomGrupo(g),n>0,n?String(n):'',()=>appsDe(g))})),nuevoGrupo(appsDe))}
+  const lista=l=>el('ul',{class:'catalogo'},...l.map(g=>{const n=D.apps.filter(a=>a.grupo===g).length;return fila(cuboGrupo(g),nomGrupo(g),n>0,n?String(n):'',()=>appsDe(g))})),mios=D.grupos,mas=ideas();
+  abreHoja(T('grupos'),nuevoGrupo(g=>{asegura(g);guarda();appsDe(g)}),
+    ...(mios.length?[el('h2',{},T('gMios')),el('p',{},T('gElige')),lista(mios)]:[]),...(mas.length?[el('h2',{},T('gIdeas')),lista(mas)]:[]))}
 function appsDe(g){
-  const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,a.grupo===g,a.grupo===g?T('gEsta'):a.grupo?nomGrupo(a.grupo):'',()=>{a.grupo=a.grupo===g?'':g;guarda();pon(i)})));
+  const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,a.grupo===g,a.grupo===g?T('gEsta'):a.grupo?nomGrupo(a.grupo):'',()=>{a.grupo=a.grupo===g?'':g;asegura(g);guarda();pon(i)})));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{if(usados().includes(g))filtro='g:'+g;hoja.close()}))}
+  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;hoja.close();verFicha()}),
+    ...(D.grupos.includes(g)?[bot('gRenombra','',()=>renombra(g)),bot('gQuitar','rojo',()=>quitaGrupo(g)),el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('gQuitarP'))]:[]))}
+function cambiaGrupo(g,otro){D.apps.forEach(a=>{if(a.grupo===g)a.grupo=otro})}
+function renombra(g){
+  abreHoja(T('gRenombra'),nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
+function quitaGrupo(g){
+  const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();hoja.close();
+  aviso(T('gQuitado',{n:nomGrupo(g)}),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
 function grupoPara(a){
-  const pon=g=>{a.grupo=g;guarda();opciones(a)};
+  const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
   abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),bot('gNinguno','',()=>pon('')),nuevoGrupo(pon))}
 
 function opciones(a){
@@ -213,40 +236,44 @@ function voz(){
 // ---- MOVER CON EL DEDO: se deja el dedo sobre una casilla, se levanta y se arrastra (con ratón, basta arrastrar). Al soltar queda en «Mi orden» ----
 (function(){
   const raiz=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');
-  let c=null,espera=0; // c: casilla que se está tocando {e,caja,x,y,x0,y0,dx,dy,va,antes}
+  let c=null,espera=0; // c: casilla o grupo que se está tocando {e,caja,x,y,x0,y0,dx,dy,va,antes}
+  const lateral=()=>c.caja.id!=='lista',hijos=()=>[...c.caja.children].filter(h=>h.dataset.id);
   function empieza(){
     const r=c.e.getBoundingClientRect();c.va=true;c.dx=c.x-r.left;c.dy=c.y-r.top;c.antes=orden();
     cierraMenu();c.e.classList.add('lleva');raiz.classList.add('moviendo');navigator.vibrate?.(20);coloca();requestAnimationFrame(desliza)}
-  const orden=()=>[...c.caja.children].map(h=>h.dataset.id);
+  const orden=()=>hijos().map(h=>h.dataset.id);
   function coloca(){
-    const {e,caja,x,y}=c;
-    const otra=[...caja.children].find(h=>{if(h===e||h.getAnimations().length)return false;const r=h.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom});
+    const {e,x,y}=c;
+    const lado=lateral(),otra=hijos().find(h=>{if(h===e||h.getAnimations().length)return false;const r=h.getBoundingClientRect();return x>r.left&&x<r.right&&(lado||y>r.top&&y<r.bottom)});
     if(otra){
-      const l=[...caja.children],sitios=l.map(h=>h===e?null:h.getBoundingClientRect());
+      const l=hijos(),sitios=l.map(h=>h===e?null:h.getBoundingClientRect());
       if(l.indexOf(otra)>l.indexOf(e))otra.after(e);else otra.before(e);
       if(!quieto.matches)l.forEach((h,i)=>{if(h===e)return;const r=h.getBoundingClientRect(),s=sitios[i];if(r.left!==s.left||r.top!==s.top)h.animate([{transform:`translate(${s.left-r.left}px,${s.top-r.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})})}
     e.style.transform='none';const b=e.getBoundingClientRect();e.style.transform=`translate(${x-c.dx-b.left}px,${y-c.dy-b.top}px) scale(1.05)`}
   // Cerca de los bordes, la pantalla (o la tira de acceso rápido) se desliza sola
   function desliza(){
     if(!c?.va)return;
-    const lado=c.caja.id==='tira',p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
+    const lado=lateral(),p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
     const v=p<ini?-Math.min(14,(ini-p)/4+2):p>fin?Math.min(14,(p-fin)/4+2):0;
     if(v){if(lado)c.caja.scrollLeft+=v;else scrollBy(0,v);coloca()}
     requestAnimationFrame(desliza)}
   function acaba(vale){
     clearTimeout(espera);if(!c)return;
-    const {e,va,antes}=c,ids=va&&orden();c=null;if(!va)return;
-    e.classList.remove('lleva');e.style.transform='';setTimeout(()=>raiz.classList.remove('moviendo'),300);
+    const {e,va,corre,antes,caja}=c,ids=va&&orden();c=null;if(va||corre)setTimeout(()=>raiz.classList.remove('moviendo'),va?300:50);if(!va)return;
+    e.classList.remove('lleva');e.style.transform='';
     if(!vale||ids.join()===antes.join())return pinta();
+    if(caja.id==='fichas'){D.grupos=ids;guarda();pinta();return aviso(T('gMovido'),T('deshacer'),()=>{D.grupos=antes;guarda();pinta()})}
     // Las que se ven cambian entre sí sus sitios; las que no se ven se quedan donde estaban
     const previo={apps:D.apps,orden:D.orden,movida:D.movida},ver=new Set(ids),cola=ids.map(i=>D.apps.find(a=>a.id===i));
     D.apps=ordenadas().map(a=>ver.has(a.id)?cola.shift():a);D.orden='mio';D.movida=true;guarda();pinta();
     aviso(T('movida'),T('deshacer'),()=>{Object.assign(D,previo);guarda();pinta()})}
-  for(const caja of [$('lista'),$('tira')]){
+  for(const caja of [$('lista'),$('tira'),$('fichas')]){
+    const fila=caja.id==='fichas'; // con ratón, arrastrar la fila de grupos la desliza; para mover uno, se deja pulsado
     caja.addEventListener('pointerdown',ev=>{
-      if(c||!ev.isPrimary||ev.button)return;const e=ev.target.closest('[data-id]');if(!e||caja.children.length<2)return;
-      c={e,caja,id:ev.pointerId,raton:ev.pointerType==='mouse',x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,va:false};
-      if(!c.raton)espera=setTimeout(()=>c&&empieza(),380)});
+      if(c||!ev.isPrimary||ev.button)return;const e=ev.target.closest('[data-id]'),raton=ev.pointerType==='mouse';if(!e&&!(fila&&raton))return;
+      c={e,caja,fila,s0:caja.scrollLeft,id:ev.pointerId,raton,x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,va:false};
+      if(hijos().length<2){if(!(fila&&raton))c=null;return}
+      if(e&&(fila||!raton))espera=setTimeout(()=>c&&empieza(),380)});
     // Mientras se lleva una casilla, el dedo no desliza la página
     caja.addEventListener('touchmove',ev=>{if(c?.va)ev.preventDefault()},{passive:false});
     caja.addEventListener('contextmenu',ev=>{if(c&&!c.raton)ev.preventDefault()});
@@ -254,17 +281,18 @@ function voz(){
   addEventListener('pointermove',ev=>{
     if(!c||ev.pointerId!==c.id)return;c.x=ev.clientX;c.y=ev.clientY;
     if(c.va)return coloca();
-    if(Math.hypot(c.x-c.x0,c.y-c.y0)>10){if(c.raton)empieza();else{clearTimeout(espera);c=null}}});
+    if(c.corre){c.caja.scrollLeft=c.s0-(c.x-c.x0);return}
+    if(Math.hypot(c.x-c.x0,c.y-c.y0)>10){if(c.raton&&!c.fila)empieza();else{clearTimeout(espera);if(c.raton){c.corre=true;raiz.classList.add('moviendo')}else c=null}}});
   addEventListener('pointerup',ev=>{if(c&&ev.pointerId===c.id)acaba(true)});
   addEventListener('pointercancel',ev=>{if(c&&ev.pointerId===c.id)acaba(false)});
   // Soltar una casilla no la abre
-  addEventListener('click',ev=>{if(raiz.classList.contains('moviendo')&&ev.target.closest('#lista,#tira')){ev.preventDefault();ev.stopPropagation()}},true);
+  addEventListener('click',ev=>{if(raiz.classList.contains('moviendo')&&ev.target.closest('#lista,#tira,#fichas')){ev.preventDefault();ev.stopPropagation()}},true);
 })();
 
 // ---- ARRANQUE ----
 $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
-$('verTodas').addEventListener('click',()=>{filtro='todas';busca=$('buscar').value='';pinta()});
+$('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('voz').addEventListener('click',voz);
 I18N.alCambiar(()=>{tictac();pinta()});
 I18N.aplica();tictac();setInterval(tictac,1000);pinta();
