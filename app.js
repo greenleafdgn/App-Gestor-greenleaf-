@@ -235,8 +235,7 @@ function ajustes(){
 function idiomas(foco){
   abreHoja(T('idiomas'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idiomas')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);idiomas(true);hoja.scrollTop=y}},
-        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),
-    bot('listo','azul',()=>hoja.close()));
+        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // Lo que cada persona puede cambiar a su gusto
@@ -253,14 +252,13 @@ function colores(){
     otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value)});
     return el('fieldset',{},el('legend',{},T('co_'+p)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)))};
   abreHoja(T('colores'),...['fondo','botones','texto'].map(parte),el('p',{style:'font-size:18px'},T('co_nota')),
-    bot('listo','azul',()=>hoja.close()),bot('co_serie','',()=>{COLOR.deSerie();colores()}))}
+    bot('co_serie','',()=>{COLOR.deSerie();colores()}))}
 
 // Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
 function letras(foco){
   abreHoja(T('letras'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y}},
-      el('span',{class:'cubo sigla muestra',style:'--c:'+COLORES[i],'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),
-    bot('listo','azul',()=>hoja.close()));
+      el('span',{class:'cubo sigla muestra',style:'--c:'+COLORES[i],'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
