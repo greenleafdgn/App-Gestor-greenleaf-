@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!-- © greenleafdgn. Todos los derechos reservados. Prohibida su copia o reutilización sin permiso escrito del autor. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestal</title>
+<meta name="description" content="Tus apps y páginas, ordenadas y a mano.">
+<meta name="theme-color" content="#dce5ee">
+<link rel="canonical" href="https://gestal.greenleafdgn.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gestal.greenleafdgn.com/">
+<meta property="og:title" content="Gestal">
+<meta property="og:description" content="Tus apps y páginas, ordenadas y a mano.">
+<meta property="og:image" content="https://gestal.greenleafdgn.com/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestal">
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="col">
+  <header class="cab">
+    <div class="tit"><h1>Gestal</h1><div class="vtag">V.1.1</div></div>
+    <p data-t="lema">Tus apps, ordenadas y a mano</p>
+    <button class="red" id="ajustes" type="button" data-t-eti="ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  </header>
+  <main>
+    <section class="saludo"><div><strong id="saludo"></strong><span id="fecha"></span></div><time id="hora"></time></section>
+    <button id="instalar" type="button"></button>
+    <div id="conApps">
+      <div class="busca">
+        <input id="buscar" type="search" autocomplete="off" enterkeyhint="search" data-t-pon="buscar" data-t-eti="buscar">
+        <button class="red" id="voz" type="button" data-t-eti="voz"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+      </div>
+      <section id="acceso"><h2 data-t="acceso">Acceso rápido</h2><div class="tira" id="tira"></div></section>
+      <div class="filtros">
+        <div class="fichas" id="fichas"></div>
+        <button class="red" id="vista" type="button"></button>
+      </div>
+      <div class="orden"><h2 data-t="apps">Mis apps</h2>
+        <select id="orden" data-t-eti="ordenar"><option value="nombre" data-t="oNombre"></option><option value="uso" data-t="oUso"></option><option value="nuevas" data-t="oNuevas"></option><option value="mio" data-t="oMio"></option></select></div>
+      <ul id="lista"></ul>
+    </div>
+    <section class="vacio" id="vacio"><strong id="vacioT"></strong><p id="vacioP"></p><button class="bot" id="verTodas" type="button" data-t="verTodas">Ver todas</button></section>
+    <button class="bot azul" id="anadir" type="button"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="anadir">Añadir apps</span></button>
+  </main>
+  <footer><p class="credit"><span class="lk"><img class="lgo" src="logo.png" alt="" width="22" height="22"><span>@appgreenleafdgn</span></span><small>© greenleafdgn</small></p></footer>
+</div>
+<div id="aviso" role="status"></div>
+<dialog id="hoja" aria-labelledby="hojaT"><div class="col" id="hojaC"></div></dialog>
+<script src="i18n.js"></script>
+<script src="instalar.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>

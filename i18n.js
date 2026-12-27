@@ -1,0 +1,85 @@
+// TEXTOS de Gestal, en español e inglés. Las claves «ins...» son las de instalar.js.
+// «|» en una clave = salto de línea dentro del dibujo. {n} = nombre que se sustituye.
+(function(){
+const TEXTOS={
+es:{
+  lema:'Tus apps, ordenadas y a mano', appNombre:'Gestal',
+  dias:'Buenos días', tardes:'Buenas tardes', noches:'Buenas noches',
+  buscar:'Buscar una app', borrar:'Borrar la búsqueda', voz:'Abrir una app con la voz', ajustes:'Ajustes', cerrar:'Cerrar',
+  todas:'Todas', favoritas:'Favoritas', ordenar:'Ordenar', oNombre:'Por nombre', oUso:'Las que más uso', oNuevas:'Las últimas añadidas', oMio:'Mi orden',
+  verLista:'Ver en lista', verCuadros:'Ver en cuadros', acceso:'Acceso rápido', apps:'Mis apps',
+  anadir:'Añadir apps', vacioT:'Aún no tienes apps aquí', vacioP:'Añade las que más usas y las tendrás siempre a mano.',
+  nadaT:'No hay ninguna app con ese nombre', nadaP:'Prueba con otra palabra.', nadaF:'Toca la estrella de una app para tenerla aquí.', verTodas:'Ver todas',
+  abrir:'Abrir', opciones:'Opciones de {n}', favPon:'Poner {n} en favoritas', favQuita:'Quitar {n} de favoritas',
+  anadirP:'Toca las que quieras tener en Gestal.', otra:'Añadir otra', otraP:'¿No está en la lista? Escribe su nombre y su dirección.',
+  nombre:'Nombre', direccion:'Dirección de la página', direccionEj:'Por ejemplo: rtve.es', color:'Color', guardar:'Guardar', editar:'Cambiar nombre, dirección o color',
+  errNombre:'Escribe un nombre.', errDir:'Escribe una dirección como rtve.es', puesta:'Añadida', listo:'Listo',
+  subir:'Mover antes', bajar:'Mover después', compartir:'Compartir', quitar:'Quitar de Gestal', quitada:'{n} ya no está en Gestal', deshacer:'Deshacer', guardada:'{n} guardada', copiado:'Dirección copiada',
+  grupos:'Grupos', grupo:'Grupo', gNinguno:'Ninguno', gElige:'Toca un grupo para elegir qué apps van en él.', gApps:'Toca las apps que quieras en este grupo.', gDonde:'¿En qué grupo la pones?', gNuevo:'Crear otro grupo', gNombre:'Nombre del grupo', gCrear:'Crear', gEsta:'En el grupo', gNadaP:'Este grupo está vacío.',
+  g_familia:'Familia', g_noticias:'Noticias', g_juegos:'Juegos', g_compras:'Compras', g_salud:'Salud',
+  quitarP:'Solo se quita de aquí. La app sigue en tu dispositivo.',
+  idioma:'Idioma', idiomaOtro:'English', queEs:'Gestal guarda enlaces a tus apps y páginas. Si la app está instalada, suele abrirse la app; si no, se abre su página. Tus apps se guardan solo en este dispositivo.',
+  vozP:'¿Qué aplicación quieres abrir?', vozOigo:'Te escucho…', vozNo:'Este navegador no permite hablarle a la app. Escribe el nombre en el buscador.', vozPermiso:'No tengo permiso para usar el micrófono. Puedes escribir el nombre en el buscador.', vozNada:'No te he oído bien.', vozFalta:'No he encontrado «{n}».', vozVarias:'He encontrado varias. Toca la que quieras:', vozUna:'He encontrado:', vozOtra:'Volver a hablar',
+  insBoton:'Instalar en mi tablet', insBotonM:'Instalar en mi móvil', insDibBoton:'Instalar en|mi tablet', insDibBotonM:'Instalar en|mi móvil',
+  insDibMas:'Añadir a pantalla|de inicio', insDibInstalar:'Instalar', insDibAnadir:'Añadir', insDibNavegador:'Abrir en el|navegador',
+  insA1:'Toca los tres puntos, arriba a la derecha.', insA2:'Toca «Añadir a pantalla de inicio».', insA2n:'En algunas tablets pone «Instalar aplicación».', insA3:'Toca «Instalar».',
+  insP1:'Toca el botón Compartir, arriba a la derecha.', insP1m:'Toca el botón Compartir.', insP1mn:'Si no lo ves, toca antes los tres puntos.',
+  insP2:'Toca «Añadir a pantalla de inicio».', insP2n:'Si no lo ves, toca antes «Ver más».', insP3:'Toca «Añadir».', insP3n:'Si sale «Abrir como app web», déjalo activado.',
+  insFin:'Después verás este icono en tu tablet. Tócalo para abrir la app.', insFinM:'Después verás este icono en tu móvil. Tócalo para abrir la app.',
+  insAppT:'Para instalarla, ábrela en {n}', insAppP:'Ahora estás dentro de otra app y desde aquí no se puede instalar.',
+  insAbrirChrome:'Abrir en Chrome', insSiNo:'Si no se abre, sigue estos pasos:',
+  insD1:'Toca los tres puntos.', insD1n:'Están en una esquina de la pantalla.', insD2:'Toca «Abrir en el navegador».', insD2n:'También puede poner «Abrir en Chrome», «Abrir en Safari» o «navegador externo».', insD3:'Allí sigue los pasos para instalarla.',
+  insCopiaP:'¿No lo encuentras? Copia el enlace, abre {n} y pégalo arriba, donde se escribe la dirección.',
+  insCopiar:'Copiar enlace', insCopiado:'Enlace copiado ✓ Ahora abre {n} y pégalo.', insNoCopiado:'No se ha podido copiar. Abre {n} y escribe esta dirección.', insSeguir:'Seguir sin instalar',
+  insPcT:'Instalar en una tablet', insPcP:'Abre esta dirección en la tablet, con Chrome (Android) o Safari (iPad), y sigue los pasos:',
+  insOfertaP:'Toca «Instalar» y vuelve a tocar «Instalar» en la ventana que aparece.', insAhoraNo:'Ahora no',
+  insOtroP:'Lo más fácil es instalarla desde Chrome.',
+  entendido:'Entendido', volver:'Volver'
+},
+en:{
+  lema:'Your apps, tidy and close to hand', appNombre:'Gestal',
+  dias:'Good morning', tardes:'Good afternoon', noches:'Good evening',
+  buscar:'Search for an app', borrar:'Clear the search', voz:'Open an app with your voice', ajustes:'Settings', cerrar:'Close',
+  todas:'All', favoritas:'Favourites', ordenar:'Sort', oNombre:'By name', oUso:'Most used', oNuevas:'Recently added', oMio:'My order',
+  verLista:'View as list', verCuadros:'View as grid', acceso:'Quick access', apps:'My apps',
+  anadir:'Add apps', vacioT:'You don’t have any apps here yet', vacioP:'Add the ones you use most and keep them close to hand.',
+  nadaT:'There’s no app with that name', nadaP:'Try another word.', nadaF:'Tap an app’s star to keep it here.', verTodas:'View all',
+  abrir:'Open', opciones:'Options for {n}', favPon:'Add {n} to favourites', favQuita:'Remove {n} from favourites',
+  anadirP:'Tap the ones you want in Gestal.', otra:'Add another', otraP:'Not on the list? Type its name and address.',
+  nombre:'Name', direccion:'Page address', direccionEj:'For example: bbc.co.uk', color:'Colour', guardar:'Save', editar:'Change name, address or colour',
+  errNombre:'Type a name.', errDir:'Type an address like bbc.co.uk', puesta:'Added', listo:'Done',
+  subir:'Move earlier', bajar:'Move later', compartir:'Share', quitar:'Remove from Gestal', quitada:'{n} is no longer in Gestal', deshacer:'Undo', guardada:'{n} saved', copiado:'Address copied',
+  grupos:'Groups', grupo:'Group', gNinguno:'None', gElige:'Tap a group to choose which apps go in it.', gApps:'Tap the apps you want in this group.', gDonde:'Which group should it go in?', gNuevo:'Create another group', gNombre:'Group name', gCrear:'Create', gEsta:'In the group', gNadaP:'This group is empty.',
+  g_familia:'Family', g_noticias:'News', g_juegos:'Games', g_compras:'Shopping', g_salud:'Health',
+  quitarP:'It’s only removed from here. The app stays on your device.',
+  idioma:'Language', idiomaOtro:'Español', queEs:'Gestal keeps links to your apps and pages. If the app is installed, it usually opens the app; if not, it opens its page. Your apps are stored only on this device.',
+  vozP:'Which app do you want to open?', vozOigo:'I’m listening…', vozNo:'This browser doesn’t let you talk to the app. Type the name in the search box.', vozPermiso:'I don’t have permission to use the microphone. You can type the name in the search box.', vozNada:'I didn’t hear you well.', vozFalta:'I couldn’t find “{n}”.', vozVarias:'I found several. Tap the one you want:', vozUna:'I found:', vozOtra:'Speak again',
+  insBoton:'Install on my tablet', insBotonM:'Install on my phone', insDibBoton:'Install on|my tablet', insDibBotonM:'Install on|my phone',
+  insDibMas:'Add to|Home Screen', insDibInstalar:'Install', insDibAnadir:'Add', insDibNavegador:'Open in|browser',
+  insA1:'Tap the three dots at the top right.', insA2:'Tap “Add to Home screen”.', insA2n:'On some tablets it says “Install app”.', insA3:'Tap “Install”.',
+  insP1:'Tap the Share button at the top right.', insP1m:'Tap the Share button.', insP1mn:'If you can’t see it, tap the three dots first.',
+  insP2:'Tap “Add to Home Screen”.', insP2n:'If you can’t see it, tap “View More” first.', insP3:'Tap “Add”.', insP3n:'If you see “Open as Web App”, leave it on.',
+  insFin:'You’ll then see this icon on your tablet. Tap it to open the app.', insFinM:'You’ll then see this icon on your phone. Tap it to open the app.',
+  insAppT:'To install it, open it in {n}', insAppP:'You’re inside another app, and it can’t be installed from here.',
+  insAbrirChrome:'Open in Chrome', insSiNo:'If it doesn’t open, follow these steps:',
+  insD1:'Tap the three dots.', insD1n:'They’re in a corner of the screen.', insD2:'Tap “Open in browser”.', insD2n:'It may also say “Open in Chrome”, “Open in Safari” or “external browser”.', insD3:'Then follow the steps to install it.',
+  insCopiaP:'Can’t find it? Copy the link, open {n} and paste it at the top, where the address goes.',
+  insCopiar:'Copy link', insCopiado:'Link copied ✓ Now open {n} and paste it.', insNoCopiado:'It couldn’t be copied. Open {n} and type this address.', insSeguir:'Continue without installing',
+  insPcT:'Install on a tablet', insPcP:'Open this address on the tablet, using Chrome (Android) or Safari (iPad), and follow the steps:',
+  insOfertaP:'Tap “Install”, then tap “Install” again in the window that appears.', insAhoraNo:'Not now',
+  insOtroP:'The easiest way is to install it from Chrome.',
+  entendido:'Got it', volver:'Back'
+}};
+const CLAVE='gestal-idioma',avisos=[];
+let idioma=(()=>{try{const g=localStorage.getItem(CLAVE);if(TEXTOS[g])return g}catch(e){}
+  return (navigator.language||'es').slice(0,2).toLowerCase()==='es'?'es':'en'})();
+const t=(k,v)=>{let s=TEXTOS[idioma][k]??TEXTOS.es[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+function aplica(){
+  document.documentElement.lang=idioma;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-t-eti]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.tEti)));
+  document.querySelectorAll('[data-t-pon]').forEach(e=>e.placeholder=t(e.dataset.tPon));
+}
+window.I18N={t,aplica,get idioma(){return idioma},alCambiar:f=>avisos.push(f),
+  cambia(){idioma=idioma==='es'?'en':'es';try{localStorage.setItem(CLAVE,idioma)}catch(e){}aplica();avisos.forEach(f=>f())}};
+})();
