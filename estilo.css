@@ -99,15 +99,17 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .lis svg{width:28px;height:28px}
 .lis[aria-pressed=true]{color:var(--oro)}
 .lis[aria-pressed=true] svg{fill:currentColor}
-/* En cuadros: opciones y estrella arriba; el icono grande, el nombre y el grupo se tocan enteros para abrir */
-#lista.cuadros{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-#lista.cuadros li{position:relative;align-items:stretch;padding:0;border-radius:22px}
-#lista.cuadros a{flex-direction:column;gap:12px;padding:46px 10px 14px;border-radius:22px;text-align:center;font-size:20px}
-#lista.cuadros .cubo{width:84px;height:84px;font-size:46px;border-radius:18px}
-#lista.cuadros .nom{margin:auto 0}
+/* En cuadros, de tres en tres: opciones y estrella arriba; el icono grande, el nombre y el grupo se tocan enteros para abrir */
+#lista.cuadros{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#lista.cuadros li{position:relative;align-items:stretch;padding:0;border-radius:18px}
+#lista.cuadros a{flex-direction:column;gap:8px;padding:42px 4px 10px;border-radius:18px;text-align:center;font-size:clamp(14px,4.1vw,17px);line-height:1.15;hyphens:auto}
+#lista.cuadros .cubo{width:60px;height:60px;font-size:32px;border-radius:13px}
+#lista.cuadros .nom{max-width:100%;margin:auto 0}
+#lista.cuadros .marca{padding:1px 7px;font-size:14px}
 .marca{max-width:100%;padding:2px 10px;border-radius:9px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background:rgba(255,255,255,.6);font-weight:500;font-size:16px}
-#lista.cuadros .lis{position:absolute;right:4px;top:2px}
-#lista.cuadros .lis:last-child{right:auto;left:4px}
+#lista.cuadros .lis{position:absolute;right:1px;top:0;width:44px;height:44px}
+#lista.cuadros .lis svg{width:24px;height:24px}
+#lista.cuadros .lis:last-child{right:auto;left:1px}
 
 /* Mover con el dedo */
 #pista{margin:-8px 0 0;color:#fff;font-size:18px}
