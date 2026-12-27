@@ -83,6 +83,18 @@ footer{margin-top:auto;padding-top:26px}
 .credit .lgo{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .credit small{display:block;font-size:11px;font-weight:400;color:#46525e}
 
+/* Abajo del todo, siempre a la vista: «Añadir apps» y el pie. La lista pasa por detrás de una franja con el mismo fondo de la pantalla */
+html{overflow-x:hidden}
+.abajo{--alto:calc(132px + env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:5;margin-top:auto;padding-top:22px;display:flex;flex-direction:column}
+.abajo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);bottom:-3px;width:100vw;height:calc(100vh + 3px);height:calc(100dvh + 3px);pointer-events:none;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6);
+  -webkit-mask-image:linear-gradient(to top,#000 calc(var(--alto)),transparent calc(var(--alto) + 18px));mask-image:linear-gradient(to top,#000 calc(var(--alto)),transparent calc(var(--alto) + 18px))}
+.abajo footer{padding-top:14px;padding-bottom:env(safe-area-inset-bottom)}
+.col:has(>.abajo){padding-bottom:0}
+main{padding-bottom:6px}
+#aviso{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* Móvil tumbado: hay poca altura, así que no se queda fijo */
+@media(max-height:560px){.abajo{position:static}.abajo::before{display:none}#aviso{bottom:max(20px,env(safe-area-inset-bottom))}}
+
 /* Pantallas que se abren encima: añadir, opciones, ajustes y voz */
 dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6);overscroll-behavior:contain}
 .arriba{display:flex;align-items:center;gap:12px}
@@ -114,7 +126,7 @@ legend{padding:0;font-weight:700}
 .oye.va{animation:late 1.3s ease-in-out infinite}
 @keyframes late{50%{box-shadow:0 0 0 18px rgba(47,98,176,.25)}}
 .centro{text-align:center;font-size:23px;font-weight:700}
-#aviso{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%);width:max-content;max-width:min(398px,calc(100vw - 32px));display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:18px;color:#fff;background:#1f2933;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#aviso{position:fixed;left:50%;z-index:40;transform:translateX(-50%);width:max-content;max-width:min(398px,calc(100vw - 32px));display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:18px;color:#fff;background:#1f2933;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #aviso:empty{display:none}
 #aviso button{min-height:44px;padding:4px 14px;border-radius:999px;border:2px solid #fff;background:none;font-weight:700}
 @media(prefers-reduced-motion:reduce){.oye.va{animation:none}}
