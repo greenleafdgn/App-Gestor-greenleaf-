@@ -157,6 +157,9 @@ main{padding-bottom:6px}
 /* Pantallas que se abren encima: añadir, opciones, ajustes y voz */
 dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:var(--fondo);overscroll-behavior:contain}
 .arriba{display:flex;align-items:center;gap:12px}
+.cuerpo .nota{padding:16px 18px;border-radius:18px;border:1px solid var(--borde);background:var(--papel);color:var(--tinta);font-size:19px;font-weight:500}
+.arriba .red[aria-expanded] svg{width:38px;height:38px}
+.arriba .red[aria-expanded=true]{color:#fff;border-color:#fff;background:var(--azul)}
 .arriba h2{flex:1;font-size:27px;outline:0;overflow-wrap:anywhere}
 .cuerpo{display:flex;flex-direction:column;gap:14px;margin-top:16px}
 .cuerpo p{margin:0}

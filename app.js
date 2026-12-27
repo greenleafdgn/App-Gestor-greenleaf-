@@ -7,6 +7,7 @@ const PATRON={
   puntos:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="4"/>', estrella:'<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9L6.700 19.900l1.1-6L3.400 9.800l6-.8z"/>',
   cuadros:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
+  info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
   micro:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
@@ -219,14 +220,16 @@ function caracteristicas(a){
     bot('volver','',()=>opciones(a)))}
 
 function ajustes(foco){
-  const ins=el('button',{type:'button'});
+  // La «i» de arriba enseña u oculta qué es Gestal
+  const ins=el('button',{type:'button'}),que=el('p',{class:'nota',id:'queEs'},T('queEs')),i=el('button',{class:'red',type:'button','aria-label':T('info'),'aria-controls':'queEs',html:dib('info'),onclick(){ve(que.hidden)}});
+  const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(!!foco&&$('queEs')?.hidden===false);
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),ins,el('h2',{},T('idioma')),
+  abreHoja(T('ajustes'),que,ins,el('h2',{},T('idioma')),
     el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idioma')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);ajustes(true);hoja.scrollTop=y}},
-        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),
-    el('p',{},T('queEs')));
+        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
+  $('hojaT').after(i);
   if(foco)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
