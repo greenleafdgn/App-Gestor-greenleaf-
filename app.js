@@ -227,12 +227,15 @@ function ajustes(foco){
   const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(!!foco&&$('queEs')?.hidden===false);
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),que,ins,bot('colores','',colores,'paleta'),bot('letras','',letras,'letra'),el('h2',{},T('idioma')),
+  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),el('h2',{},T('idioma')),
     el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idioma')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);ajustes(true);hoja.scrollTop=y}},
         el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   $('hojaT').after(i);
   if(foco)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
+
+// Lo que cada persona puede cambiar a su gusto
+function personalizar(){abreHoja(T('personalizar'),bot('colores','',colores,'paleta'),bot('letras','',letras,'letra'))}
 
 // Colores de fondo, botones y texto: se ven al momento; colores.js los guarda y cuida que se lea bien
 function colores(){

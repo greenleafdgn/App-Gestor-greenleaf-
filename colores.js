@@ -1,4 +1,4 @@
-// COLORES y LETRA que elige cada persona en Ajustes: fondo, botones, texto y estilo de texto. Se guardan en su dispositivo.
+// COLORES y LETRA que elige cada persona en Ajustes > Personalizar: fondo, botones, texto y estilo de texto. Se guardan en su dispositivo.
 // Va en <head> para que la pantalla ya salga con ellos. Sin elegir nada, valen los de estilo.css.
 // De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
 (function(){
