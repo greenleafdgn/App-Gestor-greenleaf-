@@ -264,7 +264,7 @@ function letras(foco){
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
-const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor abra inicie lanca o os as aplicacao aplicativo ouvre ouvrir ouvrez lancer demarre demarrer l le les application appli s il te vous plait'.split(' '));
+const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor abra inicie lanca o os as aplicacao aplicativo ouvre ouvrir ouvrez lancer demarre demarrer l le les application appli s il te vous plait apri aprire aprimi esegui eseguire avvia avviare lancia lanciare metti il lo gli i applicazione applicazioni per favore'.split(' '));
 // En chino no hay espacios: «打开» (abre), «请» (por favor)... van pegados al nombre
 function limpia(s){const p=normal(s).replace(/^(请|帮我|打开|启动|开启|运行|\s)+/,'').replace(/(应用程序|应用|程序|一下|吧|\s)+$/,'').split(' ').filter(Boolean);while(p.length&&RELLENO.has(p[0]))p.shift();while(p.length&&RELLENO.has(p[p.length-1]))p.pop();return p.join(' ')}
 function puntos(n,q){if(n===q)return 100;if(n.startsWith(q)||q.startsWith(n))return 85;if(n.includes(q))return 70;const s=new Set(n.split(' '));return q.split(' ').every(p=>s.has(p))?60:0}

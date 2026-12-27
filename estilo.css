@@ -64,7 +64,7 @@ input::placeholder{color:#5c6874;opacity:1}
 .ficha span:only-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:.12em;overflow-wrap:anywhere}
 .ficha.nueva{color:var(--sobre);border-color:var(--sobre);border-style:dashed;background:none;white-space:nowrap}
 .ficha.nueva svg{flex:none;width:1em;height:1em}
-:is(:lang(en),:lang(pt),:lang(fr)) .ficha.nueva{gap:2px;padding:4px 3px;font-size:clamp(12.5px,4.3cqw,17px)}
+:is(:lang(en),:lang(pt),:lang(fr),:lang(it)) .ficha.nueva{gap:2px;padding:4px 3px;font-size:clamp(12.5px,4.3cqw,17px)}
 .ficha[aria-pressed=true]{color:var(--enazul);background:var(--azul);border-color:var(--sobre)}
 .orden{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .orden h2{white-space:nowrap;margin-right:auto}

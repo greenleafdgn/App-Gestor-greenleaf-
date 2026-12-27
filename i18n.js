@@ -1,4 +1,4 @@
-// TEXTOS de Gestal, en español e inglés. Las claves «ins...» son las de instalar.js.
+// TEXTOS de Gestal, en español, inglés, francés e italiano. Las claves «ins...» son las de instalar.js.
 // «|» en una clave = salto de línea dentro del dibujo. {n} = nombre que se sustituye.
 (function(){
 const TEXTOS={
@@ -81,10 +81,90 @@ en:{
   insOfertaP:'Tap “Install”, then tap “Install” again in the window that appears.', insAhoraNo:'Not now',
   insOtroP:'The easiest way is to install it from Chrome.',
   entendido:'Got it', volver:'Back'
+},
+fr:{
+  lema:'Vos apps, bien rangées, sous la main', appNombre:'Gestal',
+  dias:'Bonjour', tardes:'Bon après-midi', noches:'Bonsoir',
+  buscar:'Chercher une app', borrar:'Effacer la recherche', voz:'Ouvrir une app à la voix', ajustes:'Réglages', cerrar:'Fermer',
+  todas:'Toutes', favoritas:'Favorites', ordenar:'Trier', oNombre:'Nom (A–Z)', oUso:'Les plus utilisées', oNuevas:'Ajoutées récemment', oMio:'Mon ordre',
+  verLista:'Voir en liste', verCuadros:'Voir en cases', acceso:'Accès rapide', accNuevo:'Ajouter', accPon:'Choisir les apps en accès rapide', accP:'Touchez les apps à garder sous la main. Ce sont celles qui ont l’étoile.', accMovido:'Accès rapide déplacé', apps:'Mes apps',
+  anadir:'Ajouter des apps', vacioT:'Vous n’avez pas encore d’apps ici', vacioP:'Ajoutez celles que vous utilisez le plus pour les garder sous la main.',
+  nadaT:'Aucune app ne porte ce nom', nadaP:'Essayez un autre mot.', nadaF:'Touchez l’étoile d’une app pour l’avoir ici.', verTodas:'Tout voir',
+  abrir:'Ouvrir', opciones:'Options de {n}', pista:'Laissez le doigt sur une case pour la déplacer.', movida:'Enregistré dans « Mon ordre »', favPon:'Ajouter {n} aux favorites', favQuita:'Retirer {n} des favorites',
+  anadirP:'Touchez celles que vous voulez dans Gestal.', otra:'En ajouter une autre', otraP:'Elle n’est pas dans la liste ? Écrivez son nom et son adresse.',
+  nombre:'Nom', direccion:'Adresse de la page', direccionEj:'Par exemple : france.tv', color:'Couleur', guardar:'Enregistrer', editar:'Changer le nom, l’adresse ou la couleur',
+  errNombre:'Écrivez un nom.', errDir:'Écrivez une adresse comme france.tv', puesta:'Ajoutée', listo:'Terminé',
+  compartir:'Partager', quitar:'Retirer de Gestal', quitada:'{n} n’est plus dans Gestal', deshacer:'Annuler', guardada:'{n} : enregistré', copiado:'Adresse copiée',
+  grupos:'Mon menu', grupo:'Groupe', gNinguno:'Aucun', gElige:'Touchez un groupe pour choisir ses apps.', gApps:'Touchez les apps à mettre dans ce groupe.', gDonde:'Dans quel groupe la mettre ?', gNuevo:'Créer un groupe', gMios:'Vos groupes', gIdeas:'Idées', gElegir:'Choisir des apps', gRenombra:'Changer le nom', gQuitar:'Supprimer ce groupe', gQuitarP:'Les apps ne sont pas effacées : elles restent sans groupe.', gQuitado:'Groupe « {n} » supprimé', gMovido:'Groupes déplacés', gNombre:'Nom du groupe', gCrear:'Créer', gEsta:'Dans le groupe', gNadaP:'Ce groupe est vide.',
+  g_compras:'Achats', g_salud:'Santé',
+  quitarP:'Elle est retirée d’ici seulement. L’app reste sur votre appareil.',
+  caract:'Caractéristiques', cPlay:'Ouvrir dans Google Play', cPlayP:'Vous y verrez les détails de l’app et pourrez toucher « Désinstaller ».', cBusca:'Chercher dans Google Play', cBuscaP:'Si elle est installée, ouvrez-la là-bas et touchez « Désinstaller ».',
+  cAjustes:'Depuis les paramètres', cA1:'Ouvrez les Paramètres de l’appareil.', cA2:'Touchez « Applications ».', cA3:'Cherchez « {n} » et touchez-la.', cA4:'Touchez « Désinstaller ».', cAjustesP:'Sur certains appareils, il faut d’abord toucher « Gérer les applications » ou « Tout afficher ».',
+  cDesins:'Pour la désinstaller', cI1:'Cherchez l’icône de « {n} » sur l’écran d’accueil.', cI2:'Gardez le doigt dessus jusqu’à ce qu’un menu apparaisse.', cI3:'Touchez « Supprimer l’app » et confirmez.',
+  personalizar:'Personnaliser', letras:'Style de texte', le_clasica:'Classique', le_redonda:'Ronde', le_moderna:'Moderne', le_divertida:'Amusante', le_facil:'Facile à lire', le_mano:'À la main',
+  colores:'Couleurs', co_fondo:'Fond', co_botones:'Boutons et cases', co_texto:'Texte', co_nota:'La teinte s’ajuste un peu si besoin, pour que tout reste bien lisible.', co_serie:'Revenir aux couleurs d’origine',
+  col_azul:'Bleu', col_verde:'Vert', col_granate:'Bordeaux', col_morado:'Violet', col_turquesa:'Turquoise', col_gris:'Gris', col_claro:'Clair', col_ambar:'Ambre', col_marron:'Marron', col_auto:'Automatique', col_otro:'Choisir une autre couleur',
+  idiomas:'Langues', info:'Qu’est-ce que Gestal', queEs:'Gestal garde des liens vers vos apps et vos pages. Si l’app est installée, c’est en général elle qui s’ouvre ; sinon, c’est sa page. Vos apps sont enregistrées uniquement sur cet appareil.',
+  vozP:'Quelle application voulez-vous ouvrir ?', vozOigo:'Je vous écoute…', vozNo:'Ce navigateur ne permet pas de parler à l’app. Écrivez le nom dans la recherche.', vozPermiso:'Je n’ai pas l’autorisation d’utiliser le micro. Vous pouvez écrire le nom dans la recherche.', vozNada:'Je ne vous ai pas bien entendu.', vozFalta:'Je n’ai pas trouvé « {n} ».', vozVarias:'J’en ai trouvé plusieurs. Touchez celle que vous voulez :', vozUna:'J’ai trouvé :', vozOtra:'Parler à nouveau',
+  insBoton:'Installer sur ma tablette', insBotonM:'Installer sur mon téléphone', insDibBoton:'Installer sur|ma tablette', insDibBotonM:'Installer sur|mon téléphone',
+  insDibMas:'Ajouter à l’écran|d’accueil', insDibMasI:'Sur l’écran|d’accueil', insDibInstalar:'Installer', insDibAnadir:'Ajouter', insDibNavegador:'Ouvrir dans|le navigateur',
+  insA1:'Touchez les trois points, en haut à droite.', insA2:'Touchez « Ajouter à l’écran d’accueil ».', insA2n:'Vous pouvez aussi voir « Installer et créer un raccourci » ou « Installer l’application ».', insA3:'Touchez « Installer ».',
+  insP1:'Touchez le bouton Partager, en haut à droite.', insP1m:'Touchez le bouton Partager.', insP1mn:'Si vous ne le voyez pas, touchez d’abord les trois points.',
+  insP2:'Touchez « Sur l’écran d’accueil ».', insP2n:'Si vous ne le voyez pas, descendez tout en bas et touchez « Modifier les actions ».', insP3:'Touchez « Ajouter ».', insP3n:'Si « Ouvrir comme app web » apparaît, laissez-le activé.',
+  insFin:'Vous verrez ensuite cette icône sur votre tablette. Touchez-la pour ouvrir l’app.', insFinM:'Vous verrez ensuite cette icône sur votre téléphone. Touchez-la pour ouvrir l’app.',
+  insAppT:'Pour l’installer, ouvrez-la dans {n}', insAppP:'Vous êtes dans une autre app, et on ne peut pas l’installer d’ici.',
+  insAbrirChrome:'Ouvrir dans Chrome', insSiNo:'Si rien ne s’ouvre, suivez ces étapes :',
+  insD1:'Touchez les trois points.', insD1n:'Ils sont dans un coin de l’écran.', insD2:'Touchez « Ouvrir dans le navigateur ».', insD2n:'Vous pouvez aussi voir « Ouvrir dans Chrome », « Ouvrir dans Safari » ou « navigateur externe ».', insD3:'Suivez ensuite les étapes pour l’installer.',
+  insCopiaP:'Vous ne le trouvez pas ? Copiez le lien, ouvrez {n} et collez-le en haut, là où l’on écrit l’adresse.',
+  insCopiar:'Copier le lien', insCopiado:'Lien copié ✓ Ouvrez maintenant {n} et collez-le.', insNoCopiado:'Impossible de copier. Ouvrez {n} et écrivez cette adresse.', insSeguir:'Continuer sans installer',
+  insPcT:'Installer sur une tablette', insPcP:'Ouvrez cette adresse sur la tablette, avec Chrome (Android) ou Safari (iPad), et suivez les étapes :',
+  insOfertaP:'Touchez « Installer », puis de nouveau « Installer » dans la fenêtre qui apparaît.', insAhoraNo:'Pas maintenant',
+  insOtroP:'Le plus simple est de l’installer depuis Chrome.',
+  entendido:'Compris', volver:'Retour'
+},
+it:{
+  lema:'Le tue app, in ordine, sempre con te', appNombre:'Gestal',
+  dias:'Buongiorno', tardes:'Buon pomeriggio', noches:'Buonasera',
+  buscar:'Cerca un’app', borrar:'Cancella la ricerca', voz:'Apri un’app con la voce', ajustes:'Impostazioni', cerrar:'Chiudi',
+  todas:'Tutte', favoritas:'Preferite', ordenar:'Ordina', oNombre:'Nome (A–Z)', oUso:'Le più usate', oNuevas:'Aggiunte di recente', oMio:'Il mio ordine',
+  verLista:'Vedi come elenco', verCuadros:'Vedi come riquadri', acceso:'Accesso rapido', accNuevo:'Aggiungi', accPon:'Scegli le app di accesso rapido', accP:'Tocca le app che vuoi avere a portata di mano. Sono quelle con la stella.', accMovido:'Accesso rapido spostato', apps:'Le mie app',
+  anadir:'Aggiungi app', vacioT:'Qui non hai ancora nessuna app', vacioP:'Aggiungi quelle che usi di più e le avrai sempre a portata di mano.',
+  nadaT:'Non c’è nessuna app con questo nome', nadaP:'Prova con un’altra parola.', nadaF:'Tocca la stella di un’app per averla qui.', verTodas:'Vedi tutte',
+  abrir:'Apri', opciones:'Opzioni di {n}', pista:'Tieni il dito su un riquadro per spostarlo.', movida:'Salvato in «Il mio ordine»', favPon:'Aggiungi {n} alle preferite', favQuita:'Togli {n} dalle preferite',
+  anadirP:'Tocca quelle che vuoi avere in Gestal.', otra:'Aggiungine un’altra', otraP:'Non è nell’elenco? Scrivi il suo nome e il suo indirizzo.',
+  nombre:'Nome', direccion:'Indirizzo della pagina', direccionEj:'Per esempio: raiplay.it', color:'Colore', guardar:'Salva', editar:'Cambia nome, indirizzo o colore',
+  errNombre:'Scrivi un nome.', errDir:'Scrivi un indirizzo come raiplay.it', puesta:'Aggiunta', listo:'Fatto',
+  compartir:'Condividi', quitar:'Togli da Gestal', quitada:'{n} non è più in Gestal', deshacer:'Annulla', guardada:'{n}: salvata', copiado:'Indirizzo copiato',
+  grupos:'Mio menu', grupo:'Gruppo', gNinguno:'Nessuno', gElige:'Tocca un gruppo per scegliere le sue app.', gApps:'Tocca le app che vuoi in questo gruppo.', gDonde:'In quale gruppo la metti?', gNuevo:'Crea un gruppo', gMios:'I tuoi gruppi', gIdeas:'Idee', gElegir:'Scegli le app', gRenombra:'Cambia il nome', gQuitar:'Togli questo gruppo', gQuitarP:'Le app non si cancellano: restano senza gruppo.', gQuitado:'Gruppo «{n}» tolto', gMovido:'Gruppi spostati', gNombre:'Nome del gruppo', gCrear:'Crea', gEsta:'Nel gruppo', gNadaP:'Questo gruppo è vuoto.',
+  g_compras:'Acquisti', g_salud:'Salute',
+  quitarP:'Si toglie solo da qui. L’app resta sul tuo dispositivo.',
+  caract:'Caratteristiche', cPlay:'Apri in Google Play', cPlayP:'Lì vedi i dettagli dell’app e puoi toccare «Disinstalla».', cBusca:'Cerca in Google Play', cBuscaP:'Se è installata, aprila lì e tocca «Disinstalla».',
+  cAjustes:'Dalle impostazioni', cA1:'Apri le Impostazioni del dispositivo.', cA2:'Tocca «App».', cA3:'Cerca «{n}» e toccala.', cA4:'Tocca «Disinstalla».', cAjustesP:'Su alcuni dispositivi bisogna prima toccare «Gestisci app» o «Mostra tutte».',
+  cDesins:'Per disinstallarla', cI1:'Cerca l’icona di «{n}» nella schermata Home.', cI2:'Tienila premuta finché non appare un menu.', cI3:'Tocca «Rimuovi app» e conferma.',
+  personalizar:'Personalizza', letras:'Stile del testo', le_clasica:'Classico', le_redonda:'Rotondo', le_moderna:'Moderno', le_divertida:'Divertente', le_facil:'Facile da leggere', le_mano:'A mano',
+  colores:'Colori', co_fondo:'Sfondo', co_botones:'Pulsanti e riquadri', co_texto:'Testo', co_nota:'Se serve, la tonalità si regola un po’, così tutto si legge bene.', co_serie:'Torna ai colori di sempre',
+  col_azul:'Blu', col_verde:'Verde', col_granate:'Granata', col_morado:'Viola', col_turquesa:'Turchese', col_gris:'Grigio', col_claro:'Chiaro', col_ambar:'Ambra', col_marron:'Marrone', col_auto:'Automatico', col_otro:'Scegli un altro colore',
+  idiomas:'Lingue', info:'Che cos’è Gestal', queEs:'Gestal conserva i link alle tue app e pagine. Se l’app è installata, di solito si apre l’app; se no, si apre la sua pagina. Le tue app sono salvate solo su questo dispositivo.',
+  vozP:'Quale app vuoi aprire?', vozOigo:'Ti ascolto…', vozNo:'Questo browser non permette di parlare all’app. Scrivi il nome nella ricerca.', vozPermiso:'Non ho il permesso di usare il microfono. Puoi scrivere il nome nella ricerca.', vozNada:'Non ti ho sentito bene.', vozFalta:'Non ho trovato «{n}».', vozVarias:'Ne ho trovate diverse. Tocca quella che vuoi:', vozUna:'Ho trovato:', vozOtra:'Parla di nuovo',
+  insBoton:'Installa sul mio tablet', insBotonM:'Installa sul mio telefono', insDibBoton:'Installa sul|mio tablet', insDibBotonM:'Installa sul|mio telefono',
+  insDibMas:'Aggiungi a|schermata Home', insDibMasI:'Aggiungi alla|schermata Home', insDibInstalar:'Installa', insDibAnadir:'Aggiungi', insDibNavegador:'Apri nel|browser',
+  insA1:'Tocca i tre puntini, in alto a destra.', insA2:'Tocca «Aggiungi a schermata Home».', insA2n:'Potresti anche vedere «Installa e crea scorciatoia» o «Installa app».', insA3:'Tocca «Installa».',
+  insP1:'Tocca il pulsante Condividi, in alto a destra.', insP1m:'Tocca il pulsante Condividi.', insP1mn:'Se non lo vedi, tocca prima i tre puntini.',
+  insP2:'Tocca «Aggiungi alla schermata Home».', insP2n:'Se non lo vedi, scorri fino in fondo e tocca «Modifica azioni».', insP3:'Tocca «Aggiungi».', insP3n:'Se appare «Apri come app web», lascialo attivo.',
+  insFin:'Poi vedrai questa icona sul tuo tablet. Toccala per aprire l’app.', insFinM:'Poi vedrai questa icona sul tuo telefono. Toccala per aprire l’app.',
+  insAppT:'Per installarla, aprila in {n}', insAppP:'Ora sei dentro un’altra app e da qui non si può installare.',
+  insAbrirChrome:'Apri in Chrome', insSiNo:'Se non si apre, segui questi passaggi:',
+  insD1:'Tocca i tre puntini.', insD1n:'Sono in un angolo dello schermo.', insD2:'Tocca «Apri nel browser».', insD2n:'Potresti anche vedere «Apri in Chrome», «Apri in Safari» o «browser esterno».', insD3:'Lì segui i passaggi per installarla.',
+  insCopiaP:'Non lo trovi? Copia il link, apri {n} e incollalo in alto, dove si scrive l’indirizzo.',
+  insCopiar:'Copia link', insCopiado:'Link copiato ✓ Ora apri {n} e incollalo.', insNoCopiado:'Non è stato possibile copiarlo. Apri {n} e scrivi questo indirizzo.', insSeguir:'Continua senza installare',
+  insPcT:'Installa su un tablet', insPcP:'Apri questo indirizzo sul tablet, con Chrome (Android) o Safari (iPad), e segui i passaggi:',
+  insOfertaP:'Tocca «Installa» e poi di nuovo «Installa» nella finestra che appare.', insAhoraNo:'Non ora',
+  insOtroP:'La cosa più facile è installarla da Chrome.',
+  entendido:'Ho capito', volver:'Indietro'
 }};
 // Idiomas de Ajustes, en su orden: código, nombre y región (para fechas, voz y letra).
-// Portugués, francés y chino están traducidos en el commit 7239335 (textos y su línea aquí); el resto de la app ya los admite.
-const IDIOMAS=[['en','English','en-GB'],['es','Español','es-ES']];
+// Portugués y chino están traducidos en el commit 7239335 (textos y su línea aquí; faltan los de Personalizar); el resto de la app ya los admite.
+const IDIOMAS=[['en','English','en-GB'],['es','Español','es-ES'],['fr','Français','fr-FR'],['it','Italiano','it-IT']];
 const CLAVE='gestal-idioma',avisos=[];
 let idioma=(()=>{try{const g=localStorage.getItem(CLAVE);if(TEXTOS[g])return g}catch(e){}
   // Sin elegir: el primero del dispositivo que esté en Gestal; si no hay ninguno, inglés
