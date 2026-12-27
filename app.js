@@ -163,7 +163,7 @@ function opciones(a){
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
     bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();hoja.close();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
-    el('p',{class:'centro',style:'font-size:18px;font-weight:400'},T('quitarP')))}
+    el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')))}
 
 // Características: ver, actualizar o desinstalar la app. Una web no puede abrir los ajustes de otra app (Android solo deja a Chrome abrir
 // lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.

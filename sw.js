@@ -1,6 +1,6 @@
 // Gestal: funciona sin conexión. Cambiar VER en cada versión nueva.
 const VER='gestal-1.1',NUCLEO=['./','index.html','estilo.css','i18n.js','instalar.js','app.js','manifest.json','logo.png','cubos.png','iconos/icono-192.png',
-  'fuentes/fuentes.css','fuentes/CaveatBrush-latin.woff2','fuentes/AtkinsonHyperlegible-400-latin.woff2','fuentes/AtkinsonHyperlegible-700-latin.woff2'];
+  'fuentes/fuentes.css','fuentes/PlayfairDisplay-latin.woff2','fuentes/Lora-latin.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VER).then(c=>c.addAll(NUCLEO)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('gestal-')&&k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // De la caché al instante y, a la vez, se guarda la última versión de la red
