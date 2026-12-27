@@ -18,7 +18,7 @@ const chrome=android&&/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|Duc
 const INTENT='intent://'+WEB+'/?instalar=1#Intent;scheme=https;package=com.android.chrome;end';
 
 const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#1f2933;text-align:center;
-  font:700 21px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(160deg,#eef1f4,#cfd9e3 55%,#aebccb)}
+  font:700 21px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(160deg,#cbdbee,#9fb9d8 55%,#809fc6)}
 #insV.show{display:flex}
 #insV .den{margin:auto;width:100%;max-width:1060px;padding:max(22px,env(safe-area-inset-top)) 20px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px}
 #insV h2{margin:0;font-size:clamp(27px,4.6vmin,38px);line-height:1.15;text-wrap:balance;outline:0}
