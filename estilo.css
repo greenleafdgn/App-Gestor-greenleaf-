@@ -6,7 +6,6 @@ body{margin:0;min-height:100dvh;color:var(--tinta);font:500 20px/1.35 var(--letr
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--fondo)}
 /* Chino: estas letras no tienen sus signos; se usan las del dispositivo, y las frases cortas se parten por la puntuación */
 :lang(zh) body,:lang(zh) #insV,:lang(zh) .insB{font-family:var(--letra),"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
-:lang(zh) .cab p{word-break:keep-all}
 button,input{font:inherit;color:var(--tinta)}
 button{cursor:pointer}
 :focus-visible{outline:4px solid var(--foco);outline-offset:2px}
@@ -30,7 +29,10 @@ h2{margin:0;font-size:22px;line-height:1.2}
 .tit{width:max-content;transform:rotate(-6deg)}
 h1,.vtag,.cab p{padding:0 6px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;background:linear-gradient(100deg,#1c3f7c 9%,#8a1050 45%,#a5660c 76%,#a5660c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 3px rgba(20,38,64,.35))}
 h1{margin:0;font-size:58px;line-height:1.1}
-.cab p{width:fit-content;max-width:7.6em;margin:4px 0 0 -6px;background-image:linear-gradient(100deg,#1c3f7c 6%,#8a1050 34%,#a5660c 60%,#a5660c);font-size:23px;line-height:1.2;text-wrap:balance;filter:drop-shadow(0 1px 0 #fff)}
+.cab p{width:max-content;margin:4px 0 0 -6px;background-image:linear-gradient(100deg,#1c3f7c 6%,#8a1050 34%,#a5660c 60%,#a5660c);font-size:23px;line-height:1.2;filter:drop-shadow(0 1px 0 #fff)}
+.cab p span{display:block}
+.cab p span:nth-child(2){margin-left:2.2em}
+@media(max-width:335px){.cab p{font-size:20px}.cab{background-size:auto 84px,auto}}
 .vtag{width:max-content;margin:-6px 2px 0 auto;font-size:30px;line-height:1.1}
 
 .saludo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 14px;border-radius:20px}

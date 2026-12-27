@@ -1,9 +1,9 @@
 // TEXTOS de Gestal, en español, inglés, francés e italiano. Las claves «ins...» son las de instalar.js.
-// «|» en una clave = salto de línea dentro del dibujo. {n} = nombre que se sustituye.
+// «|» en un texto = salto de línea (lema y dibujos). {n} = nombre que se sustituye.
 (function(){
 const TEXTOS={
 es:{
-  lema:'Tus apps, ordenadas y a mano', appNombre:'Gestal',
+  lema:'Tus apps,|ordenadas|y a mano', appNombre:'Gestal',
   dias:'Buenos días', tardes:'Buenas tardes', noches:'Buenas noches',
   buscar:'Buscar una app', borrar:'Borrar la búsqueda', voz:'Abrir una app con la voz', ajustes:'Ajustes', cerrar:'Cerrar',
   todas:'Todas', favoritas:'Favoritas', ordenar:'Ordenar', oNombre:'Nombre (A–Z)', oUso:'Las que más uso', oNuevas:'Añadidas recientemente', oMio:'Mi orden',
@@ -43,7 +43,7 @@ es:{
   entendido:'Entendido', volver:'Volver'
 },
 en:{
-  lema:'Your apps, tidy and close to hand', appNombre:'Gestal',
+  lema:'Your apps,|tidy and|close to hand', appNombre:'Gestal',
   dias:'Good morning', tardes:'Good afternoon', noches:'Good evening',
   buscar:'Search for an app', borrar:'Clear the search', voz:'Open an app with your voice', ajustes:'Settings', cerrar:'Close',
   todas:'All', favoritas:'Favourites', ordenar:'Sort', oNombre:'Name (A–Z)', oUso:'Most used', oNuevas:'Recently added', oMio:'My order',
@@ -83,7 +83,7 @@ en:{
   entendido:'Got it', volver:'Back'
 },
 fr:{
-  lema:'Vos apps, bien rangées, sous la main', appNombre:'Gestal',
+  lema:'Vos apps,|rangées,|sous la main', appNombre:'Gestal',
   dias:'Bonjour', tardes:'Bon après-midi', noches:'Bonsoir',
   buscar:'Chercher une app', borrar:'Effacer la recherche', voz:'Ouvrir une app à la voix', ajustes:'Réglages', cerrar:'Fermer',
   todas:'Toutes', favoritas:'Favorites', ordenar:'Trier', oNombre:'Nom (A–Z)', oUso:'Les plus utilisées', oNuevas:'Ajoutées récemment', oMio:'Mon ordre',
@@ -123,7 +123,7 @@ fr:{
   entendido:'Compris', volver:'Retour'
 },
 it:{
-  lema:'Le tue app, in ordine, sempre con te', appNombre:'Gestal',
+  lema:'Le tue app,|in ordine,|sempre con te', appNombre:'Gestal',
   dias:'Buongiorno', tardes:'Buon pomeriggio', noches:'Buonasera',
   buscar:'Cerca un’app', borrar:'Cancella la ricerca', voz:'Apri un’app con la voce', ajustes:'Impostazioni', cerrar:'Chiudi',
   todas:'Tutte', favoritas:'Preferite', ordenar:'Ordina', oNombre:'Nome (A–Z)', oUso:'Le più usate', oNuevas:'Aggiunte di recente', oMio:'Il mio ordine',
@@ -174,6 +174,7 @@ const t=(k,v)=>{let s=TEXTOS[idioma][k]??TEXTOS.es[k]??k;if(v)for(const x in v)s
 function aplica(){
   document.documentElement.lang=region();
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-t-lineas]').forEach(e=>e.replaceChildren(...t(e.dataset.tLineas).split('|').map(l=>{const s=document.createElement('span');s.textContent=l+' ';return s})));
   document.querySelectorAll('[data-t-eti]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.tEti)));
   document.querySelectorAll('[data-t-pon]').forEach(e=>e.placeholder=t(e.dataset.tPon));
 }
