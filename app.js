@@ -10,12 +10,12 @@ const PATRON={
   micro:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
-// Sugerencias para añadir con un toque: nombre, dirección y color (posición en COLORES)
+// Sugerencias para añadir con un toque: nombre, dirección, color (posición en COLORES) y nombre de la app en Google Play
 const CATALOGO=[
-  ['WhatsApp','whatsapp://send',3],['YouTube','https://www.youtube.com/',5],['Gmail','https://mail.google.com/',1],['Google Maps','https://www.google.com/maps',0],
-  ['Facebook','https://www.facebook.com/',0],['Instagram','https://www.instagram.com/',4],['TikTok','https://www.tiktok.com/',7],['Google Fotos','https://photos.google.com/',2],
-  ['Google','https://www.google.com/',6],['RTVE Play','https://www.rtve.es/play/',5],['El tiempo (AEMET)','https://www.aemet.es/',6],['Spotify','https://open.spotify.com/',3],
-  ['Netflix','https://www.netflix.com/',1],['Amazon','https://www.amazon.es/',2],['Pinterest','https://www.pinterest.es/',1],['Wikipedia','https://es.wikipedia.org/',7],
+  ['WhatsApp','whatsapp://send',3,'com.whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm'],['Google Maps','https://www.google.com/maps',0,'com.google.android.apps.maps'],
+  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana'],['Instagram','https://www.instagram.com/',4,'com.instagram.android'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically'],['Google Fotos','https://photos.google.com/',2,'com.google.android.apps.photos'],
+  ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox'],['RTVE Play','https://www.rtve.es/play/',5,'rtve.tablet.android'],['El tiempo (AEMET)','https://www.aemet.es/',6,'es.aemet'],['Spotify','https://open.spotify.com/',3,'com.spotify.music'],
+  ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient'],['Amazon','https://www.amazon.es/',2,'com.amazon.mShop.android.shopping'],['Pinterest','https://www.pinterest.es/',1,'com.pinterest'],['Wikipedia','https://es.wikipedia.org/',7,'org.wikipedia'],
   ['Colores','https://colores.greenleafdgn.com/',4]
 ];
 
@@ -159,6 +159,7 @@ function opciones(a){
   [antes,despues].forEach(b=>b.disabled&&(b.style.opacity=.45));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   abreHoja(a.nombre,cubo(a,'grande'),ab,
+    bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
     el('p',{class:'centro',style:'font-size:20px'},`${T('oMio')}: ${i+1} / ${l.length}`),el('div',{class:'dos'},antes,despues),
@@ -166,6 +167,20 @@ function opciones(a){
       else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
     bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();hoja.close();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
     el('p',{class:'centro',style:'font-size:18px;font-weight:400'},T('quitarP')))}
+
+// Características: ver, actualizar o desinstalar la app. Una web no puede abrir los ajustes de otra app (Android solo deja a Chrome abrir
+// lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.
+const APPLE=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+function caracteristicas(a){
+  const id=CATALOGO.find(c=>c[1]===a.url)?.[3],propia=/^https:\/\/([^/]+\.)?greenleafdgn\.com\//.test(a.url);
+  const web='https://play.google.com/store/'+(id?'apps/details?id='+id:'search?c=apps&q='+encodeURIComponent(a.nombre));
+  const href=id&&/Android/i.test(navigator.userAgent)?`intent://details?id=${id}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
+  const pasos=(...k)=>el('ol',{class:'pasos'},...k.map(x=>el('li',{},T(x,{n:a.nombre}))));
+  abreHoja(T('caract'),el('div',{class:'quien'},cubo(a),el('strong',{},a.nombre)),
+    ...(APPLE?[el('h2',{},T('cDesins')),pasos('cI1','cI2','cI3')]
+      :[...(propia?[]:[el('a',{class:'bot azul',href,target:href===web?'_blank':undefined,rel:'noopener'},T(id?'cPlay':'cBusca')),el('p',{},T(id?'cPlayP':'cBuscaP'))]),
+        el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
+    bot('volver','',()=>opciones(a)))}
 
 function ajustes(){
   const ins=el('button',{type:'button'});

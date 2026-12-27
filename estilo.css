@@ -140,6 +140,10 @@ legend{padding:0;font-weight:700}
 .colores input:focus-visible+.cubo{outline:4px solid var(--foco);outline-offset:3px}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dos .bot{padding:8px 10px;font-size:19px}
+.quien{display:flex;align-items:center;gap:14px;color:#fff;font-size:23px;overflow-wrap:anywhere}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:paso;display:grid;gap:10px}
+.pasos li{counter-increment:paso;display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 14px;border-radius:18px;background:var(--papel);border:1px solid var(--borde);line-height:1.25}
+.pasos li::before{content:counter(paso);width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--azul);font-weight:700}
 .grande{align-self:center}
 .grande.cubo{width:110px;height:110px;font-size:60px;border-radius:22px}
 .oye{align-self:center;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(#2f62b0,#1c3f7c);margin:16px 0}
