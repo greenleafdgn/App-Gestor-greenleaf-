@@ -115,7 +115,7 @@ function pinta(){
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
-  $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null),
+  $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre)),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){cambiaFav(a);pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
   $('pista').hidden=!!D.movida||ver.length<2;
