@@ -33,7 +33,7 @@ function direccion(s){
   try{const u=new URL(s);return /^https?:$/.test(u.protocol)&&/^[^.\s]+(\.[^.\s]+)+$/.test(u.hostname)?u.href:null}catch(e){return null}}
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Mn}+/gu,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
 function ordenadas(){
-  const a=[...D.apps],n=(x,y)=>x.nombre.localeCompare(y.nombre,I18N.idioma,{sensitivity:'base'});
+  const a=[...D.apps],n=(x,y)=>x.nombre.localeCompare(y.nombre,I18N.region,{sensitivity:'base'});
   if(D.orden==='nombre')a.sort(n);else if(D.orden==='uso')a.sort((x,y)=>(y.usos||0)-(x.usos||0)||n(x,y));else if(D.orden==='nuevas')a.sort((x,y)=>y.fecha-x.fecha);
   return a}
 
@@ -124,7 +124,7 @@ function pinta(){
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
 function tictac(){
-  const d=new Date(),h=d.getHours(),l=I18N.idioma==='es'?'es-ES':'en-GB';
+  const d=new Date(),h=d.getHours(),l=I18N.region;
   $('saludo').textContent=T(h>=6&&h<14?'dias':h>=14&&h<21?'tardes':'noches');
   const f=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});$('fecha').textContent=f[0].toUpperCase()+f.slice(1);
   $('hora').textContent=d.toLocaleTimeString(l,{hour:'2-digit',minute:'2-digit'})}
@@ -218,15 +218,21 @@ function caracteristicas(a){
         el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
     bot('volver','',()=>opciones(a)))}
 
-function ajustes(){
+function ajustes(foco){
   const ins=el('button',{type:'button'});
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),ins,el('h2',{},T('idioma')),bot('idiomaOtro','',()=>{I18N.cambia();ajustes()}),el('p',{},T('queEs')))}
+  abreHoja(T('ajustes'),ins,el('h2',{},T('idioma')),
+    el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idioma')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
+      return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);ajustes(true);hoja.scrollTop=y}},
+        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),
+    el('p',{},T('queEs')));
+  if(foco)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
-const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor'.split(' '));
-function limpia(s){const p=normal(s).split(' ').filter(Boolean);while(p.length&&RELLENO.has(p[0]))p.shift();while(p.length&&RELLENO.has(p[p.length-1]))p.pop();return p.join(' ')}
+const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor abra inicie lanca o os as aplicacao aplicativo ouvre ouvrir ouvrez lancer demarre demarrer l le les application appli s il te vous plait'.split(' '));
+// En chino no hay espacios: «打开» (abre), «请» (por favor)... van pegados al nombre
+function limpia(s){const p=normal(s).replace(/^(请|帮我|打开|启动|开启|运行|\s)+/,'').replace(/(应用程序|应用|程序|一下|吧|\s)+$/,'').split(' ').filter(Boolean);while(p.length&&RELLENO.has(p[0]))p.shift();while(p.length&&RELLENO.has(p[p.length-1]))p.pop();return p.join(' ')}
 function puntos(n,q){if(n===q)return 100;if(n.startsWith(q)||q.startsWith(n))return 85;if(n.includes(q))return 70;const s=new Set(n.split(' '));return q.split(' ').every(p=>s.has(p))?60:0}
 function encuentra(dichos){
   let varias=[];
@@ -237,7 +243,7 @@ function encuentra(dichos){
 function voz(){
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){aviso(T('vozNo'));return}
   const r=new R(),o=el('div',{class:'oye va',html:dib('micro')}),m=el('p',{class:'centro',role:'status'},T('vozOigo')),res=el('div',{class:'cuerpo',style:'margin:0'});
-  r.lang=I18N.idioma==='es'?'es-ES':'en-GB';r.maxAlternatives=5;r.interimResults=false;
+  r.lang=I18N.region;r.maxAlternatives=5;r.interimResults=false;
   let hecho=false;
   const fin=(texto,apps=[])=>{hecho=true;o.classList.remove('va');m.textContent=texto;
     res.replaceChildren(...apps.map(a=>{const e=enlace(a,cubo(a),`${T('abrir')} ${a.nombre}`);e.className='bot azul';e.addEventListener('click',()=>setTimeout(()=>hoja.close(),300));return e}),bot('vozOtra','',voz,'micro'))};

@@ -68,7 +68,7 @@ const ventana=(b)=>svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill=
 const paso=(n,dib,t,nota)=>`<li><span class="num">${n}</span>${dib}<div>${T(t)}${nota?`<small>${T(nota)}</small>`:''}</div></li>`;
 const PASOS={
   android:()=>paso(1,pantalla(aro(165,32,16)+puntos(165,32,1)),'insA1')+paso(2,menu(T('insDibMas'),MAS),'insA2','insA2n')+paso(3,ventana(T('insDibInstalar')),'insA3'),
-  ipad:()=>paso(1,pantalla(aro(165,32,17)+compartir(165,31,1)),movil?'insP1m':'insP1',movil?'insP1mn':'')+paso(2,menu(T('insDibMas'),MAS),'insP2','insP2n')+paso(3,ventana(T('insDibAnadir')),'insP3','insP3n'),
+  ipad:()=>paso(1,pantalla(aro(165,32,17)+compartir(165,31,1)),movil?'insP1m':'insP1',movil?'insP1mn':'')+paso(2,menu(T('insDibMasI'),MAS),'insP2','insP2n')+paso(3,ventana(T('insDibAnadir')),'insP3','insP3n'),
   // Dentro de otra app: el menú de los tres puntos cambia de sitio según la app, por eso se dibujan los puntos grandes y no un lugar
   app:()=>paso(1,svg(aro(58,65,36)+`<g transform="translate(58 65) scale(2)">${puntos(0,0,0)}</g>`+aro(146,65,36)+`<g transform="translate(146 65) scale(2)">${puntos(0,0,1)}</g>`),'insD1','insD1n')
     +paso(2,menu(T('insDibNavegador'),MUNDO),'insD2','insD2n')
