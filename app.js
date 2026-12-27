@@ -155,15 +155,11 @@ function grupoPara(a){
   abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),bot('gNinguno','',()=>pon('')),nuevoGrupo(pon))}
 
 function opciones(a){
-  const mueve=p=>()=>{const l=ordenadas(),i=l.indexOf(a),j=i+p;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];D.apps=l;D.orden='mio';guarda();opciones(a)};
-  const l=ordenadas(),i=l.indexOf(a),antes=bot('subir','',mueve(-1)),despues=bot('bajar','',mueve(1));antes.disabled=i===0;despues.disabled=i===l.length-1;
-  [antes,despues].forEach(b=>b.disabled&&(b.style.opacity=.45));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
-    el('p',{class:'centro',style:'font-size:20px'},`${T('oMio')}: ${i+1} / ${l.length}`),el('div',{class:'dos'},antes,despues),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
     bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();hoja.close();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
