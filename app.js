@@ -21,7 +21,7 @@ const CATALOGO=[
 
 // ---- DATOS ----
 const CLAVE='gestal-datos';
-let D={apps:[],orden:'nombre',vista:'lista'};
+let D={apps:[],orden:'nombre',vista:'cuadros'};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.apps))D={...D,...g}}catch(e){}
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}};
 const nuevoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -68,7 +68,7 @@ function pinta(){
   const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
   $('conApps').hidden=!hay;
   $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
-  $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{},a.nombre))));
+  $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),el('small',{},T('abrir')))));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...usados().map(g=>['g:'+g,nomGrupo(g)])].map(([f,n])=>
     el('button',{class:'ficha',type:'button','data-filtro':f,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();[...$('fichas').children].find(b=>b.dataset.filtro===f)?.focus({preventScroll:true})}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
@@ -76,7 +76,8 @@ function pinta(){
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').value=D.orden;$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
-  $('lista').replaceChildren(...ver.map(a=>el('li',{},enlace(a,cubo(a),el('span',{},a.nombre)),
+  $('lista').replaceChildren(...ver.map(a=>el('li',{},cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null,
+    enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros?el('span',{class:'abre'},T('abrir')):null),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){a.fav=!a.fav;guarda();pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
