@@ -12,8 +12,8 @@ h2{margin:0;font-size:22px;line-height:1.2}
 :is(.red,.bot,.lis,.oye,.catalogo,.ficha) svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Cabecera: los cubos de metal, con el título y la versión */
-.cab{position:relative;padding:10px 16px 14px;border-radius:24px;border:1px solid #fff;background:url(cubos.png) right 12px bottom 8px/auto 116px no-repeat,linear-gradient(115deg,#eef2f6,#c4d3e3 55%,#a9bed4);box-shadow:0 4px 16px rgba(31,41,51,.2)}
-@media(max-width:350px){.cab{background-size:auto 98px,auto}}
+.cab{position:relative;padding:10px 16px 14px;border-radius:24px;border:1px solid #fff;background:url(cubos.png) right 46px bottom 10px/auto 116px no-repeat,linear-gradient(115deg,#eef2f6,#c4d3e3 55%,#a9bed4);box-shadow:0 4px 16px rgba(31,41,51,.2)}
+@media(max-width:350px){.cab{background-size:auto 92px,auto;background-position:right 24px bottom 8px,0 0}}
 .cab p{margin:12px 0 0;max-width:9.5em;font-weight:700;line-height:1.25;text-wrap:balance}
 .cab .red{position:absolute;right:12px;top:12px}
 .tit{width:max-content}
