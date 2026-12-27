@@ -37,6 +37,11 @@ function ordenadas(){
   if(D.orden==='nombre')a.sort(n);else if(D.orden==='uso')a.sort((x,y)=>(y.usos||0)-(x.usos||0)||n(x,y));else if(D.orden==='nuevas')a.sort((x,y)=>y.fecha-x.fecha);
   return a}
 
+// Acceso rápido: las favoritas, tantas como se quiera, con su propio orden en D.acceso; las nuevas van al final
+if(!Array.isArray(D.acceso))D.acceso=ordenadas().filter(a=>a.fav).map(a=>a.id);
+const accesos=()=>{const p=a=>{const i=D.acceso.indexOf(a.id);return i<0?D.acceso.length:i};return D.apps.filter(a=>a.fav).sort((a,b)=>p(a)-p(b))};
+function cambiaFav(a){a.fav=!a.fav;if(a.fav)D.acceso=[...D.acceso.filter(i=>i!==a.id),a.id];guarda()}
+
 // Grupos: los que cree cada persona, en D.grupos y en su orden, aunque estén vacíos. Cada app está en uno o en ninguno.
 // Los propuestos se guardan con «#» y cambian con el idioma; los demás, con su nombre.
 const PROPUESTOS=['#compras','#salud'];
@@ -82,20 +87,22 @@ menu.addEventListener('keydown',e=>{
   const l=[...menu.children],i=l.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:l.length-1}[e.key];
   if(e.key==='Escape'){e.preventDefault();cierraMenu(true)}else if(n!==undefined){e.preventDefault();l[(n+l.length)%l.length].focus()}});
 
-// Fila de grupos: se desliza hacia los lados y se difumina por donde hay más
-function bordes(){const f=$('fichas'),x=f.scrollLeft;f.classList.toggle('izq',x>4);f.classList.toggle('der',x<f.scrollWidth-f.clientWidth-4)}
+// Filas de acceso rápido y de grupos: se deslizan hacia los lados y se difuminan por donde hay más
+const FILAS=[$('tira'),$('fichas')];
+function bordes(){for(const f of FILAS){const x=f.scrollLeft;f.classList.toggle('izq',x>4);f.classList.toggle('der',x<f.scrollWidth-f.clientWidth-4)}}
 function verFicha(foco){
   const f=$('fichas'),b=[...f.children].find(b=>b.dataset.filtro===filtro);if(!b)return;if(foco)b.focus({preventScroll:true});
   f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-$('fichas').addEventListener('scroll',bordes,{passive:true});addEventListener('resize',bordes);
+FILAS.forEach(f=>f.addEventListener('scroll',bordes,{passive:true}));addEventListener('resize',bordes);
 
 // ---- PANTALLA PRINCIPAL ----
 function pinta(){
   if(filtro.startsWith('g:')&&!D.grupos.includes(filtro.slice(2)))filtro='todas';
-  const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
+  const hay=D.apps.length>0;
   $('conApps').hidden=!hay;
-  $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
-  $('tira').replaceChildren(...fav.map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}));
+  $('acceso').hidden=!!busca||filtro!=='todas';
+  $('tira').replaceChildren(...accesos().map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}),
+    el('button',{class:'nuevo',type:'button','aria-label':T('accPon'),onclick:eligeAccesos},el('span',{class:'cubo',html:dib('mas')}),el('span',{class:'nom'},T('accNuevo'))));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>
     el('button',{class:'ficha',type:'button','data-filtro':f,'data-id':g,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();verFicha(true)}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
@@ -105,7 +112,7 @@ function pinta(){
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
   $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null),
-    el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){a.fav=!a.fav;guarda();pinta()}}),
+    el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){cambiaFav(a);pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
   $('pista').hidden=!!D.movida||ver.length<2;
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
@@ -167,6 +174,11 @@ function appsDe(g){
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
   pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;hoja.close();verFicha()}),
     ...(D.grupos.includes(g)?[bot('gRenombra','',()=>renombra(g)),bot('gQuitar','rojo',()=>quitaGrupo(g)),el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('gQuitarP'))]:[]))}
+// Apps que se quieren en acceso rápido
+function eligeAccesos(){
+  const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,!!a.fav,'',()=>{cambiaFav(a);pon(i)})));
+    if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
+  pon();abreHoja(T('acceso'),el('p',{},T('accP')),ul,bot('listo','azul',()=>hoja.close()))}
 function cambiaGrupo(g,otro){D.apps.forEach(a=>{if(a.grupo===g)a.grupo=otro})}
 function renombra(g){
   abreHoja(T('gRenombra'),nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
@@ -233,7 +245,8 @@ function voz(){
   abreHoja(T('vozP'),o,m,res);
   try{r.start()}catch(e){fin(T('vozNada'))}}
 
-// ---- MOVER CON EL DEDO: se deja el dedo sobre una casilla, se levanta y se arrastra (con ratón, basta arrastrar). Al soltar queda en «Mi orden» ----
+// ---- MOVER CON EL DEDO: se deja el dedo sobre una casilla, se levanta y se arrastra (con ratón, basta arrastrar). Al soltar queda en «Mi orden».
+// Acceso rápido y grupos guardan cada uno su propio orden ----
 (function(){
   const raiz=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');
   let c=null,espera=0; // c: casilla o grupo que se está tocando {e,caja,x,y,x0,y0,dx,dy,va,antes}
@@ -250,7 +263,7 @@ function voz(){
       if(l.indexOf(otra)>l.indexOf(e))otra.after(e);else otra.before(e);
       if(!quieto.matches)l.forEach((h,i)=>{if(h===e)return;const r=h.getBoundingClientRect(),s=sitios[i];if(r.left!==s.left||r.top!==s.top)h.animate([{transform:`translate(${s.left-r.left}px,${s.top-r.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})})}
     e.style.transform='none';const b=e.getBoundingClientRect();e.style.transform=`translate(${x-c.dx-b.left}px,${y-c.dy-b.top}px) scale(1.05)`}
-  // Cerca de los bordes, la pantalla (o la tira de acceso rápido) se desliza sola
+  // Cerca de los bordes, la pantalla (o la fila) se desliza sola
   function desliza(){
     if(!c?.va)return;
     const lado=lateral(),p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
@@ -262,13 +275,13 @@ function voz(){
     const {e,va,corre,antes,caja}=c,ids=va&&orden();c=null;if(va||corre)setTimeout(()=>raiz.classList.remove('moviendo'),va?300:50);if(!va)return;
     e.classList.remove('lleva');e.style.transform='';
     if(!vale||ids.join()===antes.join())return pinta();
-    if(caja.id==='fichas'){D.grupos=ids;guarda();pinta();return aviso(T('gMovido'),T('deshacer'),()=>{D.grupos=antes;guarda();pinta()})}
+    if(caja.id!=='lista'){const k=caja.id==='fichas'?'grupos':'acceso';D[k]=ids;guarda();pinta();return aviso(T(k==='grupos'?'gMovido':'accMovido'),T('deshacer'),()=>{D[k]=antes;guarda();pinta()})}
     // Las que se ven cambian entre sí sus sitios; las que no se ven se quedan donde estaban
     const previo={apps:D.apps,orden:D.orden,movida:D.movida},ver=new Set(ids),cola=ids.map(i=>D.apps.find(a=>a.id===i));
     D.apps=ordenadas().map(a=>ver.has(a.id)?cola.shift():a);D.orden='mio';D.movida=true;guarda();pinta();
     aviso(T('movida'),T('deshacer'),()=>{Object.assign(D,previo);guarda();pinta()})}
   for(const caja of [$('lista'),$('tira'),$('fichas')]){
-    const fila=caja.id==='fichas'; // con ratón, arrastrar la fila de grupos la desliza; para mover uno, se deja pulsado
+    const fila=caja.id!=='lista'; // con ratón, arrastrar una fila la desliza; para mover algo de sitio, se deja pulsado
     caja.addEventListener('pointerdown',ev=>{
       if(c||!ev.isPrimary||ev.button)return;const e=ev.target.closest('[data-id]'),raton=ev.pointerType==='mouse';if(!e&&!(fila&&raton))return;
       c={e,caja,fila,s0:caja.scrollLeft,id:ev.pointerId,raton,x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,va:false};
