@@ -37,6 +37,15 @@ function ordenadas(){
   if(D.orden==='nombre')a.sort(n);else if(D.orden==='uso')a.sort((x,y)=>(y.usos||0)-(x.usos||0)||n(x,y));else if(D.orden==='nuevas')a.sort((x,y)=>y.fecha-x.fecha);
   return a}
 
+// Grupos: cada app está en uno o en ninguno. Los propuestos se guardan con «#» y cambian con el idioma; los demás, con su nombre.
+const PROPUESTOS=['#familia','#noticias','#juegos','#compras','#salud'];
+const nomGrupo=g=>g[0]==='#'?T('g_'+g.slice(1)):g;
+const usados=()=>[...new Set(D.apps.map(a=>a.grupo).filter(Boolean))].sort((x,y)=>nomGrupo(x).localeCompare(nomGrupo(y),I18N.idioma));
+const todosGrupos=()=>[...PROPUESTOS,...usados().filter(g=>!PROPUESTOS.includes(g))];
+// Si ya hay un grupo con ese nombre, se usa ese
+const grupoDe=s=>{s=s.replace(/^[#\s]+/,'').trim();return s&&(todosGrupos().find(g=>normal(nomGrupo(g))===normal(s))||s)};
+const enFiltro=a=>filtro==='todas'||(filtro==='favoritas'?a.fav:a.grupo===filtro.slice(2));
+
 // ---- PIEZAS ----
 function el(tag,props={},...hijos){
   const e=document.createElement(tag);
@@ -53,15 +62,18 @@ function aviso(texto,accion,fn){
 
 // ---- PANTALLA PRINCIPAL ----
 function pinta(){
+  if(filtro.startsWith('g:')&&!usados().includes(filtro.slice(2)))filtro='todas';
   const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
   $('conApps').hidden=!hay;
   $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
   $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{},a.nombre))));
-  document.querySelectorAll('[data-filtro]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filtro===filtro));
+  $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...usados().map(g=>['g:'+g,nomGrupo(g)])].map(([f,n])=>
+    el('button',{class:'ficha',type:'button','data-filtro':f,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();[...$('fichas').children].find(b=>b.dataset.filtro===f)?.focus({preventScroll:true})}},n)),
+    el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
   const cuadros=D.vista==='cuadros';
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').value=D.orden;$('lista').className=cuadros?'cuadros':'';
-  const q=normal(busca),ver=ordenadas().filter(a=>(filtro==='todas'||a.fav)&&(!q||normal(a.nombre).includes(q)));
+  const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
   $('lista').replaceChildren(...ver.map(a=>el('li',{},enlace(a,cubo(a),el('span',{},a.nombre)),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){a.fav=!a.fav;guarda();pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
@@ -105,6 +117,23 @@ function anadir(){
   abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>hoja.close()))}
 function otra(){abreHoja(T('otra'),formulario(null,o=>{mete(o);hoja.close();aviso(T('guardada',{n:o.nombre}))}))}
 
+// Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
+function nuevoGrupo(fn){
+  const i=el('input',{type:'text',maxlength:'24',autocomplete:'off'});
+  return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();const g=grupoDe(i.value);if(g)fn(g);else i.focus()}},
+    el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot',type:'submit'},T('gCrear')))}
+const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
+const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:todosGrupos().indexOf(g)%COLORES.length});
+function grupos(){
+  abreHoja(T('grupos'),el('p',{},T('gElige')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>{const n=D.apps.filter(a=>a.grupo===g).length;return fila(cuboGrupo(g),nomGrupo(g),n>0,n?String(n):'',()=>appsDe(g))})),nuevoGrupo(appsDe))}
+function appsDe(g){
+  const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,a.grupo===g,a.grupo===g?T('gEsta'):a.grupo?nomGrupo(a.grupo):'',()=>{a.grupo=a.grupo===g?'':g;guarda();pon(i)})));
+    if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
+  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{if(usados().includes(g))filtro='g:'+g;hoja.close()}))}
+function grupoPara(a){
+  const pon=g=>{a.grupo=g;guarda();opciones(a)};
+  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),bot('gNinguno','',()=>pon('')),nuevoGrupo(pon))}
+
 function opciones(a){
   const mueve=p=>()=>{const l=ordenadas(),i=l.indexOf(a),j=i+p;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];D.apps=l;D.orden='mio';guarda();opciones(a)};
   const l=ordenadas(),i=l.indexOf(a),antes=bot('subir','',mueve(-1)),despues=bot('bajar','',mueve(1));antes.disabled=i===0;despues.disabled=i===l.length-1;
@@ -112,6 +141,7 @@ function opciones(a){
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
+    el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
     el('p',{class:'centro',style:'font-size:20px'},`${T('oMio')}: ${i+1} / ${l.length}`),el('div',{class:'dos'},antes,despues),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
@@ -151,7 +181,6 @@ function voz(){
 
 // ---- ARRANQUE ----
 $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
-document.querySelectorAll('[data-filtro]').forEach(b=>b.addEventListener('click',()=>{filtro=b.dataset.filtro;pinta()}));
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('orden').addEventListener('change',e=>{D.orden=e.target.value;guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{filtro='todas';busca=$('buscar').value='';pinta()});
