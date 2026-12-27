@@ -107,22 +107,35 @@ function pinta(){
   $('acceso').hidden=!!busca||filtro!=='todas';
   $('tira').replaceChildren(...accesos().map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}),
     el('button',{class:'nuevo',type:'button','aria-label':T('accPon'),onclick:eligeAccesos},el('span',{class:'cubo',html:dib('mas')}),el('span',{class:'nom'},T('accNuevo'))));
-  $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>
+  $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],['descubrir',T('descubrir')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>
     el('button',{class:'ficha',type:'button','data-filtro':f,'data-id':g,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();verFicha(true)}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
   bordes();
   const cuadros=D.vista==='cuadros';
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
-  const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
-  $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre)),
+  const q=normal(busca),desc=filtro==='descubrir',ver=(desc?sinAnadir():ordenadas().filter(enFiltro)).filter(a=>!q||normal(a.nombre).includes(q));
+  $('titLista').textContent=T(desc?'descubrir':'apps');$('orden').hidden=desc;
+  $('lista').replaceChildren(...ver.map((a,i)=>desc?sugerida(a,i):el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre)),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){cambiaFav(a);pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
-  $('pista').hidden=!!D.movida||ver.length<2;
+  $('pista').textContent=T(desc?'dP':'pista');$('pista').hidden=desc?!ver.length:!!D.movida||ver.length<2;
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
-  const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:['favoritas','nadaF'];
+  const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:desc?['dNadaT','dNadaP']:['favoritas','nadaF'];
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
+// Descubrir: las sugerencias que aún no están en Gestal. Una web no puede saber qué apps hay instaladas en el aparato
+const sinAnadir=()=>CATALOGO.filter(c=>!D.apps.some(a=>a.url===c[1])).map(([nombre,url,color,tienda])=>({nombre,url,color,tienda}));
+function ponSugerida({nombre,url,color}){
+  mete({nombre,url,color});pinta();aviso(T('dPuesta',{n:nombre}),T('deshacer'),()=>{D.apps=D.apps.filter(a=>a.url!==url);guarda();pinta()})}
+const sugerida=(a,i)=>el('li',{},
+  el('button',{class:'pon',type:'button','aria-label':T('dPonN',{n:a.nombre}),onclick(){ponSugerida(a);$('lista').children[i]?.firstChild.focus({preventScroll:true})}},cubo(a),el('span',{class:'nom'},a.nombre)),
+  el('span',{class:'lis mas','aria-hidden':'true',html:dib('mas')}),
+  el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick(){
+    const p=a.tienda&&!APPLE?enTienda(a.tienda):null;
+    abreHoja(a.nombre,cubo(a,'grande'),bot('dPon','azul',()=>{hoja.close();ponSugerida(a)}),
+      ...(p?[el('a',{class:'bot',...p},T('dInstala')),el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('dInstalaP'))]:[]),
+      /^http/.test(a.url)?el('a',{class:'bot',href:a.url,target:'_blank',rel:'noopener'},T('dVer')):null)}}));
 function tictac(){
   const d=new Date(),h=d.getHours(),l=I18N.idioma==='es'?'es-ES':'en-GB';
   $('saludo').textContent=T(h>=6&&h<14?'dias':h>=14&&h<21?'tardes':'noches');
@@ -207,14 +220,17 @@ function opciones(a){
 // Características: ver, actualizar o desinstalar la app. Una web no puede abrir los ajustes de otra app (Android solo deja a Chrome abrir
 // lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.
 const APPLE=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+// Ficha de una app en Google Play: en Android se abre la propia tienda; si no se puede, su página web
+function enTienda(id){
+  const web='https://play.google.com/store/apps/details?id='+id,android=/Android/i.test(navigator.userAgent);
+  return {href:android?`intent://details?id=${id}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(web)};end`:web,target:android?undefined:'_blank',rel:'noopener'}}
 function caracteristicas(a){
   const id=CATALOGO.find(c=>c[1]===a.url)?.[3],propia=/^https:\/\/([^/]+\.)?greenleafdgn\.com\//.test(a.url);
-  const web='https://play.google.com/store/'+(id?'apps/details?id='+id:'search?c=apps&q='+encodeURIComponent(a.nombre));
-  const href=id&&/Android/i.test(navigator.userAgent)?`intent://details?id=${id}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
+  const ficha=id?enTienda(id):{href:'https://play.google.com/store/search?c=apps&q='+encodeURIComponent(a.nombre),target:'_blank',rel:'noopener'};
   const pasos=(...k)=>el('ol',{class:'pasos'},...k.map(x=>el('li',{},T(x,{n:a.nombre}))));
   abreHoja(T('caract'),el('div',{class:'quien'},cubo(a),el('strong',{},a.nombre)),
     ...(APPLE?[el('h2',{},T('cDesins')),pasos('cI1','cI2','cI3')]
-      :[...(propia?[]:[el('a',{class:'bot azul',href,target:href===web?'_blank':undefined,rel:'noopener'},T(id?'cPlay':'cBusca')),el('p',{},T(id?'cPlayP':'cBuscaP'))]),
+      :[...(propia?[]:[el('a',{class:'bot azul',...ficha},T(id?'cPlay':'cBusca')),el('p',{},T(id?'cPlayP':'cBuscaP'))]),
         el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
     bot('volver','',()=>opciones(a)))}
 
