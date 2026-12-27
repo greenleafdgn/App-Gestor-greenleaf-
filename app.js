@@ -85,7 +85,7 @@ function pinta(){
   const hay=D.apps.length>0,fav=ordenadas().filter(a=>a.fav);
   $('conApps').hidden=!hay;
   $('acceso').hidden=!fav.length||!!busca||filtro!=='todas';
-  $('tira').replaceChildren(...fav.map(a=>enlace(a,cubo(a),el('span',{class:'nom'},a.nombre))));
+  $('tira').replaceChildren(...fav.map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...usados().map(g=>['g:'+g,nomGrupo(g)])].map(([f,n])=>
     el('button',{class:'ficha',type:'button','data-filtro':f,'aria-pressed':String(f===filtro),onclick(){filtro=f;pinta();[...$('fichas').children].find(b=>b.dataset.filtro===f)?.focus({preventScroll:true})}},n)),
     el('button',{class:'ficha nueva',type:'button',onclick:grupos},el('span',{html:dib('mas'),style:'display:flex'}),T('grupos')));
@@ -93,9 +93,10 @@ function pinta(){
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
   const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
-  $('lista').replaceChildren(...ver.map(a=>el('li',{},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null),
+  $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre),cuadros&&a.grupo?el('span',{class:'marca'},nomGrupo(a.grupo)):null),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){a.fav=!a.fav;guarda();pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
+  $('pista').hidden=!!D.movida||ver.length<2;
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
   const k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:['favoritas','nadaF'];
   $('vacioT').textContent=T(k[0]);$('vacioP').textContent=T(k[1])}
@@ -212,6 +213,57 @@ function voz(){
   alCerrar=()=>{hecho=true;r.abort()};
   abreHoja(T('vozP'),o,m,res);
   try{r.start()}catch(e){fin(T('vozNada'))}}
+
+// ---- MOVER CON EL DEDO: se deja el dedo sobre una casilla, se levanta y se arrastra (con ratón, basta arrastrar). Al soltar queda en «Mi orden» ----
+(function(){
+  const raiz=document.documentElement,quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  let c=null,espera=0; // c: casilla que se está tocando {e,caja,x,y,x0,y0,dx,dy,va,antes}
+  function empieza(){
+    const r=c.e.getBoundingClientRect();c.va=true;c.dx=c.x-r.left;c.dy=c.y-r.top;c.antes=orden();
+    cierraMenu();c.e.classList.add('lleva');raiz.classList.add('moviendo');navigator.vibrate?.(20);coloca();requestAnimationFrame(desliza)}
+  const orden=()=>[...c.caja.children].map(h=>h.dataset.id);
+  function coloca(){
+    const {e,caja,x,y}=c;
+    const otra=[...caja.children].find(h=>{if(h===e||h.getAnimations().length)return false;const r=h.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom});
+    if(otra){
+      const l=[...caja.children],sitios=l.map(h=>h===e?null:h.getBoundingClientRect());
+      if(l.indexOf(otra)>l.indexOf(e))otra.after(e);else otra.before(e);
+      if(!quieto.matches)l.forEach((h,i)=>{if(h===e)return;const r=h.getBoundingClientRect(),s=sitios[i];if(r.left!==s.left||r.top!==s.top)h.animate([{transform:`translate(${s.left-r.left}px,${s.top-r.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})})}
+    e.style.transform='none';const b=e.getBoundingClientRect();e.style.transform=`translate(${x-c.dx-b.left}px,${y-c.dy-b.top}px) scale(1.05)`}
+  // Cerca de los bordes, la pantalla (o la tira de acceso rápido) se desliza sola
+  function desliza(){
+    if(!c?.va)return;
+    const lado=c.caja.id==='tira',p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
+    const v=p<ini?-Math.min(14,(ini-p)/4+2):p>fin?Math.min(14,(p-fin)/4+2):0;
+    if(v){if(lado)c.caja.scrollLeft+=v;else scrollBy(0,v);coloca()}
+    requestAnimationFrame(desliza)}
+  function acaba(vale){
+    clearTimeout(espera);if(!c)return;
+    const {e,va,antes}=c,ids=va&&orden();c=null;if(!va)return;
+    e.classList.remove('lleva');e.style.transform='';setTimeout(()=>raiz.classList.remove('moviendo'),300);
+    if(!vale||ids.join()===antes.join())return pinta();
+    // Las que se ven cambian entre sí sus sitios; las que no se ven se quedan donde estaban
+    const previo={apps:D.apps,orden:D.orden,movida:D.movida},ver=new Set(ids),cola=ids.map(i=>D.apps.find(a=>a.id===i));
+    D.apps=ordenadas().map(a=>ver.has(a.id)?cola.shift():a);D.orden='mio';D.movida=true;guarda();pinta();
+    aviso(T('movida'),T('deshacer'),()=>{Object.assign(D,previo);guarda();pinta()})}
+  for(const caja of [$('lista'),$('tira')]){
+    caja.addEventListener('pointerdown',ev=>{
+      if(c||!ev.isPrimary||ev.button)return;const e=ev.target.closest('[data-id]');if(!e||caja.children.length<2)return;
+      c={e,caja,id:ev.pointerId,raton:ev.pointerType==='mouse',x:ev.clientX,y:ev.clientY,x0:ev.clientX,y0:ev.clientY,va:false};
+      if(!c.raton)espera=setTimeout(()=>c&&empieza(),380)});
+    // Mientras se lleva una casilla, el dedo no desliza la página
+    caja.addEventListener('touchmove',ev=>{if(c?.va)ev.preventDefault()},{passive:false});
+    caja.addEventListener('contextmenu',ev=>{if(c&&!c.raton)ev.preventDefault()});
+    caja.addEventListener('dragstart',ev=>ev.preventDefault())}
+  addEventListener('pointermove',ev=>{
+    if(!c||ev.pointerId!==c.id)return;c.x=ev.clientX;c.y=ev.clientY;
+    if(c.va)return coloca();
+    if(Math.hypot(c.x-c.x0,c.y-c.y0)>10){if(c.raton)empieza();else{clearTimeout(espera);c=null}}});
+  addEventListener('pointerup',ev=>{if(c&&ev.pointerId===c.id)acaba(true)});
+  addEventListener('pointercancel',ev=>{if(c&&ev.pointerId===c.id)acaba(false)});
+  // Soltar una casilla no la abre
+  addEventListener('click',ev=>{if(raiz.classList.contains('moviendo')&&ev.target.closest('#lista,#tira')){ev.preventDefault();ev.stopPropagation()}},true);
+})();
 
 // ---- ARRANQUE ----
 $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
