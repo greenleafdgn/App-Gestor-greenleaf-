@@ -6,7 +6,8 @@ const CLAVE='gestal-tema',PARTES=['fondo','botones','texto'],BLANCO='#ffffff',NE
 const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#3a3996','#2d2c86']};
 // Fondo de serie: crema liso (Julio, 29-12-2026). El azul anterior sigue en la lista; aparato.js, en el simulador, puede volver a ponerlo de serie
 const AZUL='#42648f',CREMA='#dcd6c9',GASTADO='#bfc1c3',DE_SERIE={azul:AZUL,gastado:GASTADO}[window.fondoDeSerie]||CREMA;
-// Gris desgastado: degradado de claro a oscuro con roces y arañazos (desgastado.webp, un mosaico sin juntas)
+// Gris desgastado: degradado de claro a oscuro con roces y arañazos (desgastado.webp, un mosaico sin juntas) y, debajo, los tres cubos
+// del logo, grandes y difuminados como manchas (manchas.webp)
 const GRISES=['#e4e5e5',GASTADO,'#94979a'];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mezcla=(a,b,n)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*n).toString(16).padStart(2,'0')).join('')};
@@ -26,7 +27,7 @@ function aplica(){
   if(f!==AZUL){
     const c=f,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=gastado?'#14181d':claro?TINTA:BLANCO;
     fondo=gastado?[...GRISES,'#85888b']:crema?['#e6e1d7',CREMA,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
-    v.fondo=(gastado?'url(desgastado.webp) 0 0/600px,':'')+`linear-gradient(160deg,${fondo[0]},${fondo[1]} 55%,${fondo[2]})`;v.liso=fondo[1];v.sobre=t;v.sobre2=legible(mezcla(t,c,.2),fondo);v.error=legible('#c22f1f',fondo)}
+    v.fondo=(gastado?'url(desgastado.webp) 0 0/600px,url(manchas.webp) 50% 62%/min(128vw,860px) auto no-repeat,':'')+`linear-gradient(160deg,${fondo[0]},${fondo[1]} 55%,${fondo[2]})`;v.liso=fondo[1];v.sobre=t;v.sobre2=legible(mezcla(t,c,.2),fondo);v.error=legible('#c22f1f',fondo)}
   if(D.botones){
     const c=D.botones;
     metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
