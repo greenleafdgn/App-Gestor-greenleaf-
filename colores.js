@@ -34,10 +34,9 @@ function aplica(){
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
     v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
-  if(crema&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';
   if(f!==AZUL||D.botones){const d=D.botones?azul:fondo;v.estrella=legible(contraste(TINTA,d[1])>contraste(BLANCO,d[1])?'#a85c00':'#ffc94d',d)}
-  // Sobre el crema el título se lee sin fondo propio: el encabezado también es transparente
-  if(crema&&!D.botones)v.cab='linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06))';
+  // Sobre un fondo claro el título se lee sin fondo propio: el encabezado también es transparente, y lo escrito en el cristal, negro
+  if(!D.botones&&luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3){v.cab='linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06))';if(!D.texto)v.envidrio='#0b0b0d'}
   const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
