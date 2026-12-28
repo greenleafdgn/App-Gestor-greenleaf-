@@ -25,7 +25,7 @@
 /* Sobre fondo claro (encabezado y aviso de lista vacía), lo escrito va oscuro */
 :is(.cab .red,.vacio .bot){color:var(--tinta);background:var(--luna),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.1))}
 /* El encabezado, cristal esmerilado: el título necesita un fondo claro para leerse */
-.cab{border:0;box-shadow:var(--filo)}
+.cab{border:0;background-image:url(cubos.png),var(--cab,var(--metal));box-shadow:var(--filo)}
 /* El nombre de cada app, en un botón redondo de color vivo */
 .cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border-radius:50%}
 .cubo{background:radial-gradient(30% 9% at 50% 13%,#fff 35%,rgba(255,255,255,.55) 65%,transparent),radial-gradient(75% 40% at 50% 108%,rgba(255,255,255,.6),transparent),var(--c);
