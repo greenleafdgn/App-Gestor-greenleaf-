@@ -27,10 +27,11 @@ function aplica(){
     metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
     const [b]=lleva([c],NEGRO,([x])=>contraste(BLANCO,x)>=6.5);azul=[lleva([mezcla(b,BLANCO,.16)],NEGRO,([x])=>contraste(BLANCO,x)>=4.5)[0],b];
     v.metal=`linear-gradient(115deg,${metal[0]},${metal[1]} 55%,${metal[2]})`;v.linea=mezcla(c,mezcla(metal[2],BLANCO,.1),.55);v.canto=mezcla(c,metal[2],.5);
-    v.azul1=azul[0];v.azul=azul[1];v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
+    v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=BLANCO;v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
-    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul)}
+    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.enazul}
+  if(D.fondo||D.botones)v.estrella=legible('#ffc94d',D.botones?azul:fondo);
   const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={

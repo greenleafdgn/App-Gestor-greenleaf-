@@ -1,0 +1,39 @@
+/* PRUEBA (Julio, 29-12-2026): botones y casillas de cristal, según su captura. Va después de estilo.css y solo cambia el acabado.
+   Para volver al metal basta con quitar este archivo de index.html y de sw.js.
+   Con colores.js: --vidrio y --envidrio, el cristal y lo escrito en él (transparente de serie; macizo si se elige color de botones); --estrella, la favorita */
+:root{--vidrio:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02));--envidrio:var(--sobre);--estrella:#ffd76e;--caida:0 4px 8px rgba(12,24,48,.36);
+  /* --luna: reflejo de arriba, en media luna */
+  --luna:radial-gradient(38% 5px at 50% 6px,#fff 35%,rgba(255,255,255,.55) 65%,transparent)}
+/* Borde: perfil oscuro, filo blanco y brillos por dentro, violeta a la izquierda, rosa a la derecha y luz abajo */
+:root,.ficha{--filo:inset 0 0 0 1.5px rgba(255,255,255,.82),inset 0 0 5px 2px rgba(255,255,255,.5),inset 5px 0 6px -3px rgba(178,170,255,.95),inset -5px 0 6px -3px rgba(255,190,226,.85),inset 0 -6px 7px -3px rgba(226,240,255,.95),0 0 0 1px rgba(16,28,56,.5),var(--caida)}
+/* En las filas que se deslizan, la sombra no pasa de su hueco: si no, se ve cortada */
+.ficha{--caida:0 2px 4px rgba(12,24,48,.36)}
+:is(#lista li,.tira a),:is(.saludo,#buscar),:is(.red,.bot,.ficha:not(.nueva),.catalogo button),body .insB{color:var(--envidrio);border:0;background:var(--luna),var(--vidrio);box-shadow:var(--filo)}
+:is(.saludo span,.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
+#buscar::placeholder{color:var(--envidrio)}
+/* La X de borrar lo buscado, del color del texto */
+#buscar::-webkit-search-cancel-button{-webkit-appearance:none;width:24px;height:24px;cursor:pointer;background:currentColor;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--x);mask:var(--x)}
+#lista :focus-visible{outline-color:var(--foco)}
+.lis[aria-pressed=true]{color:var(--estrella)}
+/* De color macizo: los principales, los elegidos y el de borrar */
+:is(.bot.azul,.ficha[aria-pressed=true],.oye,.arriba .red[aria-expanded=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border:0;background:var(--luna),linear-gradient(var(--azul1),var(--azul));box-shadow:var(--filo)}
+.catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
+/* Con dos líneas, el texto no toca el reflejo */
+.bot{padding-block:13px}
+.bot.rojo{color:#fff;background:var(--luna),linear-gradient(#c62828,#a81c1c)}
+.oye{--luna:radial-gradient(34% 9px at 50% 14px,#fff 35%,rgba(255,255,255,.55) 65%,transparent)}
+/* Sobre fondo claro (encabezado y aviso de lista vacía), lo escrito va oscuro */
+:is(.cab .red,.vacio .bot){color:var(--tinta);background:var(--luna),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.1))}
+/* El encabezado, cristal esmerilado: el título necesita un fondo claro para leerse */
+.cab{border:0;box-shadow:var(--filo)}
+/* El nombre de cada app, en un botón redondo de color vivo */
+.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border-radius:50%}
+.cubo{background:radial-gradient(30% 9% at 50% 13%,#fff 35%,rgba(255,255,255,.55) 65%,transparent),radial-gradient(75% 40% at 50% 108%,rgba(255,255,255,.6),transparent),var(--c);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 5px 1px rgba(255,255,255,.35),0 0 0 1px rgba(16,28,56,.45),0 3px 6px rgba(12,24,48,.4)}
+.otro{background:radial-gradient(30% 9% at 50% 13%,#fff 35%,rgba(255,255,255,.55) 65%,transparent),conic-gradient(#c0392b,#c98210,#2f7d4f,#1f7a86,#1c4f9c,#6a3fa8,#8a1050,#c0392b)}
+.auto{background:linear-gradient(135deg,#fff 50%,#1f2933 50.5%)}
+.nuevo .cubo{background:none;box-shadow:none}
+/* Al tocar y al mover */
+:is(#lista li:has(a:active),.tira a:active){box-shadow:inset 0 3px 9px rgba(12,24,48,.55),inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.ficha.lleva{box-shadow:var(--filo),0 0 0 3px var(--foco)}
+:is(#lista li,.tira a).lleva{background:var(--luna),var(--vidrio),var(--liso);box-shadow:var(--filo),0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.5)}
