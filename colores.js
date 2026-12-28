@@ -4,11 +4,11 @@
 (function(){
 const CLAVE='gestal-tema',PARTES=['fondo','botones','texto'],BLANCO='#ffffff',NEGRO='#000000',TINTA='#1f2933';
 const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#3a3996','#2d2c86']};
-// Fondo de serie: crema liso (Julio, 29-12-2026). El azul anterior sigue en la lista; aparato.js, en el simulador, puede volver a ponerlo de serie
-const AZUL='#42648f',CREMA='#dcd6c9',GASTADO='#bfc1c3',DE_SERIE={azul:AZUL,gastado:GASTADO}[window.fondoDeSerie]||CREMA;
-// Gris desgastado: degradado de claro a oscuro con roces y arañazos (desgastado.webp, un mosaico sin juntas) y, debajo, los tres cubos
-// del logo, grandes y difuminados como manchas (manchas.webp)
-const GRISES=['#e4e5e5',GASTADO,'#94979a'];
+// ESTILOS de fondo (Ajustes > Estilos): clave de i18n.js (es_…) y color; el primero es el de serie (Julio, 29-12-2026).
+// Los dos grises desgastados llevan textura (desgastado.webp, un mosaico sin juntas) y el primero, además, los tres cubos del logo
+// como manchas (manchas.webp); se reconocen por su color, que solo cambia en una cifra
+const CUBOS='#bfc1c2',GASTADO='#bfc1c3',AZUL='#42648f',CREMA='#dcd6c9';
+const ESTILOS=[['cubos',CUBOS],['gastado',GASTADO],['plata','#d3d7dc'],['perla','#f0eeea'],['crema',CREMA],['melocoton','#f0d3b8'],['rosa','#ecd0d0'],['lavanda','#d9d2ea'],['celeste','#c6dcec'],['agua','#c8e0d4'],['azul',AZUL],['noche','#1d2440']];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mezcla=(a,b,n)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*n).toString(16).padStart(2,'0')).join('')};
 const luz=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -19,15 +19,17 @@ const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return ton
 const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
 // Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera es la de siempre. El título «Gestal» no cambia
 const LETRAS={clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif',mano:'"Caveat Brush","Lora",cursive'};
+// El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
+function papel(c,mini){
+  const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
+  const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
+  return {usado,t,tonos,css:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra}catch(e){}
 function aplica(){
   const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
-  const f=D.fondo||DE_SERIE,crema=f===CREMA,gastado=f===GASTADO;
-  if(f!==AZUL){
-    const c=f,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=gastado?'#14181d':claro?TINTA:BLANCO;
-    fondo=gastado?[...GRISES,'#85888b']:crema?['#e6e1d7',CREMA,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
-    v.fondo=(gastado?'url(desgastado.webp) 0 0/600px,url(manchas.webp) 50% 62%/min(128vw,860px) auto no-repeat,':'')+`linear-gradient(160deg,${fondo[0]},${fondo[1]} 55%,${fondo[2]})`;v.liso=fondo[1];v.sobre=t;v.sobre2=legible(mezcla(t,c,.2),fondo);v.error=legible('#c22f1f',fondo)}
+  const f=D.fondo||CUBOS,p=papel(f);fondo=p.tonos;
+  if(f!==AZUL){v.fondo=p.css;v.liso=fondo[1];v.sobre=p.t;v.sobre2=legible(mezcla(p.t,f,.2),fondo);v.error=legible('#c22f1f',fondo)}
   if(D.botones){
     const c=D.botones;
     metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
@@ -39,15 +41,16 @@ function aplica(){
     v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
   if(f!==AZUL||D.botones){const d=D.botones?azul:fondo;v.estrella=legible(contraste(TINTA,d[1])>contraste(BLANCO,d[1])?'#a85c00':'#ffc94d',D.botones?d:[d[1]])}
   // Sobre un fondo claro el título se lee sin fondo propio: el encabezado también es transparente, y lo escrito en el cristal, negro
-  if(!D.botones&&(gastado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3)){v.cab='linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06))';if(!D.texto)v.envidrio='#0b0b0d'}
+  if(!D.botones&&(p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3)){v.cab='linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06))';if(!D.texto)v.envidrio='#0b0b0d'}
   const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
   lista:{
-    fondo:[['crema',CREMA],['gastado',GASTADO],['azul',AZUL],['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480']].sort((a,b)=>(b[1]===DE_SERIE)-(a[1]===DE_SERIE)),
+    fondo:[['cubos',CUBOS],['crema',CREMA],['azul',AZUL],['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480']],
     botones:[['azul','#2d2c86'],['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
     texto:[['auto',TINTA],['azul','#1c3f7c'],['verde','#23633b'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#14606b'],['marron','#7a4a12']]},
+  estilos:ESTILOS.map(([n,c])=>({n,c,css:papel(c,true).css})),
   elegido:p=>D[p]||COLOR.lista[p][0][1],
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
   deSerie(){for(const p of PARTES)delete D[p];COLOR.guarda()},

@@ -11,6 +11,7 @@ const PATRON={
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
   paleta:'<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.100-.5-1.500.3-2.600 1.900-2.600H18a2.900 2.900 0 0 0 2.900-3C20.900 7.300 16.900 3.500 12 3.500Z"/><path d="M7.500 12v.01M9.800 8v.01M14.500 7.800v.01" stroke-width="3.2"/>',
   letra:'<path d="M4 19.500 10.800 4.500h2.400L20 19.500M7.300 14h9.400"/>',
+  estilos:'<rect x="3.200" y="4.500" width="17.600" height="15" rx="3"/><path d="m4.500 17 4.700-4.700 3.300 3.300 2.300-2.300 4.700 4.200"/><path d="M15.500 9v.01" stroke-width="4"/>',
   mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>',
   info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
   micro:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
@@ -229,7 +230,7 @@ function ajustes(){
   const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(false);
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),bot('idiomas','',idiomas,'mundo'));
+  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),bot('estilos','',estilos,'estilos'),bot('idiomas','',idiomas,'mundo'));
   $('hojaT').after(i)}
 
 // Al tocar un idioma cambia toda la app, también esta ventana
@@ -247,13 +248,19 @@ function colores(){
   const parte=p=>{
     const lista=COLOR.lista[p],ya=COLOR.elegido(p),suyo=!lista.some(c=>c[1]===ya),letra=p==='texto'?'A':'';
     const otro=el('input',{type:'color',value:ya,class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});
-    const pinta=c=>cubo.style.background=c;if(suyo)pinta(ya);
+    const pinta=c=>cubo.style.background='var(--gota2,none) 0 0/100% 100%,'+c;if(suyo)pinta(ya);
     const radios=lista.map(([n,c])=>{const r=el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';COLOR.pon(p,c)}});
       return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c},letra))});
     otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value)});
     return el('fieldset',{},el('legend',{},T('co_'+p)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)))};
   abreHoja(T('colores'),...['fondo','botones','texto'].map(parte),el('p',{style:'font-size:18px'},T('co_nota')),
     bot('co_serie','',()=>{COLOR.deSerie();colores()}))}
+
+// Estilos: los fondos ya hechos, en miniatura; se aplica al tocarlo y no cambia los botones ni el texto
+function estilos(){
+  const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
+    el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
+  abreHoja(T('estilos'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('estilos')},...todos))}
 
 // Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
 function letras(foco){

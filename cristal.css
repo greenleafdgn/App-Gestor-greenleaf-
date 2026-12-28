@@ -55,6 +55,8 @@ body .insB.gr{--r:35px}
 .bot.rojo{--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
 .vacio .bot{color:var(--tinta)}
 
+.mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px stretch;border-radius:12px;background:rgba(255,255,255,.08) border-box}
+
 /* ---- Botones redondos ---- */
 .red,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
 .red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 3px 6px rgba(50,42,28,.18)}
