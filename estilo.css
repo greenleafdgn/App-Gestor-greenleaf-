@@ -127,8 +127,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 #lista.cuadros .lis:last-child{right:auto;left:0}
 
 /* Mover con el dedo */
-#pista[hidden]+#lista{margin-top:-6px}
-#pista{margin:-10px 0 0;color:var(--sobre);font-size:18px}
+#lista{margin-top:-6px}
 :is(#lista li,.tira a){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .ficha.lleva{z-index:8;box-shadow:0 0 0 3px var(--foco)}
 :is(#lista li,.tira a).lleva{position:relative;z-index:8;cursor:grabbing;box-shadow:inset 0 2px 1px #fff,0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.5)}

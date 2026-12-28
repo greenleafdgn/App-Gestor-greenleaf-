@@ -122,7 +122,6 @@ function pinta(){
   $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre)),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){cambiaFav(a);pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
-  $('pista').hidden=!!D.movida||ver.length<2;
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
   const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:['favoritas','nadaF'];
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
@@ -319,8 +318,8 @@ function voz(){
     if(!vale||ids.join()===antes.join())return pinta();
     if(caja.id!=='lista'){const k=caja.id==='fichas'?'grupos':'acceso';D[k]=ids;guarda();pinta();return aviso(T(k==='grupos'?'gMovido':'accMovido'),T('deshacer'),()=>{D[k]=antes;guarda();pinta()})}
     // Las que se ven cambian entre sí sus sitios; las que no se ven se quedan donde estaban
-    const previo={apps:D.apps,orden:D.orden,movida:D.movida},ver=new Set(ids),cola=ids.map(i=>D.apps.find(a=>a.id===i));
-    D.apps=ordenadas().map(a=>ver.has(a.id)?cola.shift():a);D.orden='mio';D.movida=true;guarda();pinta();
+    const previo={apps:D.apps,orden:D.orden},ver=new Set(ids),cola=ids.map(i=>D.apps.find(a=>a.id===i));
+    D.apps=ordenadas().map(a=>ver.has(a.id)?cola.shift():a);D.orden='mio';guarda();pinta();
     aviso(T('movida'),T('deshacer'),()=>{Object.assign(D,previo);guarda();pinta()})}
   for(const caja of [$('lista'),$('tira'),$('fichas')]){
     const fila=caja.id!=='lista'; // con ratón, arrastrar una fila la desliza; para mover algo de sitio, se deja pulsado
