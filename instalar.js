@@ -93,7 +93,7 @@ function contenido(){
   if(cual==='oferta')return T0+`<p>${T('insOfertaP')}</p><div class="fila">${boton('instala','insDibInstalar','gr')}</div>${final()}<div class="fila">${boton('cierra','insAhoraNo')}</div>`;
   return T0+(cual==='android'&&!chrome?`<p>${T('insOtroP')}</p><div class="fila"><a class="insB gr" href="${INTENT}">${T('insAbrirChrome')}</a></div>`:'')
     +`<ol>${PASOS[cual]()}</ol>${final()}<div class="fila">${boton('cierra','entendido')}</div>`}
-function pinta(){V.innerHTML=`<div class="den">${contenido()}<p class="credit"><span class="lk"><img class="lgo" src="logo.png" alt="" width="22" height="22"><span>@appgreenleafdgn</span></span><small>© greenleafdgn</small></p></div>`}
+function pinta(){V.innerHTML=`<div class="den">${contenido()}${document.querySelector('footer .credit').outerHTML}</div>`}
 function abre(c){
   if(!V){V=document.createElement('div');V.id='insV';V.setAttribute('role','dialog');V.setAttribute('aria-modal','true');V.setAttribute('aria-labelledby','insT');document.body.appendChild(V);V.addEventListener('click',toca);
     addEventListener('keydown',e=>{if(e.key==='Escape')cierra()})}
