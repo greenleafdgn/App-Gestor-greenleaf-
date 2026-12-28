@@ -148,7 +148,8 @@ footer{margin-top:auto;padding-top:26px}
 .redes{grid-area:1/2/span 2;display:flex;gap:10px;color:var(--sobre)}
 .redes>*{display:flex;color:inherit}
 .redes svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.credit small{grid-area:2/1;display:block;margin-top:3px;font-size:11px;font-weight:500;color:var(--sobre2)}
+/* Los 29 px son la hoja y su hueco: así queda centrado con el nombre */
+.credit small{grid-area:2/1;display:block;padding-left:29px;margin-top:3px;font-size:11px;font-weight:500;color:var(--sobre2)}
 
 /* Abajo del todo, siempre a la vista: «Añadir apps» y el pie. La lista pasa por detrás de una franja con el mismo fondo de la pantalla */
 html{overflow-x:hidden}
