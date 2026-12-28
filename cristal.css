@@ -1,39 +1,70 @@
-/* PRUEBA (Julio, 29-12-2026): botones y casillas de cristal, según su captura. Va después de estilo.css y solo cambia el acabado.
+/* Botones y casillas de cristal, como en la foto que dio Julio (29-12-2026). Va después de estilo.css y solo cambia el acabado.
    Para volver al metal basta con quitar este archivo de index.html y de sw.js.
-   Con colores.js: --vidrio y --envidrio, el cristal y lo escrito en él (transparente de serie; macizo si se elige color de botones); --estrella, la favorita */
-:root{--vidrio:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.02));--envidrio:var(--sobre);--estrella:#ffd76e;--caida:0 4px 8px rgba(12,24,48,.36);
-  /* --luna: reflejo de arriba, en media luna */
-  --luna:radial-gradient(38% 5px at 50% 6px,#fff 35%,rgba(255,255,255,.55) 65%,transparent)}
-/* Borde: perfil oscuro, filo blanco y brillos por dentro, violeta a la izquierda, rosa a la derecha y luz abajo */
-:root,.ficha{--filo:inset 0 0 0 1.5px rgba(255,255,255,.82),inset 0 0 5px 2px rgba(255,255,255,.5),inset 5px 0 6px -3px rgba(178,170,255,.95),inset -5px 0 6px -3px rgba(255,190,226,.85),inset 0 -6px 7px -3px rgba(226,240,255,.95),0 0 0 1px rgba(16,28,56,.5),var(--caida)}
-/* En las filas que se deslizan, la sombra no pasa de su hueco: si no, se ve cortada */
-.ficha{--caida:0 2px 4px rgba(12,24,48,.36)}
-:is(#lista li,.tira a),:is(.saludo,#buscar),:is(.red,.bot,.ficha:not(.nueva),.catalogo button),body .insB{color:var(--envidrio);border:0;background:var(--luna),var(--vidrio);box-shadow:var(--filo)}
+   Los dibujos del cristal están en cristal/: «circulo», para botones redondos, y «panel», para casillas y cápsulas (nueve trozos: las esquinas
+   miden --r y el resto se estira). Cada uno tiene su versión «-color», para los macizos.
+   Con colores.js: --vidrio y --envidrio, el cristal y lo escrito en él (transparente de serie; macizo si se elige color de botones);
+   --aro y --gota, qué dibujo llevan; --voz y --envoz, el micrófono; --estrella, la favorita */
+:root{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;
+  --aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg);--gota1:url(cristal/circulo.svg);--gota2:url(cristal/circulo-color.svg);--aro:var(--aro1);--gota:var(--gota1);
+  --vidrio:none;--envidrio:var(--sobre);--voz:linear-gradient(#ecc9a2,#e6c096);--envoz:#0b0b0d;--estrella:#ffd76e;
+  --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16);
+  /* Los ocho colores de las apps, los de la foto. v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
+  --v0:#2f2f92;--b0:#1fa2ff;--t0:#fbeed3;--g0:var(--gota2);
+  --v1:radial-gradient(circle at 92% 22%,#e8503a 14%,transparent 56%),radial-gradient(circle at 10% 88%,#27c0a4 12%,transparent 54%),linear-gradient(#4668d0,#4668d0);--b1:#35d6ee;--t1:#0b0b0d;--g1:var(--gota2);
+  --v2:#e59a18;--b2:#ffe135;--t2:#0b0b0d;--g2:var(--gota2);
+  --v3:#04705c;--b3:#2fe0b4;--t3:#0b0b0d;--g3:var(--gota2);
+  --v4:#17163a;--b4:#3a3fe0;--t4:#ffe08a;--g4:var(--gota2);
+  --v5:#d9322d;--b5:#ff8a5c;--t5:#0b0b0d;--g5:var(--gota2);
+  --v6:rgba(255,255,255,.12);--b6:rgba(255,255,255,.7);--t6:var(--envidrio);--g6:var(--gota1);
+  --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1)}
+
+/* ---- Casillas y cápsulas ---- */
+:is(#lista li,.tira>*,.tira .nuevo),:is(.saludo,#buscar),:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) stretch;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
+#lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
+.tira>*{--r:calc(var(--l)*.25)}
+.saludo{--r:28px}
+#buscar,.bot,body .insB{--r:29px}
+body .insB.gr{--r:35px}
+/* En la fila que se desliza, la sombra no pasa de su hueco: si no, se ve cortada */
+.ficha{--r:26px;--hondo:inset 0 0 12px rgba(70,62,48,.15),0 2px 4px rgba(50,42,28,.16)}
+.catalogo button{--r:28px;padding-left:12px}
+.cab{--r:32px;background:url(cubos.png) right 38px bottom 10px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
+@media(max-width:400px){.cab{background-size:auto 122px,auto;background-position:right 28px bottom 10px,0 0}}
+@media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 22px bottom 10px,0 0}}
+@media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 20px bottom 10px,0 0}}
+@media(max-width:335px){.cab{background-size:auto 84px,auto}}
 :is(.saludo span,.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
 #buscar::placeholder{color:var(--envidrio)}
 /* La X de borrar lo buscado, del color del texto */
 #buscar::-webkit-search-cancel-button{-webkit-appearance:none;width:24px;height:24px;cursor:pointer;background:currentColor;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--x);mask:var(--x)}
 #lista :focus-visible{outline-color:var(--foco)}
 .lis[aria-pressed=true]{color:var(--estrella)}
-/* De color macizo: los principales, los elegidos y el de borrar */
-:is(.bot.azul,.ficha[aria-pressed=true],.oye,.arriba .red[aria-expanded=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border:0;background:var(--luna),linear-gradient(var(--azul1),var(--azul));box-shadow:var(--filo)}
-.catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
+#lista.cuadros .lis{right:1px;top:2px}
+#lista.cuadros .lis:last-child{right:auto;left:1px}
 /* Con dos líneas, el texto no toca el reflejo */
 .bot{padding-block:13px}
-.bot.rojo{color:#fff;background:var(--luna),linear-gradient(#c62828,#a81c1c)}
-.oye{--luna:radial-gradient(34% 9px at 50% 14px,#fff 35%,rgba(255,255,255,.55) 65%,transparent)}
-/* Sobre fondo claro (encabezado y aviso de lista vacía), lo escrito va oscuro */
-:is(.cab .red,.vacio .bot){color:var(--tinta);background:var(--luna),linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.1))}
-/* El encabezado, cristal esmerilado: el título necesita un fondo claro para leerse */
-.cab{border:0;background-image:url(cubos.png),var(--cab,var(--metal));box-shadow:var(--filo)}
-/* El nombre de cada app, en un botón redondo de color vivo */
-.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border-radius:50%}
-.cubo{background:radial-gradient(30% 9% at 50% 13%,#fff 35%,rgba(255,255,255,.55) 65%,transparent),radial-gradient(75% 40% at 50% 108%,rgba(255,255,255,.6),transparent),var(--c);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 0 5px 1px rgba(255,255,255,.35),0 0 0 1px rgba(16,28,56,.45),0 3px 6px rgba(12,24,48,.4)}
-.otro{background:radial-gradient(30% 9% at 50% 13%,#fff 35%,rgba(255,255,255,.55) 65%,transparent),conic-gradient(#c0392b,#c98210,#2f7d4f,#1f7a86,#1c4f9c,#6a3fa8,#8a1050,#c0392b)}
-.auto{background:linear-gradient(135deg,#fff 50%,#1f2933 50.5%)}
-.nuevo .cubo{background:none;box-shadow:none}
-/* Al tocar y al mover */
-:is(#lista li:has(a:active),.tira a:active){box-shadow:inset 0 3px 9px rgba(12,24,48,.55),inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.ficha.lleva{box-shadow:var(--filo),0 0 0 3px var(--foco)}
-:is(#lista li,.tira a).lleva{background:var(--luna),var(--vidrio),var(--liso);box-shadow:var(--filo),0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.5)}
+/* Macizos: los principales, los elegidos y el de borrar, con su luz abajo */
+:is(.bot.azul,.bot.rojo,.ficha[aria-pressed=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border-image-source:var(--aro2);background:linear-gradient(var(--azul1),var(--azul) 62%,color-mix(in srgb,var(--azul) 55%,var(--brillo))) border-box;box-shadow:0 4px 9px -2px color-mix(in srgb,var(--brillo) 65%,transparent)}
+.catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
+.bot.rojo{--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
+.vacio .bot{color:var(--tinta)}
+
+/* ---- Botones redondos ---- */
+.red,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
+.red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 3px 6px rgba(50,42,28,.18)}
+.red svg{stroke-width:2.7}
+#voz{color:var(--envoz);background:var(--gota) 0 0/100% 100%,var(--voz)}
+.cab .red{color:var(--tinta);background:var(--gota1) 0 0/100% 100%}
+:is(.oye,.arriba .red[aria-expanded=true]){color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
+/* El de cada app: gota de color con su resplandor. Las medidas van con la letra (em) */
+.cubo{color:var(--t,#fff);text-shadow:none;background:var(--g,var(--gota2)) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--b,color-mix(in srgb,var(--c) 45%,#fff)) 25%,transparent),var(--v,linear-gradient(var(--c),var(--c)));
+  box-shadow:0 0 .08em .03em color-mix(in srgb,var(--b,#fff) 40%,rgba(255,255,255,.7)),0 .13em .22em -.04em var(--b,color-mix(in srgb,var(--c) 45%,#fff))}
+.otro{background:var(--gota2) 0 0/100% 100%,conic-gradient(#d9322d,#e59a18,#04705c,#27c0a4,#2f2f92,#6a3fa8,#d9322d)}
+.auto{color:#c77700;background:var(--gota1) 0 0/100% 100%,linear-gradient(135deg,#fff 50%,#1f2933 50.5%)}
+.nuevo .cubo{color:inherit;background:var(--gota) 0 0/100% 100%;box-shadow:none}
+.nuevo svg{width:56%;height:56%;stroke-width:2.6}
+
+/* ---- Al tocar y al mover ---- */
+:is(#lista li:has(a:active),.tira a:active){transform:scale(.96);box-shadow:inset 0 2px 12px rgba(50,42,28,.34)}
+.ficha.lleva{box-shadow:0 0 0 3px var(--foco)}
+:is(#lista li,.tira a).lleva{background:var(--vidrio) border-box,var(--liso);background:var(--vidrio),linear-gradient(var(--liso),var(--liso)) border-box;box-shadow:0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.4)}

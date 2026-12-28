@@ -2,6 +2,8 @@
 (function(){
 const $=id=>document.getElementById(id),T=I18N.t;
 const COLORES=['#1c4f9c','#8a1050','#c98210','#2f7d4f','#6a3fa8','#b5402a','#1f7a86','#4a5663'];
+// Color de una app: el de aquí y, con los botones de cristal, el suyo de cristal.css (--v0 a --v7, con su luz, su letra y su dibujo)
+const tono=i=>{i=COLORES[i]?i:0;return `--c:${COLORES[i]};`+['v','b','t','g'].map(x=>`--${x}:var(--${x}${i})`).join(';')};
 const PATRON={
   mas:'<path d="M12 5v14M5 12h14"/>', bien:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', cierra:'<path d="M6 6l12 12M18 6 6 18"/>',
   puntos:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="4"/>', estrella:'<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9L6.700 19.900l1.1-6L3.400 9.800l6-.8z"/>',
@@ -11,7 +13,7 @@ const PATRON={
   letra:'<path d="M4 19.500 10.800 4.500h2.400L20 19.500M7.300 14h9.400"/>',
   mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>',
   info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
-  micro:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
+  micro:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
 // Sugerencias para añadir con un toque: nombre, dirección, color (posición en COLORES) y nombre de la app en Google Play
@@ -65,7 +67,7 @@ function el(tag,props={},...hijos){
   const e=document.createElement(tag);
   for(const k in props){const v=props[k];if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==false)e.setAttribute(k,v===true?'':v)}
   e.append(...hijos.filter(h=>h!=null));return e}
-const cubo=(a,cl='')=>el('span',{class:'cubo '+cl,style:'--c:'+(COLORES[a.color]||COLORES[0]),'aria-hidden':'true'},[...a.nombre.trim()][0]?.toUpperCase()||'');
+const cubo=(a,cl='')=>el('span',{class:'cubo '+cl,style:tono(a.color),'aria-hidden':'true'},[...a.nombre.trim()][0]?.toUpperCase()||'');
 const abre=a=>()=>{a.usos=(a.usos||0)+1;guarda()};
 const enlace=(a,...h)=>el('a',{href:a.url,target:/^http/.test(a.url)?'_blank':undefined,rel:'noopener',onclick:abre(a)},...h);
 const bot=(k,cl,fn,d)=>el('button',{class:'bot '+cl,type:'button',onclick:fn},d?el('span',{html:dib(d),style:'display:flex'}):null,T(k));
@@ -151,7 +153,7 @@ function formulario(a,alGuardar){
       if(!u){err.textContent=T('errDir');dir.focus();return}
       alGuardar({nombre:n,url:u,color:+e.target.elements.color.value})}},
     el('label',{},T('nombre'),nom),el('label',{},T('direccion'),dir),
-    el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:'--c:'+c}))))),
+    el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:tono(i)}))))),
     err,el('button',{class:'bot azul',type:'submit'},T('guardar')))}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
@@ -234,7 +236,7 @@ function ajustes(){
 function idiomas(foco){
   abreHoja(T('idiomas'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idiomas')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);idiomas(true);hoja.scrollTop=y}},
-        el('span',{class:'cubo sigla',style:'--c:'+COLORES[i],'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
+        el('span',{class:'cubo sigla',style:tono(i),'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // Lo que cada persona puede cambiar a su gusto
@@ -257,7 +259,7 @@ function colores(){
 function letras(foco){
   abreHoja(T('letras'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y}},
-      el('span',{class:'cubo sigla muestra',style:'--c:'+COLORES[i],'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
+      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----

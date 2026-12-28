@@ -3,7 +3,7 @@
 // De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
 (function(){
 const CLAVE='gestal-tema',PARTES=['fondo','botones','texto'],BLANCO='#ffffff',NEGRO='#000000',TINTA='#1f2933';
-const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#2f62b0','#1c3f7c']};
+const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#3a3996','#2d2c86']};
 // Fondo de serie: crema liso (Julio, 29-12-2026). El azul anterior sigue en la lista; aparato.js, en el simulador, puede volver a ponerlo de serie
 const AZUL='#42648f',CREMA='#dcd6c9',DE_SERIE=window.fondoDeSerie==='azul'?AZUL:CREMA;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -30,10 +30,11 @@ function aplica(){
     metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
     const [b]=lleva([c],NEGRO,([x])=>contraste(BLANCO,x)>=6.5);azul=[lleva([mezcla(b,BLANCO,.16)],NEGRO,([x])=>contraste(BLANCO,x)>=4.5)[0],b];
     v.metal=`linear-gradient(115deg,${metal[0]},${metal[1]} 55%,${metal[2]})`;v.linea=mezcla(c,mezcla(metal[2],BLANCO,.1),.55);v.canto=mezcla(c,metal[2],.5);
-    v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=BLANCO;v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
+    v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=v.envoz=BLANCO;v.voz=v.vidrio;v.aro='var(--aro2)';v.gota='var(--gota2)';v.brillo=mezcla(c,BLANCO,.35);v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
-    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.enazul}
+    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
+  if(crema&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';
   if(f!==AZUL||D.botones){const d=D.botones?azul:fondo;v.estrella=legible(contraste(TINTA,d[1])>contraste(BLANCO,d[1])?'#a85c00':'#ffc94d',d)}
   // Sobre el crema el título se lee sin fondo propio: el encabezado también es transparente
   if(crema&&!D.botones)v.cab='linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06))';
@@ -43,7 +44,7 @@ window.COLOR={
   // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
   lista:{
     fondo:[...(DE_SERIE===CREMA?[['crema',CREMA],['azul',AZUL]]:[['azul',AZUL],['crema',CREMA]]),['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480'],['claro','#e4ebf2']],
-    botones:[['azul','#1c3f7c'],['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
+    botones:[['azul','#2d2c86'],['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
     texto:[['auto',TINTA],['azul','#1c3f7c'],['verde','#23633b'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#14606b'],['marron','#7a4a12']]},
   elegido:p=>D[p]||COLOR.lista[p][0][1],
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
