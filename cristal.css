@@ -86,7 +86,7 @@ body .insB.gr{--r:35px}
 .red svg{stroke-width:2.7}
 /* La luz pasa por encima de lo que lleva el botón */
 :is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:url(cristal/luz.svg) 0 0/100% 100%}
-:is(.red:not(.cab .red),.redes>*,.oye){position:relative}
+:is(.red,.redes>*,.oye){position:relative}
 .redes svg{stroke-width:2.3}
 /* Cada red con sus colores: Instagram, YouTube y TikTok */
 .redes>*{color:#fff;font-size:21px}
@@ -96,7 +96,6 @@ body .insB.gr{--r:35px}
 .redes>:nth-child(3) svg{filter:drop-shadow(-1px -.6px 0 #25f4ee) drop-shadow(1px .6px 0 #fe2c55) drop-shadow(0 .035em .025em rgba(0,0,0,.5))}
 .logo:not(.l-colores) img,.redes>:not(:nth-child(3)) svg{filter:drop-shadow(0 .035em .025em rgba(10,8,20,.42)) drop-shadow(0 -.012em 0 rgba(255,255,255,.45))}
 #voz{color:var(--envoz);background:var(--gota) 0 0/100% 100%,var(--voz)}
-.cab .red{color:var(--tinta);background:var(--gota1) 0 0/100% 100%,var(--vidrio0)}
 .oye{color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
 /* El de cada app: gota de color con su resplandor. Las medidas van con la letra (em) */
 .cubo{color:var(--t,#fff);text-shadow:none}
