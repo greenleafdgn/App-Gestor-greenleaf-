@@ -10,7 +10,7 @@
   --vidrio0:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25));--difu:blur(3px) saturate(1.15);--maciza:92%;
   --vidrio:var(--vidrio0);
   --humo:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12));
-  --niebla:linear-gradient(155deg,rgba(255,255,255,.43),rgba(255,255,255,.2) 50%,rgba(255,255,255,.31));
+  --niebla:var(--vidrio0);
   --leche:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.76) 50%,rgba(255,255,255,.82));--envidrio:var(--sobre);--voz:linear-gradient(#ecc9a2,#e6c096);--envoz:#0b0b0d;--estrella:#c4841f;--filo:#fff0cc;
   --hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 4px 9px rgba(50,42,28,.2);
   /* Los ocho colores de las apps, los de la foto. v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
