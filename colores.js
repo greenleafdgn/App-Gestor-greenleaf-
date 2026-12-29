@@ -47,7 +47,7 @@ function aplica(){
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
   const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
   if(facil&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',!!D.cristal);for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',!!D.cristal);r.classList.toggle('oscuro',p.t===BLANCO);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
