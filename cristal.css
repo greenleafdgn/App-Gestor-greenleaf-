@@ -147,3 +147,12 @@ body .insB.gr{--r:35px}
 .moviendo #lista.tope{scroll-snap-type:none}
 /* En pantallas bajas no cabe ni una fila sobre el pie: no se queda fijo */
 .abajo.suelto{position:static}.abajo.suelto::before{display:none}
+/* Encabezado más estrecho (menos alto) */
+.cab{padding-top:6px;padding-bottom:15px;background-size:auto 110px,auto;background-position:calc(50% + 92px) 28px,0 0}
+h1{font-size:50px;line-height:1.05}
+.vtag{font-size:24px;margin-top:-8px}
+.cab p{font-size:23px;line-height:1.02;margin-top:0}
+@media(max-width:400px){.cab{background-size:auto 102px,auto;background-position:calc(50% + 92px) 30px,0 0}}
+@media(max-width:375px){.cab{background-size:auto 96px,auto;background-position:calc(50% + 92px) 32px,0 0}}
+@media(max-width:350px){.cab{background-size:auto 86px,auto;background-position:calc(50% + 92px) 36px,0 0}}
+@media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto;background-position:calc(50% + 90px) calc(100% - 16px),0 0}}
