@@ -13,7 +13,7 @@ button{cursor:pointer}
 /* Lo que va escrito directamente sobre el fondo */
 :is(#acceso,.orden,.arriba,.cuerpo) h2,.cuerpo :is(p,label,legend){color:var(--sobre)}
 [hidden]{display:none!important}
-.col{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column}
+.col{width:100%;max-width:430px;min-height:100dvh;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column}
 main{display:flex;flex-direction:column;gap:16px;margin-top:14px}
 h2{margin:0;font-size:22px;line-height:1.2}
 :is(.red,.bot,.lis,.oye,.catalogo,.ficha) svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
