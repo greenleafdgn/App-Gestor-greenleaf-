@@ -152,9 +152,17 @@ function pinta(){
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1]);
   filas()}
+// «Buscar una app» se ve entero en todos los idiomas y con todas las letras: si no cabe, un poco más pequeño
+const lapiz=document.createElement('canvas').getContext('2d');
+function cabe(){
+  const i=$('buscar');i.style.fontSize='';if(!i.clientWidth)return;
+  const s=getComputedStyle(i),px=parseFloat(s.fontSize),sitio=i.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-2;
+  lapiz.font=`${s.fontWeight} ${px}px ${s.fontFamily}`;const pide=lapiz.measureText(i.placeholder).width;
+  if(pide>sitio)i.style.fontSize=Math.max(12,Math.floor(px*sitio/pide*2)/2)+'px'}
 // Sin casillas cortadas abajo y con la misma distancia entre los grupos, hasta «Añadir apps» incluido (--sep).
 // «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
 function filas(){
+  cabe();
   const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo'),raiz=document.documentElement;
   // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar
   const todo=!busca&&filtro==='todas';if(todo)raiz.style.removeProperty('--sep');
@@ -310,12 +318,11 @@ function estilos(){
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   abreHoja(T('estilos'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('estilos')},...todos))}
 
-// Cristal de los botones y del encabezado: opaco (el de serie) o transparente, sobre el fondo que tenga cada uno; se aplica al tocarlo
+// Gama de botones: los dos cristales sin teñir y los teñidos, sobre el fondo que tenga cada uno; se aplica al tocarlo
 function cristal(){
-  const fondo=COLOR.fondoMini(),todos=['opaco','transparente'].map(k=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)))}},
-    el('span',{class:'mini '+k+(fondo.oscuro?' noche':''),style:'background:'+fondo.css,'aria-hidden':'true'},el('i'),el('b',{html:dib('bien')})),el('span',{},T('cr_'+k))));
-  todos.forEach((b,i)=>b.dataset.k=['opaco','transparente'][i]);
-  abreHoja(T('cristal'),el('div',{class:'estilos dos',role:'radiogroup','aria-label':T('cristal')},...todos),COLOR.macizo?el('p',{style:'font-size:18px'},T('cr_nota')):null)}
+  const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
+    el('span',{class:'mini '+(css?'tenida':k)+(fondo.oscuro?' noche':''),style:`background:${fondo.css};${css}`,'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')})),el('span',{},T(n))));
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos))}
 
 // Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
 function letras(foco){
@@ -416,6 +423,6 @@ $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('clic
 I18N.alCambiar(()=>{cierraLeyenda();pinta()});
 I18N.aplica();pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
-addEventListener('resize',filas);document.fonts.ready.then(filas);new ResizeObserver(filas).observe($('instalar'));filas();
+addEventListener('resize',filas);document.fonts.ready.then(filas);document.fonts.addEventListener?.('loadingdone',filas);new ResizeObserver(filas).observe($('instalar'));filas();
 navigator.storage?.persist?.().catch(()=>{});
 })();

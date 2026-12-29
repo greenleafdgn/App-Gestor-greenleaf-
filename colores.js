@@ -1,4 +1,4 @@
-// COLORES y LETRA que elige cada persona en Ajustes > Personalizar: fondo, botones, texto, cristal y estilo de texto. Se guardan en su dispositivo.
+// COLORES y LETRA que elige cada persona en Ajustes > Personalizar: fondo, botones, texto, gama de botones y estilo de texto. Se guardan en su dispositivo.
 // Va en <head> para que la pantalla ya salga con ellos. Sin elegir nada, valen los de estilo.css.
 // De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
 (function(){
@@ -20,13 +20,31 @@ const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return ton
 const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
 // Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera, «A mano», es la de serie (Julio, 29-12-2026). El título «Gestal» no cambia
 const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
+// GAMA de botones (Ajustes > Personalizar > Botones; Julio, 29-12-2026): clave de i18n.js y, en los teñidos, c: sus dos tonos; a: los tonos del botón principal y
+// del elegido, y su brillo; ta: lo escrito en ellos, si no es blanco; o: lo que tapa, en % (los de los cubos del logo, casi macizos). Los dos primeros, sin teñir, están en cristal.css
+const GAMA={opaco:['cr_opaco'],transparente:['cr_transparente'],
+  ahumado:['cr_ahumado',{c:['#3a3e4d','#1b1e29'],a:['#3a3996','#2d2c86','#6f6af0'],o:74}],
+  nacar:['cr_nacar',{c:['#ffffff','#efe9f6'],a:['#3a3996','#2d2c86','#5a55e0'],o:80}],
+  celeste:['es_celeste',{c:['#d3ecfc','#a3d0f0'],a:['#1f64a6','#174f88','#4fb0f5'],o:76}],
+  menta:['cr_menta',{c:['#d2f3e2','#9bdabd'],a:['#1c7355','#125741','#3fd0a0'],o:76}],
+  lavanda:['es_lavanda',{c:['#e6dcfb','#c3aeee'],a:['#6442ad','#4d3190','#a084f5'],o:76}],
+  rosa:['cr_rosa',{c:['#fbdde6','#f0b0c5'],a:['#a82a5f','#861a48','#f5709f'],o:76}],
+  melocoton:['es_melocoton',{c:['#fde3cb','#f3bd8f'],a:['#a8501c','#873c10','#ffa05a'],o:76}],
+  azul:['col_azul',{c:['#2f62a8','#1c4279'],a:['#e9b44a','#cf922a','#ffe08a'],ta:'#0b0b0d',o:92}],
+  granate:['col_granate',{c:['#8c2450','#651337'],a:['#e9b44a','#cf922a','#ffe08a'],ta:'#0b0b0d',o:92}],
+  dorado:['cr_dorado',{c:['#f1cb77','#d9a03a'],a:['#8c2450','#6d163d','#e0608f'],o:92}]};
+// Lo que cambia un estilo de la gama: sirve para la app y para su miniatura. «--tinte» es 100 % para quien pide menos transparencias
+function tenido(k){
+  const g=GAMA[k][1];if(!g)return null;
+  const t=luz(g.c[1])<.2?BLANCO:'#0b0b0d',m=c=>`color-mix(in srgb,${c} var(--tinte,${g.o}%),transparent)`;
+  return {vidrio:`linear-gradient(155deg,${m(mezcla(g.c[0],BLANCO,.12))},${m(g.c[0])} 40%,${m(g.c[1])})`,envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:t===BLANCO?'var(--aro2)':'var(--aro1)',gota:t===BLANCO?'var(--gota2)':'var(--gota1)'}}
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
   return {usado,t,tonos,css:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};
-try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal==='transparente')D.cristal=g.cristal}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='opaco'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal}catch(e){}
 function aplica(){
   const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
   const f=D.fondo||CUBOS,p=papel(f);fondo=p.tonos;
@@ -37,17 +55,24 @@ function aplica(){
     const [b]=lleva([c],NEGRO,([x])=>contraste(BLANCO,x)>=6.5);azul=[lleva([mezcla(b,BLANCO,.16)],NEGRO,([x])=>contraste(BLANCO,x)>=4.5)[0],b];
     v.metal=`linear-gradient(115deg,${metal[0]},${metal[1]} 55%,${metal[2]})`;v.linea=mezcla(c,mezcla(metal[2],BLANCO,.1),.55);v.canto=mezcla(c,metal[2],.5);
     v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=v.envoz=BLANCO;v.voz=v.vidrio;v.maciza='100%';v.aro='var(--aro2)';v.gota='var(--gota2)';v.brillo=mezcla(c,BLANCO,.35);v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
+  // Un estilo teñido de la gama. Si además se ha elegido un color de botones, manda el color
+  const tinte=!D.botones&&D.cristal&&GAMA[D.cristal][1];
+  if(tinte){Object.assign(v,tenido(D.cristal));azul=tinte.a.slice(0,2)}
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
-    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
+    v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul;else if(tinte)v.envidrio=legible(c,tinte.c)}
   // La estrella de las favoritas, siempre del dorado del cubo; lo que cambia es su filo, oscuro o claro según el fondo, para que se distinga
-  {const d=(D.botones?azul:fondo)[1];if(contraste(TINTA,d)>contraste(BLANCO,d))v.filo='#5c390b'}
+  {const d=tinte?tinte.c[1]:(D.botones?azul:fondo)[1];if(contraste(TINTA,d)>contraste(BLANCO,d))v.filo='#5c390b'}
   // En los fondos oscuros la bruma también es oscura
-  if(!D.botones&&p.t===BLANCO)v.vidrio='var(--humo)';
+  if(!D.botones&&!tinte&&p.t===BLANCO)v.vidrio='var(--humo)';
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
   const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
-  if(facil&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',!!D.cristal);for(const k in v)r.style.setProperty('--'+k,v[k]);
+  if(facil&&!D.botones&&!tinte&&!D.texto)v.envidrio='#0b0b0d';
+  // Con un tinte claro, el encabezado también se tiñe, más suave para que se lea el título
+  if(tinte&&luz(tinte.c[1])>.4){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
+  if(v.envidrio)v.envacio=v.envidrio;
+  if(D.texto)v.maciza='100%';
+  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',D.cristal==='transparente');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
@@ -58,10 +83,11 @@ window.COLOR={
   estilos:ESTILOS.map(([n,c])=>({n,c,css:papel(c,true).css})),
   elegido:p=>D[p]||COLOR.lista[p][0][1],
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
-  deSerie(){for(const p of PARTES)delete D[p];COLOR.guarda()},
+  deSerie(){for(const p of PARTES)delete D[p];if(D.cristal!=='transparente')delete D.cristal;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
-  // El cristal, opaco de serie o transparente (Julio, 29-12-2026): los valores de cada uno están en cristal.css. Con color de botones, estos son macizos
-  get cristal(){return D.cristal||'opaco'},ponCristal(c){if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},get macizo(){return !!D.botones},
+  // La gama de botones: lo último que se toca manda, así que elegir un estilo quita el color de botones que hubiera
+  gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
+  get cristal(){return D.botones?'':D.cristal||'opaco'},ponCristal(c){delete D.botones;if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
 aplica();

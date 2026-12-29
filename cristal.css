@@ -23,7 +23,7 @@
   --v6:rgba(255,255,255,.12);--b6:rgba(255,255,255,.7);--t6:var(--envidrio);--g6:var(--gota1);
   --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1)}
 
-/* Ajustes > Personalizar > Cristal > «Transparente» (Julio, 29-12-2026): se ve el fondo nítido. La clase la pone colores.js */
+/* Ajustes > Personalizar > Botones > «Transparente» (Julio, 29-12-2026): se ve el fondo nítido. La clase la pone colores.js */
 :root.transparente{--difu:none;--maciza:100%;--vidrio0:none;--humo:none;--niebla:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06));
   --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16)}
 
@@ -34,7 +34,7 @@
 /* El fondo, difuminado a través. Los bordes difusos de las filas lo impedirían: solo se ponen cuando hace falta deslizar */
 :is(#lista li,.tira>*,#buscar,.ficha,.bot,.catalogo button,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
 :is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
-@media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
+@media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--tinte:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
 /* Lo escrito deja sitio al borde de cristal */
 .tira>*{font-size:clamp(14px,calc(var(--l)*.175),19px);line-height:1.05}
 #lista.cuadros a{padding-inline:6cqw;font-size:clamp(14px,15.5cqw,20px);line-height:1.08}
@@ -68,17 +68,19 @@ body .insB.gr{--r:35px}
 :is(.bot.azul,.bot.rojo,.ficha[aria-pressed=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border-image-source:var(--aro2);--m1:color-mix(in srgb,var(--azul1) var(--maciza),transparent);--m2:color-mix(in srgb,var(--azul) var(--maciza),transparent);background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.02) 52%,transparent 60%) border-box,linear-gradient(var(--m1),var(--m2) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box;box-shadow:0 4px 9px -2px color-mix(in srgb,var(--brillo) 65%,transparent)}
 .catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
 .bot.rojo{--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
-.vacio .bot{color:var(--tinta)}
+.vacio .bot{color:var(--envacio,var(--tinta))}
 
 .mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px stretch;border-radius:12px;background:rgba(255,255,255,.08) border-box}
-/* Las dos muestras de «Cristal», cada una con el suyo aunque esté puesto el otro */
-.estilos.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-size:18px}
-.dos .estilo{font-size:18px}
-.dos .mini{aspect-ratio:1;grid-template-columns:100%}
-.dos i{width:80%;height:auto;aspect-ratio:1.35;border-radius:26px;border-image-width:26px;box-shadow:0 4px 9px rgba(50,42,28,.2)}
-.dos .opaco i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);background:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25)) border-box}
-.dos .noche.opaco i{background:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12)) border-box}
-.dos .transparente i{background:none}
+/* La gama de «Botones»: cada muestra, con su botón y el principal sobre el fondo elegido, sea cual sea el que está puesto. Los teñidos llevan sus valores en línea (colores.js) */
+.gama .mini{aspect-ratio:1/1.08;grid-template-columns:100%;font-size:19px}
+.gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px stretch;font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
+.gama :not(.transparente)>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
+.gama .az{border-image-source:var(--aro2);color:var(--enazul);background:linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box}
+.gama :is(.opaco,.transparente){--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:var(--aro1)}
+.gama :is(.opaco,.transparente).noche{--envidrio:#fff}
+.gama .opaco{--vidrio:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25))}
+.gama .opaco.noche{--vidrio:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12))}
+.gama .transparente{--vidrio:none}
 
 /* ---- Botones redondos ---- */
 .red,.redes>*,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
