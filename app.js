@@ -159,10 +159,10 @@ function filas(){
   const todo=!busca&&filtro==='todas';if(todo)raiz.style.removeProperty('--aire');l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
   if(!li||$('conApps').hidden||matchMedia('(max-height:560px)').matches)return;
   const alto=li.offsetHeight,hueco=parseFloat(getComputedStyle(l).rowGap)||0,
-    sitio=()=>innerHeight-abajo.offsetHeight-6-(l.getBoundingClientRect().top+scrollY);
+    sitio=()=>innerHeight-abajo.offsetHeight-(l.getBoundingClientRect().top+scrollY);
   let libre=sitio();
   if(todo){const caben=Math.floor((libre+hueco)/(alto+hueco));
-    if(caben>0){raiz.style.setProperty('--aire',Math.min(26,Math.max(0,libre-caben*(alto+hueco)+hueco)/5)+'px');libre=sitio()}}
+    if(caben>0){raiz.style.setProperty('--aire',Math.min(34,Math.max(0,libre-caben*(alto+hueco)+hueco)/4)+'px');libre=sitio()}}
   if(l.offsetHeight<=libre)return;
   let n=Math.floor((libre+hueco+.5)/(alto+hueco));
   if(n<1){n=1;abajo.classList.add('suelto')} // pantalla baja: «Añadir apps» y el pie van detrás de las filas, sin taparlas
