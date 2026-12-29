@@ -35,15 +35,16 @@ function aplica(){
     metal=lleva([.9,.68,.54].map(n=>mezcla(c,BLANCO,n)),BLANCO,x=>peor(TINTA,x)>=6);
     const [b]=lleva([c],NEGRO,([x])=>contraste(BLANCO,x)>=6.5);azul=[lleva([mezcla(b,BLANCO,.16)],NEGRO,([x])=>contraste(BLANCO,x)>=4.5)[0],b];
     v.metal=`linear-gradient(115deg,${metal[0]},${metal[1]} 55%,${metal[2]})`;v.linea=mezcla(c,mezcla(metal[2],BLANCO,.1),.55);v.canto=mezcla(c,metal[2],.5);
-    v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=v.envoz=BLANCO;v.voz=v.vidrio;v.difu='none';v.aro='var(--aro2)';v.gota='var(--gota2)';v.brillo=mezcla(c,BLANCO,.35);v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
+    v.azul1=azul[0];v.azul=azul[1];v.vidrio=`linear-gradient(${azul[0]},${azul[1]})`;v.envidrio=v.envoz=BLANCO;v.voz=v.vidrio;v.maciza='100%';v.aro='var(--aro2)';v.gota='var(--gota2)';v.brillo=mezcla(c,BLANCO,.35);v.elegido=mezcla(c,BLANCO,.89);v.gris=v.aviso=legible('#46525e',metal)}
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
     v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
   if(f!==AZUL||D.botones){const d=D.botones?azul:fondo;v.estrella=legible(contraste(TINTA,d[1])>contraste(BLANCO,d[1])?'#a85c00':'#ffc94d',D.botones?d:[d[1]])}
-  // Con el cristal opaco (opaco.css), en los fondos oscuros la bruma también es oscura
-  if(!D.botones&&p.t===BLANCO)v.vidrio='var(--humo,none)';
-  // Sobre un fondo claro el título se lee sin fondo propio: el encabezado también es transparente, y lo escrito en el cristal, negro
-  if(!D.botones&&(p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3)){v.cab='var(--niebla,linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06)))';if(!D.texto)v.envidrio='#0b0b0d'}
+  // En los fondos oscuros la bruma también es oscura
+  if(!D.botones&&p.t===BLANCO)v.vidrio='var(--humo)';
+  // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
+  const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
+  if(facil&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';if(D.texto)v.maciza='100%';
   const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
