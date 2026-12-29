@@ -160,3 +160,8 @@ h1{font-size:50px;line-height:1.05}
 @media(min-width:341px){#lista.cuadros li{aspect-ratio:1/.91}#lista.cuadros a{padding-top:9cqw}}
 .abajo footer .credit{padding-bottom:9px}
 @media(min-width:381px) and (max-width:405px){#buscar{font-size:18px;padding-inline:14px 10px}}
+/* El hueco sobrante (--aire, lo calcula app.js), repartido entre los bloques */
+#fichas{margin-top:calc(var(--aire,0px) - 6px)}
+.busca{margin-top:var(--aire,0px)}
+#conApps #acceso{margin-top:calc(var(--aire,0px) - 4px)}
+#conApps .orden{margin-top:var(--aire,0px)}
