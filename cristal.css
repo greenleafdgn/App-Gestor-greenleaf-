@@ -160,11 +160,18 @@ h1{font-size:50px;line-height:1.05}
 @media(min-width:341px){#lista.cuadros li{aspect-ratio:1/.91}#lista.cuadros a{padding-top:9cqw}}
 .abajo footer .credit{padding-bottom:9px}
 @media(min-width:381px) and (max-width:405px){#buscar{font-size:18px;padding-inline:14px 10px}}
-/* El hueco sobrante (--aire, lo calcula app.js), repartido entre los bloques */
-#fichas{margin-top:calc(var(--aire,0px) - 6px)}
-.busca{margin-top:var(--aire,0px)}
-#conApps #acceso{margin-top:calc(var(--aire,0px) - 4px)}
-#conApps .orden{margin-top:var(--aire,0px)}
+/* La misma distancia entre los grupos (--sep, la calcula app.js) */
+:root{--sep:14px}
+main{gap:0;margin-top:0}
+#conApps{gap:0}
+#instalar,.vacio,#verTodas{margin-top:var(--sep)}
+#fichas{margin-top:calc(var(--sep) - 6px);margin-bottom:-6px}
+.busca{margin-top:var(--sep)}
+#conApps #acceso{margin-top:calc(var(--sep) - 4px);margin-bottom:0}
+#conApps .tira{margin-bottom:-14px}
+#conApps .orden{margin-top:calc(var(--sep) - 4px)}
+#conApps #lista{margin-top:8px}
+#conApps #lista.tope{margin-top:4px}
 /* «Mi menú», con el texto igual de grande que «Todas» y «Favoritas», en todos los idiomas */
 .fichas .ficha.nueva{gap:2px;padding-inline:2px;font-size:clamp(14px,4.8cqw,19px)}
 /* La leyenda de la «i»: letra blanca sobre cristal oscuro, con un pico que señala el botón */

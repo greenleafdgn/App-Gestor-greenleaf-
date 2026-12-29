@@ -152,21 +152,25 @@ function pinta(){
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1]);
   filas()}
-// Sin casillas cortadas abajo: «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
+// Sin casillas cortadas abajo y con la misma distancia entre los grupos, hasta «Añadir apps» incluido (--sep).
+// «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
 function filas(){
   const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo'),raiz=document.documentElement;
-  // El hueco que sobra se reparte igual entre los bloques y encima de «Añadir apps». Se mide solo con todo a la vista, para que nada salte al filtrar
-  const todo=!busca&&filtro==='todas';if(todo)raiz.style.removeProperty('--aire');l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
+  // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar
+  const todo=!busca&&filtro==='todas';if(todo)raiz.style.removeProperty('--sep');
+  l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
   if(!li||$('conApps').hidden||matchMedia('(max-height:560px)').matches)return;
-  const alto=li.offsetHeight,hueco=parseFloat(getComputedStyle(l).rowGap)||0,
-    sitio=()=>innerHeight-abajo.offsetHeight-(l.getBoundingClientRect().top+scrollY);
-  let libre=sitio();
-  if(todo){const caben=Math.floor((libre+hueco)/(alto+hueco));
-    if(caben>0){raiz.style.setProperty('--aire',Math.min(34,Math.max(0,libre-caben*(alto+hueco)+hueco)/4)+'px');libre=sitio()}}
-  if(l.offsetHeight<=libre)return;
-  let n=Math.floor((libre+hueco+.5)/(alto+hueco));
+  const alto=li.offsetHeight,hueco=parseFloat(getComputedStyle(l).rowGap)||0,paso=alto+hueco,
+    boton=()=>innerHeight-abajo.offsetHeight+parseFloat(getComputedStyle(abajo).paddingTop),arriba=()=>l.getBoundingClientRect().top+scrollY;
+  if(todo){
+    // Cinco distancias iguales: cuatro entre los grupos y una encima de «Añadir apps»
+    const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,libre=boton()-arriba()+4*g0,caben=Math.floor((libre-5*10+hueco)/paso);
+    if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/5)+'px')}
+  const libre=boton()-(parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0)-arriba();
+  if(l.offsetHeight<=libre+1)return;
+  let n=Math.floor((libre+hueco+1)/paso);
   if(n<1){n=1;abajo.classList.add('suelto')} // pantalla baja: «Añadir apps» y el pie van detrás de las filas, sin taparlas
-  l.classList.add('tope');l.style.maxHeight=n*(alto+hueco)-hueco+10+'px';l.scrollTop=antes}
+  l.classList.add('tope');l.style.maxHeight=n*paso-hueco+10+'px';l.scrollTop=antes}
 
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
