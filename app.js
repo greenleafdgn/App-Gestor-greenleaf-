@@ -132,8 +132,8 @@ FILAS.forEach(f=>f.addEventListener('scroll',bordes,{passive:true}));addEventLis
 function pinta(){
   if(filtro.startsWith('g:')&&!D.grupos.includes(filtro.slice(2)))filtro='todas';
   const hay=D.apps.length>0;
-  $('conApps').hidden=!hay;$('buscar').hidden=$('voz').hidden=!hay;
-  $('acceso').hidden=!!busca;
+  $('conApps').hidden=$('fichas').hidden=!hay;$('buscar').hidden=$('voz').hidden=!hay;
+  $('acceso').hidden=!!busca||filtro!=='todas';
   $('tira').replaceChildren(...accesos().map(a=>{const e=enlace(a,cubo(a),el('span',{class:'nom'},a.nombre));e.dataset.id=a.id;return e}),
     el('button',{class:'nuevo',type:'button','aria-label':T('accPon'),onclick:eligeAccesos},el('span',{class:'cubo',html:dib('mas')}),el('span',{class:'nom'},T('accNuevo'))));
   $('fichas').replaceChildren(...[['todas',T('todas')],['favoritas',T('favoritas')],...D.grupos.map(g=>['g:'+g,nomGrupo(g),g])].map(([f,n,g])=>

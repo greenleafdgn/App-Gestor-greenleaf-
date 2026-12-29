@@ -132,5 +132,3 @@ body .insB.gr{--r:35px}
 @media(max-width:340px){.tira>*{padding:calc(var(--l)*.09) 1px 1px;font-size:13px;line-height:1}}
 /* De los filtros al título «Acceso rápido», lo mismo que del buscador a los filtros (las letras dejan aire encima) */
 #acceso{margin-top:-4px}
-/* Los filtros, centrados entre las casillas de «Acceso rápido» y «Mis apps» */
-#acceso:not([hidden])+#fichas{margin-top:7px;margin-bottom:-8px}
