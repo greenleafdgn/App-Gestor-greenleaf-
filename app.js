@@ -152,6 +152,9 @@ function pinta(){
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
 
+function tictac(){
+  const t=new Date().toLocaleTimeString(I18N.region,{hour:'2-digit',minute:'2-digit'}),h=$('hora');if(h.textContent!==t)h.textContent=t}
+
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
 function abreHoja(titulo,...cuerpo){
@@ -380,8 +383,8 @@ $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('info').addEventListener('click',info);$('voz').addEventListener('click',voz);
-I18N.alCambiar(pinta);
-I18N.aplica();pinta();
+I18N.alCambiar(()=>{tictac();pinta()});
+I18N.aplica();tictac();setInterval(tictac,1000);pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
 navigator.storage?.persist?.().catch(()=>{});
 })();
