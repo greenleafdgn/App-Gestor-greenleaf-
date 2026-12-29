@@ -26,9 +26,9 @@ h2{margin:0;font-size:22px;line-height:1.2}
 @media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 20px bottom 10px,0 0}}
 #info svg{width:36px;height:36px}
 /* La hora, arriba a la derecha del encabezado */
-.cab time{position:absolute;right:22px;top:18px;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--tinta)}
-@media(max-width:375px){.cab time{font-size:29px;right:18px;top:16px}}
-@media(max-width:335px){.cab time{font-size:25px;right:15px}}
+.cab time{position:absolute;right:22px;top:34px;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--tinta)}
+@media(max-width:375px){.cab time{font-size:29px;right:18px;top:30px}}
+@media(max-width:335px){.cab time{font-size:25px;right:15px;top:28px}}
 /* Inclinado: la «G» abajo y la «l» arriba; la versión va con él */
 .tit{width:max-content;transform:rotate(-6deg)}
 h1,.vtag,.cab p{padding:0 6px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;background:linear-gradient(100deg,#1c3f7c 9%,#8a1050 45%,#a5660c 76%,#a5660c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 3px rgba(20,38,64,.35))}
