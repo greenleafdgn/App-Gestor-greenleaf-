@@ -58,9 +58,10 @@ body .insB.gr{--r:35px}
 .mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px stretch;border-radius:12px;background:rgba(255,255,255,.08) border-box}
 
 /* ---- Botones redondos ---- */
-.red,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
-.red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 3px 6px rgba(50,42,28,.18)}
+.red,.redes>*,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
+:is(.red,.redes>*){color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 3px 6px rgba(50,42,28,.18)}
 .red svg{stroke-width:2.7}
+.redes svg{stroke-width:2.3}
 #voz{color:var(--envoz);background:var(--gota) 0 0/100% 100%,var(--voz)}
 .cab .red{color:var(--tinta);background:var(--gota1) 0 0/100% 100%}
 :is(.oye,.arriba .red[aria-expanded=true]){color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
