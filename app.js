@@ -263,7 +263,19 @@ function ajustes(){
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
   abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('estilos','',estilos,'estilos'),bot('idiomas','',idiomas,'mundo'))}
 // La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
-function info(){abreHoja(T('info'),el('p',{class:'nota'},T('queEs')))}
+// La «i»: una leyenda encima de la misma pantalla, sin cambiar a otra. Se quita tocando fuera, otra vez la «i» o con Escape
+let leyenda=null;
+function cierraLeyenda(){if(!leyenda)return;leyenda.remove();$('leyendaFondo')?.remove();leyenda=null;$('info').setAttribute('aria-expanded','false')}
+function info(){
+  if(leyenda)return cierraLeyenda();
+  const b=$('info').getBoundingClientRect(),c=$('info').parentElement.getBoundingClientRect();
+  leyenda=el('div',{id:'leyenda',role:'status'},el('strong',{},T('info')),el('p',{},T('queEs')));
+  leyenda.style.cssText=`top:${b.bottom+scrollY+10}px;left:${c.left}px;width:${c.width}px`;
+  leyenda.style.setProperty('--pico',b.left+b.width/2-c.left+'px');
+  // Debajo, un fondo invisible: tocar fuera solo cierra, sin abrir lo que haya detrás
+  document.body.append(el('div',{id:'leyendaFondo',onclick:cierraLeyenda}),leyenda);$('info').setAttribute('aria-expanded','true')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cierraLeyenda()});
+addEventListener('resize',cierraLeyenda);
 
 // Al tocar un idioma cambia toda la app, también esta ventana
 function idiomas(foco){
@@ -397,7 +409,7 @@ $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('info').addEventListener('click',info);$('voz').addEventListener('click',voz);
-I18N.alCambiar(pinta);
+I18N.alCambiar(()=>{cierraLeyenda();pinta()});
 I18N.aplica();pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
 addEventListener('resize',filas);document.fonts.ready.then(filas);new ResizeObserver(filas).observe($('instalar'));filas();

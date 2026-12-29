@@ -167,3 +167,9 @@ h1{font-size:50px;line-height:1.05}
 #conApps .orden{margin-top:var(--aire,0px)}
 /* «Mi menú», con el texto igual de grande que «Todas» y «Favoritas», en todos los idiomas */
 .fichas .ficha.nueva{gap:2px;padding-inline:2px;font-size:clamp(14px,4.8cqw,19px)}
+/* La leyenda de la «i»: letra blanca sobre cristal oscuro, con un pico que señala el botón */
+#leyenda{position:absolute;z-index:20;padding:16px 20px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:rgba(22,30,46,.95);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);font-size:19px;line-height:1.35}
+#leyenda strong{display:block;font-size:22px;margin-bottom:6px}
+#leyenda p{margin:0}
+#leyenda::before{content:"";position:absolute;top:-8px;left:calc(var(--pico) - 8px);width:15px;height:15px;transform:rotate(45deg);background:inherit;border-left:1px solid rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.45)}
+#leyendaFondo{position:fixed;inset:0;z-index:19}
