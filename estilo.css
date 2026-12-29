@@ -139,8 +139,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 
 footer{margin-top:auto;padding-top:26px}
 /* Nombre y copyright en una columna, desde el extremo izquierdo de «Añadir apps»; las redes, a media altura de los dos y hasta el extremo derecho */
-footer{align-self:stretch;width:100%}
-.credit{margin:0;padding-bottom:14px;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:clamp(8px,3.6vw,16px);text-align:center;color:#4C7A0E;font-weight:700;font-size:.85rem;line-height:1.15}
+.credit{margin:0;align-self:stretch;width:100%;padding-bottom:14px;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:center;column-gap:clamp(8px,3.6vw,16px);text-align:center;color:#4C7A0E;font-weight:700;font-size:.85rem;line-height:1.15}
 .credit .lk{align-self:end;display:inline-flex;align-items:center;gap:7px}
 .credit .lgo{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 /* El verde de la marca es oscuro: sobre este fondo va perfilado en blanco */
