@@ -182,5 +182,3 @@ main{gap:0;margin-top:0}
 #leyendaFondo{position:fixed;inset:0;z-index:19}
 /* «Añadir apps», un milímetro más arriba */
 #anadir{position:relative;top:-4px}
-/* Las redes, centradas y con aire entre «Añadir apps» y el borde del móvil */
-.abajo footer{padding-top:11.5px}.abajo footer .credit{padding-bottom:15px}
