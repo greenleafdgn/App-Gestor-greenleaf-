@@ -170,8 +170,8 @@ main{gap:0;margin-top:0}
 #conApps #acceso{margin-top:calc(var(--sep) - 4px);margin-bottom:0}
 #conApps .tira{margin-bottom:-14px}
 #conApps .orden{margin-top:calc(var(--sep) - 4px)}
-#conApps #lista{margin-top:8px}
-#conApps #lista.tope{margin-top:4px}
+#conApps #lista{margin-top:16px}
+#conApps #lista.tope{margin-top:12px}
 /* «Mi menú», con el texto igual de grande que «Todas» y «Favoritas», en todos los idiomas */
 .fichas .ficha.nueva{gap:2px;padding-inline:2px;font-size:clamp(14px,4.8cqw,19px)}
 /* La leyenda de la «i»: letra blanca sobre cristal oscuro, con un pico que señala el botón */
