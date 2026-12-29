@@ -1,4 +1,4 @@
-// COLORES y LETRA que elige cada persona en Ajustes > Personalizar: fondo, botones, texto y estilo de texto. Se guardan en su dispositivo.
+// COLORES y LETRA que elige cada persona en Ajustes > Personalizar: fondo, botones, texto, cristal y estilo de texto. Se guardan en su dispositivo.
 // Va en <head> para que la pantalla ya salga con ellos. Sin elegir nada, valen los de estilo.css.
 // De cada color salen sus tonos, y se aclaran u oscurecen lo justo para que siempre se lea (contraste de 4,5 o más).
 (function(){
@@ -25,7 +25,7 @@ function papel(c,mini){
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
   return {usado,t,tonos,css:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 55px,160px) - 100px) calc(max(12px,env(safe-area-inset-top)) - 48px)/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};
-try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal==='transparente')D.cristal=g.cristal}catch(e){}
 function aplica(){
   const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
   const f=D.fondo||CUBOS,p=papel(f);fondo=p.tonos;
@@ -45,7 +45,7 @@ function aplica(){
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
   const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
   if(facil&&!D.botones&&!D.texto)v.envidrio='#0b0b0d';if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',!!D.cristal);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
@@ -58,6 +58,9 @@ window.COLOR={
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
   deSerie(){for(const p of PARTES)delete D[p];COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'clasica'},ponLetra(l){if(l==='clasica')delete D.letra;else D.letra=l;COLOR.guarda()},
+  // El cristal, opaco de serie o transparente (Julio, 29-12-2026): los valores de cada uno están en cristal.css. Con color de botones, estos son macizos
+  get cristal(){return D.cristal||'opaco'},ponCristal(c){if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},get macizo(){return !!D.botones},
+  fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
 aplica();
 })();

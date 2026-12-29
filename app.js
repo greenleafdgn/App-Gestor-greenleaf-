@@ -9,6 +9,7 @@ const PATRON={
   puntos:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="4"/>', estrella:'<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9L6.700 19.900l1.1-6L3.400 9.800l6-.8z"/>',
   cuadros:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
   lista:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
+  gota:'<path d="M12 3.200c3.600 4.200 6 7.300 6 10.600a6 6 0 0 1-12 0c0-3.300 2.400-6.400 6-10.600Z"/><path d="M9.300 14.200c.2 1.300 1 2.200 2.200 2.500"/>',
   paleta:'<path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.600-2.100-.5-1.500.3-2.600 1.900-2.600H18a2.900 2.900 0 0 0 2.900-3C20.900 7.300 16.900 3.500 12 3.500Z"/><path d="M7.500 12v.01M9.800 8v.01M14.500 7.800v.01" stroke-width="3.2"/>',
   letra:'<path d="M4 19.500 10.800 4.500h2.400L20 19.500M7.300 14h9.400"/>',
   estilos:'<rect x="3.200" y="4.500" width="17.600" height="15" rx="3"/><path d="m4.500 17 4.700-4.700 3.300 3.300 2.300-2.300 4.700 4.200"/><path d="M15.500 9v.01" stroke-width="4"/>',
@@ -263,7 +264,7 @@ function idiomas(foco){
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // Lo que cada persona puede cambiar a su gusto
-function personalizar(){abreHoja(T('personalizar'),bot('colores','',colores,'paleta'),bot('letras','',letras,'letra'))}
+function personalizar(){abreHoja(T('personalizar'),bot('colores','',colores,'paleta'),bot('cristal','',cristal,'gota'),bot('letras','',letras,'letra'))}
 
 // Colores de fondo, botones y texto: se ven al momento; colores.js los guarda y cuida que se lea bien
 function colores(){
@@ -283,6 +284,13 @@ function estilos(){
   const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   abreHoja(T('estilos'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('estilos')},...todos))}
+
+// Cristal de los botones y del encabezado: opaco (el de serie) o transparente, sobre el fondo que tenga cada uno; se aplica al tocarlo
+function cristal(){
+  const fondo=COLOR.fondoMini(),todos=['opaco','transparente'].map(k=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.k===k)))}},
+    el('span',{class:'mini '+k+(fondo.oscuro?' noche':''),style:'background:'+fondo.css,'aria-hidden':'true'},el('i'),el('b',{html:dib('bien')})),el('span',{},T('cr_'+k))));
+  todos.forEach((b,i)=>b.dataset.k=['opaco','transparente'][i]);
+  abreHoja(T('cristal'),el('div',{class:'estilos dos',role:'radiogroup','aria-label':T('cristal')},...todos),COLOR.macizo?el('p',{style:'font-size:18px'},T('cr_nota')):null)}
 
 // Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
 function letras(foco){
