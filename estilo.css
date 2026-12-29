@@ -19,11 +19,11 @@ h2{margin:0;font-size:22px;line-height:1.2}
 :is(.red,.bot,.lis,.oye,.catalogo,.ficha) svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* Cabecera: los cubos de metal, con el título y la versión */
-.cab{position:relative;padding:16px 16px 12px;border-radius:24px;border:1px solid var(--linea);background:url(cubos.png) right 16px top 63px/auto 136px no-repeat,var(--metal);box-shadow:var(--relieve)}
+.cab{position:relative;padding:16px 16px 12px;border-radius:24px;border:1px solid var(--linea);background:url(cubos.png) right 16px top 50px/auto 136px no-repeat,var(--metal);box-shadow:var(--relieve)}
 /* Los cubos, tan grandes como quepan sin tocar el título */
-@media(max-width:400px){.cab{background-size:auto 122px,auto;background-position:right 14px top 63px,0 0}}
-@media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 12px top 63px,0 0}}
-@media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 11px top 63px,0 0}}
+@media(max-width:400px){.cab{background-size:auto 122px,auto;background-position:right 14px top 50px,0 0}}
+@media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 12px top 50px,0 0}}
+@media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 11px top 50px,0 0}}
 #info svg{width:36px;height:36px}
 /* Inclinado: la «G» abajo y la «l» arriba; la versión va con él */
 .tit{width:max-content;transform:rotate(-6deg)}
