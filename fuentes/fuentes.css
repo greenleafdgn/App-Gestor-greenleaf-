@@ -1,7 +1,7 @@
-/* Letras guardadas en la propia web: Playfair Display (título y versión) y Lora (textos, la de siempre). Licencia OFL. */
+/* Letras guardadas en la propia web: Playfair Display (título y versión) y Caveat Brush («A mano», la de los textos si no se elige otra). Licencia OFL. */
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:800;font-display:swap;src:url(PlayfairDisplay-latin.woff2) format("woff2")}
 @font-face{font-family:"Lora";font-weight:500 700;font-display:swap;src:url(Lora-latin.woff2) format("woff2")}
-/* Las demás se eligen en Ajustes > Personalizar y solo se descargan al usarlas. size-adjust las iguala en ancho a Lora, para que todo quepa. Licencia OFL. */
+/* Las demás, Lora incluida, se eligen en Ajustes > Personalizar y solo se descargan al usarlas. size-adjust las iguala en ancho a Lora, para que todo quepa. Licencia OFL. */
 @font-face{font-family:"Nunito";font-weight:400 700;font-display:swap;size-adjust:96.5%;src:url(Nunito-latin.woff2) format("woff2")}
 @font-face{font-family:"Outfit";font-weight:400 700;font-display:swap;size-adjust:99%;src:url(Outfit-latin.woff2) format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:400 600;font-display:swap;src:url(Fredoka-latin.woff2) format("woff2")}

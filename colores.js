@@ -18,8 +18,8 @@ const peor=(c,tonos)=>Math.min(...tonos.map(t=>contraste(c,t)));
 // Acerca un color al blanco o al negro hasta que se cumpla la condición; si no basta, se queda en ese extremo
 const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return tonos;tonos=tonos.map(t=>mezcla(t,hacia,.05))}return tonos.map(()=>hacia)};
 const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
-// Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera es la de siempre. El título «Gestal» no cambia
-const LETRAS={clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif',mano:'"Caveat Brush","Lora",cursive'};
+// Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera, «A mano», es la de serie (Julio, 29-12-2026). El título «Gestal» no cambia
+const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
@@ -59,7 +59,7 @@ window.COLOR={
   elegido:p=>D[p]||COLOR.lista[p][0][1],
   pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
   deSerie(){for(const p of PARTES)delete D[p];COLOR.guarda()},
-  letras:LETRAS,get letra(){return D.letra||'clasica'},ponLetra(l){if(l==='clasica')delete D.letra;else D.letra=l;COLOR.guarda()},
+  letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // El cristal, opaco de serie o transparente (Julio, 29-12-2026): los valores de cada uno están en cristal.css. Con color de botones, estos son macizos
   get cristal(){return D.cristal||'opaco'},ponCristal(c){if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},get macizo(){return !!D.botones},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
