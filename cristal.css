@@ -132,3 +132,11 @@ body .insB.gr{--r:35px}
 @media(max-width:340px){.tira>*{padding:calc(var(--l)*.09) 1px 1px;font-size:13px;line-height:1}}
 /* De los filtros al título «Acceso rápido», lo mismo que del buscador a los filtros (las letras dejan aire encima) */
 #acceso{margin-top:-4px}
+/* «Mis apps», de cuatro en fila (a prueba); en los móviles muy estrechos, tres */
+@media(min-width:341px){
+  #lista.cuadros{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #lista.cuadros li,#lista.cuadros a{--r:22px}
+  #lista.cuadros a{padding-inline:3cqw;font-size:clamp(13px,15.5cqw,17px);line-height:1.05}
+  #lista.cuadros .lis{height:38px}
+  #lista.cuadros .lis svg{width:19px;height:19px}
+}
