@@ -28,11 +28,11 @@
   --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16)}
 
 /* ---- Casillas y cápsulas ---- */
-:is(#lista li,.tira>*,.tira .nuevo),:is(.saludo,#buscar),:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) stretch;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
+:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) stretch;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
 #lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
 .tira>*{--r:calc(var(--l)*.25)}
 /* El fondo, difuminado a través. Los bordes difusos de las filas lo impedirían: solo se ponen cuando hace falta deslizar */
-:is(#lista li,.tira>*,.saludo,#buscar,.ficha,.bot,.catalogo button,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+:is(#lista li,.tira>*,#buscar,.ficha,.bot,.catalogo button,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
 :is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
 @media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
 /* Lo escrito deja sitio al borde de cristal */
@@ -42,7 +42,6 @@
 :is(:lang(en),:lang(fr),:lang(it)) .ficha.nueva{gap:1px;font-size:clamp(11.5px,3.9cqw,16px)}
 .cab{padding-bottom:18px}
 @media(min-width:360px){.cab p{margin-left:2px}}
-.saludo{--r:28px}
 #buscar,.bot,body .insB{--r:29px}
 body .insB.gr{--r:35px}
 /* En la fila que se desliza, la sombra no pasa de su hueco: si no, se ve cortada */
@@ -54,7 +53,7 @@ body .insB.gr{--r:35px}
 @media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 22px bottom 10px,0 0}}
 @media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 20px bottom 10px,0 0}}
 @media(max-width:335px){.cab{background-size:auto 84px,auto}}
-:is(.saludo span,.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
+:is(.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
 #buscar::placeholder{color:var(--envidrio)}
 /* La X de borrar lo buscado, del color del texto */
 #buscar::-webkit-search-cancel-button{-webkit-appearance:none;width:24px;height:24px;cursor:pointer;background:currentColor;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--x);mask:var(--x)}

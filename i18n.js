@@ -4,7 +4,6 @@
 const TEXTOS={
 es:{
   lema:'Tus apps,|ordenadas|y a mano', appNombre:'Gestal',
-  dias:'Buenos días', tardes:'Buenas tardes', noches:'Buenas noches',
   buscar:'Buscar una app', borrar:'Borrar la búsqueda', voz:'Abrir una app con la voz', ajustes:'Ajustes', cerrar:'Cerrar',
   todas:'Todas', favoritas:'Favoritas', ordenar:'Ordenar', oNombre:'Nombre (A–Z)', oUso:'Las que más uso', oNuevas:'Añadidas recientemente', oMio:'Mi orden',
   verLista:'Ver en lista', verCuadros:'Ver en cuadros', acceso:'Acceso rápido', accNuevo:'Añadir', accPon:'Elegir las apps de acceso rápido', accP:'Toca las apps que quieras tener a mano. Son las que llevan la estrella.', accMovido:'Acceso rápido cambiado de sitio', apps:'Mis apps',
@@ -45,7 +44,6 @@ es:{
 },
 en:{
   lema:'Your apps,|tidy and|close to hand', appNombre:'Gestal',
-  dias:'Good morning', tardes:'Good afternoon', noches:'Good evening',
   buscar:'Search for an app', borrar:'Clear the search', voz:'Open an app with your voice', ajustes:'Settings', cerrar:'Close',
   todas:'All', favoritas:'Favourites', ordenar:'Sort', oNombre:'Name (A–Z)', oUso:'Most used', oNuevas:'Recently added', oMio:'My order',
   verLista:'View as list', verCuadros:'View as grid', acceso:'Quick access', accNuevo:'Add', accPon:'Choose your quick access apps', accP:'Tap the apps you want close to hand. They’re the ones with the star.', accMovido:'Quick access moved', apps:'My apps',
@@ -86,7 +84,6 @@ en:{
 },
 fr:{
   lema:'Vos apps,|rangées,|sous la main', appNombre:'Gestal',
-  dias:'Bonjour', tardes:'Bon après-midi', noches:'Bonsoir',
   buscar:'Chercher une app', borrar:'Effacer la recherche', voz:'Ouvrir une app à la voix', ajustes:'Réglages', cerrar:'Fermer',
   todas:'Toutes', favoritas:'Favorites', ordenar:'Trier', oNombre:'Nom (A–Z)', oUso:'Les plus utilisées', oNuevas:'Ajoutées récemment', oMio:'Mon ordre',
   verLista:'Voir en liste', verCuadros:'Voir en cases', acceso:'Accès rapide', accNuevo:'Ajouter', accPon:'Choisir les apps en accès rapide', accP:'Touchez les apps à garder sous la main. Ce sont celles qui ont l’étoile.', accMovido:'Accès rapide déplacé', apps:'Mes apps',
@@ -127,7 +124,6 @@ fr:{
 },
 it:{
   lema:'Le tue app,|in ordine,|sempre con te', appNombre:'Gestal',
-  dias:'Buongiorno', tardes:'Buon pomeriggio', noches:'Buonasera',
   buscar:'Cerca un’app', borrar:'Cancella la ricerca', voz:'Apri un’app con la voce', ajustes:'Impostazioni', cerrar:'Chiudi',
   todas:'Tutte', favoritas:'Preferite', ordenar:'Ordina', oNombre:'Nome (A–Z)', oUso:'Le più usate', oNuevas:'Aggiunte di recente', oMio:'Il mio ordine',
   verLista:'Vedi come elenco', verCuadros:'Vedi come riquadri', acceso:'Accesso rapido', accNuevo:'Aggiungi', accPon:'Scegli le app di accesso rapido', accP:'Tocca le app che vuoi avere a portata di mano. Sono quelle con la stella.', accMovido:'Accesso rapido spostato', apps:'Le mie app',

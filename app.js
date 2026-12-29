@@ -151,9 +151,6 @@ function pinta(){
   const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:['favoritas','nadaF'];
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
-function tictac(){
-  const d=new Date(),h=d.getHours(),l=I18N.region;
-  const f=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});$('fecha').textContent=f[0].toUpperCase()+f.slice(1)}
 
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
@@ -383,8 +380,8 @@ $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('info').addEventListener('click',info);$('voz').addEventListener('click',voz);
-I18N.alCambiar(()=>{tictac();pinta()});
-I18N.aplica();tictac();setInterval(tictac,1000);pinta();
+I18N.alCambiar(pinta);
+I18N.aplica();pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
 navigator.storage?.persist?.().catch(()=>{});
 })();
