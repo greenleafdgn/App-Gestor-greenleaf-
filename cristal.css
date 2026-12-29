@@ -98,7 +98,7 @@ body .insB.gr{--r:35px}
 .logo:not(.l-colores) img,.redes>:not(:nth-child(3)) svg{filter:drop-shadow(0 .035em .025em rgba(10,8,20,.42)) drop-shadow(0 -.012em 0 rgba(255,255,255,.45))}
 #voz{color:var(--envoz);background:var(--gota) 0 0/100% 100%,var(--voz)}
 .cab .red{color:var(--tinta);background:var(--gota1) 0 0/100% 100%,var(--vidrio0)}
-:is(.oye,.arriba .red[aria-expanded=true]){color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
+.oye{color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
 /* El de cada app: gota de color con su resplandor. Las medidas van con la letra (em) */
 .cubo{color:var(--t,#fff);text-shadow:none}
 :is(.cubo,.redes>*){background:var(--g,var(--gota2)) 0 0/100% 100%,radial-gradient(68% 68% at 50% 30%,transparent 72%,var(--b,color-mix(in srgb,var(--c) 45%,#fff)) 101%),var(--v,linear-gradient(var(--c),var(--c)));

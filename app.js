@@ -14,7 +14,6 @@ const PATRON={
   letra:'<path d="M4 19.500 10.800 4.500h2.400L20 19.500M7.300 14h9.400"/>',
   estilos:'<rect x="3.200" y="4.500" width="17.600" height="15" rx="3"/><path d="m4.500 17 4.700-4.700 3.300 3.300 2.300-2.300 4.700 4.200"/><path d="M15.500 9v.01" stroke-width="4"/>',
   mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>',
-  info:'<path d="M12 10.800v7.200" stroke-width="3"/><path d="M12 6.300v.01" stroke-width="4"/>',
   micro:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
@@ -248,13 +247,12 @@ function caracteristicas(a){
     bot('volver','',()=>opciones(a)))}
 
 function ajustes(){
-  // La «i» de arriba enseña u oculta qué es Gestal
-  const ins=el('button',{type:'button'}),que=el('p',{class:'nota',id:'queEs'},T('queEs')),i=el('button',{class:'red',type:'button','aria-label':T('info'),'aria-controls':'queEs',html:dib('info'),onclick(){ve(que.hidden)}});
-  const ve=si=>{que.hidden=!si;i.setAttribute('aria-expanded',String(si))};ve(false);
+  const ins=el('button',{type:'button'});
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),que,ins,bot('personalizar','',personalizar,'paleta'),bot('estilos','',estilos,'estilos'),bot('idiomas','',idiomas,'mundo'));
-  $('hojaT').after(i)}
+  abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('estilos','',estilos,'estilos'),bot('idiomas','',idiomas,'mundo'))}
+// La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
+function info(){abreHoja(T('info'),el('p',{class:'nota'},T('queEs')))}
 
 // Al tocar un idioma cambia toda la app, también esta ventana
 function idiomas(foco){
@@ -386,7 +384,7 @@ function voz(){
 $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
-$('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('voz').addEventListener('click',voz);
+$('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('info').addEventListener('click',info);$('voz').addEventListener('click',voz);
 I18N.alCambiar(()=>{tictac();pinta()});
 I18N.aplica();tictac();setInterval(tictac,1000);pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();

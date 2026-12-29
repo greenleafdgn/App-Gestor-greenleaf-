@@ -25,6 +25,10 @@ h2{margin:0;font-size:22px;line-height:1.2}
 @media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 22px bottom 10px,0 0}}
 @media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 20px bottom 10px,0 0}}
 .cab .red{position:absolute;right:12px;top:12px}
+/* La «i», debajo de Ajustes */
+.cab #info{top:71px}
+#info svg{width:36px;height:36px}
+@media(max-width:380px){.cab #info{width:44px;height:44px;right:15px;top:69px}#info svg{width:31px;height:31px}}
 /* Inclinado: la «G» abajo y la «l» arriba; la versión va con él */
 .tit{width:max-content;transform:rotate(-6deg)}
 h1,.vtag,.cab p{padding:0 6px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;background:linear-gradient(100deg,#1c3f7c 9%,#8a1050 45%,#a5660c 76%,#a5660c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 3px rgba(20,38,64,.35))}
@@ -167,8 +171,6 @@ main{padding-bottom:6px}
 dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:var(--fondo);overscroll-behavior:contain}
 .arriba{display:flex;align-items:center;gap:12px}
 .cuerpo .nota{padding:16px 18px;border-radius:18px;border:1px solid var(--borde);background:var(--papel);color:var(--tinta);font-size:19px;font-weight:500;text-align:justify;hyphens:auto}
-.arriba .red[aria-expanded] svg{width:38px;height:38px}
-.arriba .red[aria-expanded=true]{color:var(--enazul);border-color:var(--sobre);background:var(--azul)}
 .arriba h2{flex:1;font-size:27px;outline:0;overflow-wrap:anywhere}
 .cuerpo{display:flex;flex-direction:column;gap:14px;margin-top:16px}
 .cuerpo p{margin:0}
