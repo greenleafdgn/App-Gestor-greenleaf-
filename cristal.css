@@ -7,10 +7,10 @@
    --aro y --gota, qué dibujo llevan; --voz y --envoz, el micrófono; --estrella, la favorita */
 :root{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;
   --aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg);--gota1:url(cristal/fondo-claro.svg);--gota2:url(cristal/fondo-color.svg);--aro:var(--aro1);--gota:var(--gota1);
-  --vidrio0:linear-gradient(155deg,rgba(255,255,255,.52),rgba(255,255,255,.26) 48%,rgba(255,255,255,.38));--difu:blur(5px) saturate(1.2);--maciza:92%;
+  --vidrio0:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25));--difu:blur(3px) saturate(1.15);--maciza:92%;
   --vidrio:var(--vidrio0);
-  --humo:linear-gradient(155deg,rgba(18,24,44,.1),rgba(18,24,44,.26) 48%,rgba(18,24,44,.18));
-  --niebla:linear-gradient(155deg,rgba(255,255,255,.6),rgba(255,255,255,.32) 50%,rgba(255,255,255,.44));
+  --humo:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12));
+  --niebla:linear-gradient(155deg,rgba(255,255,255,.43),rgba(255,255,255,.2) 50%,rgba(255,255,255,.31));
   --leche:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.76) 50%,rgba(255,255,255,.82));--envidrio:var(--sobre);--voz:linear-gradient(#ecc9a2,#e6c096);--envoz:#0b0b0d;--estrella:#ffd76e;
   --hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 4px 9px rgba(50,42,28,.2);
   /* Los ocho colores de las apps, los de la foto. v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
@@ -76,8 +76,8 @@ body .insB.gr{--r:35px}
 .dos .estilo{font-size:18px}
 .dos .mini{aspect-ratio:1;grid-template-columns:100%}
 .dos i{width:80%;height:auto;aspect-ratio:1.35;border-radius:26px;border-image-width:26px;box-shadow:0 4px 9px rgba(50,42,28,.2)}
-.dos .opaco i{-webkit-backdrop-filter:blur(5px) saturate(1.2);backdrop-filter:blur(5px) saturate(1.2);background:linear-gradient(155deg,rgba(255,255,255,.52),rgba(255,255,255,.26) 48%,rgba(255,255,255,.38)) border-box}
-.dos .noche.opaco i{background:linear-gradient(155deg,rgba(18,24,44,.1),rgba(18,24,44,.26) 48%,rgba(18,24,44,.18)) border-box}
+.dos .opaco i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15);background:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25)) border-box}
+.dos .noche.opaco i{background:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12)) border-box}
 .dos .transparente i{background:none}
 
 /* ---- Botones redondos ---- */
