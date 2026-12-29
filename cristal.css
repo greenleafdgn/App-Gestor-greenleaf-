@@ -180,3 +180,5 @@ main{gap:0;margin-top:0}
 #leyenda p{margin:0}
 #leyenda::before{content:"";position:absolute;top:-8px;left:calc(var(--pico) - 8px);width:15px;height:15px;transform:rotate(45deg);background:inherit;border-left:1px solid rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.45)}
 #leyendaFondo{position:fixed;inset:0;z-index:19}
+/* «Añadir apps», un milímetro más arriba */
+#anadir{position:relative;top:-4px}
