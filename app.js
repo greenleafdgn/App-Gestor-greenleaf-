@@ -17,14 +17,17 @@ const PATRON={
   micro:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
-// Sugerencias para añadir con un toque: nombre, dirección, color (posición en COLORES), nombre de la app en Google Play y su logo (logos/ y .l-… en cristal.css)
+// Sugerencias para añadir con un toque, conocidas en todos los países (Julio, 29-12-2026): nombre y dirección (si cambian con el idioma, uno por idioma), color (posición en COLORES), nombre de la app en Google Play y su logo (logos/ y .l-… en cristal.css)
 const CATALOGO=[
   ['WhatsApp','whatsapp://send',3,'com.whatsapp','whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube','youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm','gmail'],['Google Maps','https://www.google.com/maps',0,'com.google.android.apps.maps','maps'],
-  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana','facebook'],['Instagram','https://www.instagram.com/',4,'com.instagram.android','instagram'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically','tiktok'],['Google Fotos','https://photos.google.com/',2,'com.google.android.apps.photos','fotos'],
-  ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox','google'],['RTVE Play','https://www.rtve.es/play/',5,'rtve.tablet.android'],['El tiempo (AEMET)','https://www.aemet.es/',6,'es.aemet'],['Spotify','https://open.spotify.com/',3,'com.spotify.music','spotify'],
-  ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient','netflix'],['Amazon','https://www.amazon.es/',2,'com.amazon.mShop.android.shopping','amazon'],['Pinterest','https://www.pinterest.es/',1,'com.pinterest','pinterest'],['Wikipedia','https://es.wikipedia.org/',7,'org.wikipedia','wikipedia'],
+  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana','facebook'],['Instagram','https://www.instagram.com/',4,'com.instagram.android','instagram'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically','tiktok'],[{es:'Google Fotos',en:'Google Photos',fr:'Google Photos',it:'Google Foto'},'https://photos.google.com/',2,'com.google.android.apps.photos','fotos'],
+  ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox','google'],['Spotify','https://open.spotify.com/',3,'com.spotify.music','spotify'],
+  ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient','netflix'],['Amazon',{es:'https://www.amazon.es/',en:'https://www.amazon.com/',fr:'https://www.amazon.fr/',it:'https://www.amazon.it/'},2,'com.amazon.mShop.android.shopping','amazon'],['Pinterest','https://www.pinterest.com/',1,'com.pinterest','pinterest'],['Wikipedia',{es:'https://es.wikipedia.org/',en:'https://en.wikipedia.org/',fr:'https://fr.wikipedia.org/',it:'https://it.wikipedia.org/'},7,'org.wikipedia','wikipedia'],
   ['Colores','https://colores.greenleafdgn.com/',4,,'colores']
 ];
+
+const enIdioma=x=>typeof x==='string'?x:x[I18N.idioma]||x.en,formas=x=>typeof x==='string'?[x]:Object.values(x);
+const deLista=u=>CATALOGO.find(c=>formas(c[1]).includes(u));
 
 // ---- DATOS ----
 const CLAVE='gestal-datos';
@@ -35,7 +38,7 @@ const nuevoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let filtro='todas',busca='';
 // Solo páginas web (y los enlaces de la lista de sugerencias)
 function direccion(s){
-  s=s.trim();if(CATALOGO.some(c=>c[1]===s))return s;
+  s=s.trim();if(deLista(s))return s;
   if(!/^https?:\/\//i.test(s)){if(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(s))return null;s='https://'+s}
   try{const u=new URL(s);return /^https?:$/.test(u.protocol)&&/^[^.\s]+(\.[^.\s]+)+$/.test(u.hostname)?u.href:null}catch(e){return null}}
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{Mn}+/gu,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
@@ -71,7 +74,7 @@ function el(tag,props={},...hijos){
 // Logo: el de la lista si la dirección es de una de sus apps; en las demás páginas, el icono que tenga la propia página (se le pide solo a ella,
 // a nadie más). Sin logo, o si la persona elige un color (a.inicial), la inicial.
 const llana=u=>u.replace(/^https?:\/\/(www\.)?/i,'').toLowerCase();
-const logoDe=u=>u?CATALOGO.filter(c=>c[4]&&(c[1]===u||llana(u).startsWith(llana(c[1])))).sort((x,y)=>y[1].length-x[1].length)[0]?.[4]:'';
+const logoDe=u=>u?deLista(u)?.[4]||CATALOGO.flatMap(c=>formas(c[1]).map(f=>[llana(f),c[4]])).filter(([f])=>llana(u).startsWith(f)).sort((x,y)=>y[0].length-x[0].length)[0]?.[1]:'';
 const prueba=src=>new Promise(ok=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>ok(Math.min(i.naturalWidth,i.naturalHeight)>=32);i.onerror=()=>ok(false);setTimeout(ok,9000,false);i.src=src});
 const BUSCADOS=new Map();
 function buscaLogo(url){
@@ -179,8 +182,8 @@ const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o}
 
 function anadir(){
   const boton=c=>{const b=el('button',{type:'button',onclick(){
-      const i=D.apps.findIndex(a=>a.url===c[1]);if(i<0)mete({nombre:c[0],url:c[1],color:c[2]});else{D.apps.splice(i,1);guarda()}pon()}});
-    const pon=()=>{const si=D.apps.some(a=>a.url===c[1]);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre:c[0],color:c[2],url:c[1]}),el('span',{},c[0]),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
+      const i=D.apps.findIndex(a=>deLista(a.url)===c);if(i<0)mete({nombre:enIdioma(c[0]),url:enIdioma(c[1]),color:c[2]});else{D.apps.splice(i,1);guarda()}pon()}});
+    const pon=()=>{const nombre=enIdioma(c[0]),si=D.apps.some(a=>deLista(a.url)===c);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre,color:c[2],url:enIdioma(c[1])}),el('span',{},nombre),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
     pon();return el('li',{},b)};
   abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>hoja.close()))}
 function otra(){abreHoja(T('otra'),formulario(null,o=>{mete(o);hoja.close();aviso(T('guardada',{n:o.nombre}))}))}
@@ -233,7 +236,7 @@ function opciones(a){
 // lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.
 const APPLE=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function caracteristicas(a){
-  const id=CATALOGO.find(c=>c[1]===a.url)?.[3],propia=/^https:\/\/([^/]+\.)?greenleafdgn\.com\//.test(a.url);
+  const id=deLista(a.url)?.[3],propia=/^https:\/\/([^/]+\.)?greenleafdgn\.com\//.test(a.url);
   const web='https://play.google.com/store/'+(id?'apps/details?id='+id:'search?c=apps&q='+encodeURIComponent(a.nombre));
   const href=id&&/Android/i.test(navigator.userAgent)?`intent://details?id=${id}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
   const pasos=(...k)=>el('ol',{class:'pasos'},...k.map(x=>el('li',{},T(x,{n:a.nombre}))));
