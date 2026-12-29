@@ -39,11 +39,9 @@ h1{margin:0;font-size:58px;line-height:1.1}
 @media(max-width:335px){.cab p{font-size:20px}.cab{background-size:auto 84px,auto}}
 .vtag{width:max-content;margin:-6px 2px 0 auto;font-size:30px;line-height:1.1}
 
-.saludo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 14px;border-radius:20px}
+.saludo{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 16px 16px;border-radius:20px}
 :is(.saludo,#buscar){background:var(--metal);border:1px solid var(--linea);box-shadow:var(--relieve)}
-.saludo strong{display:block;font-size:23px;line-height:1.2}
-.saludo span{font-size:18px;color:var(--gris)}
-.saludo time{font-size:36px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.saludo span{font-size:22px;font-weight:700;color:var(--gris)}
 
 .red{width:52px;height:52px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);box-shadow:0 2px 5px rgba(31,41,51,.2)}
 .red svg{width:28px;height:28px}

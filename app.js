@@ -153,9 +153,7 @@ function pinta(){
   $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
 function tictac(){
   const d=new Date(),h=d.getHours(),l=I18N.region;
-  $('saludo').textContent=T(h>=6&&h<14?'dias':h>=14&&h<21?'tardes':'noches');
-  const f=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});$('fecha').textContent=f[0].toUpperCase()+f.slice(1);
-  $('hora').textContent=d.toLocaleTimeString(l,{hour:'2-digit',minute:'2-digit'})}
+  const f=d.toLocaleDateString(l,{weekday:'long',day:'numeric',month:'long'});$('fecha').textContent=f[0].toUpperCase()+f.slice(1)}
 
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
