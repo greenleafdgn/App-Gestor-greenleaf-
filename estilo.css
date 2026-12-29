@@ -25,11 +25,10 @@ h2{margin:0;font-size:22px;line-height:1.2}
 @media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:right 22px bottom 10px,0 0}}
 @media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:right 20px bottom 10px,0 0}}
 .cab .red{position:absolute;right:12px;top:12px}
-/* La «i», a la izquierda de Ajustes. En los móviles más estrechos, los dos más pequeños para no tocar el título */
-.cab #info{right:72px}
+/* La «i», debajo de Ajustes */
+.cab #info{top:71px}
 #info svg{width:36px;height:36px}
-@media(max-width:365px){.cab .red{width:44px;height:44px}.cab #info{right:61px}#info svg{width:31px;height:31px}#ajustes svg{width:24px;height:24px}}
-@media(max-width:335px){.cab .red{width:40px;height:40px}.cab #info{right:55px}}
+@media(max-width:380px){.cab #info{width:44px;height:44px;right:15px;top:69px}#info svg{width:31px;height:31px}}
 /* Inclinado: la «G» abajo y la «l» arriba; la versión va con él */
 .tit{width:max-content;transform:rotate(-6deg)}
 h1,.vtag,.cab p{padding:0 6px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;background:linear-gradient(100deg,#1c3f7c 9%,#8a1050 45%,#a5660c 76%,#a5660c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 3px rgba(20,38,64,.35))}
