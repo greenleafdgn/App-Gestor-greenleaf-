@@ -23,7 +23,7 @@
 #lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
 .tira>*{--r:calc(var(--l)*.25)}
 /* Lo escrito deja sitio al borde de cristal */
-.tira>*{font-size:clamp(12px,calc(var(--l)*.158),15px)}
+.tira>*{font-size:clamp(12px,calc(var(--l)*.158),15px);line-height:1.05}
 #lista.cuadros a{padding-inline:7cqw;font-size:clamp(12px,13cqw,16.5px)}
 .ficha.nueva{gap:2px;font-size:clamp(12px,4.2cqw,17px)}
 :is(:lang(en),:lang(fr),:lang(it)) .ficha.nueva{gap:1px;font-size:clamp(11.5px,3.9cqw,16px)}

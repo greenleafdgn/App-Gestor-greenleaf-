@@ -92,9 +92,9 @@ input::placeholder{color:#5c6874;opacity:1}
 #acceso{container-type:inline-size;position:relative;margin-bottom:-25px}
 .tira{--l:calc((100cqw - 24px)/4);gap:8px;justify-content:safe center;margin:0 -7px;padding:10.5px 7px 14px;scroll-padding:0 7px;scroll-snap-type:x mandatory}
 .moviendo .tira{scroll-snap-type:none}
-.tira>*{flex:none;width:var(--l);height:var(--l);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:calc(var(--l)*.07) 2px calc(var(--l)*.05);border-radius:16px;text-decoration:none;font-weight:700;font-size:clamp(12.5px,calc(var(--l)*.17),15.5px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.tira>*{flex:none;width:var(--l);height:var(--l);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:calc(var(--l)*.125) 2px calc(var(--l)*.08);border-radius:16px;text-decoration:none;font-weight:700;font-size:clamp(12.5px,calc(var(--l)*.17),15.5px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
 .tira .nom{max-width:100%;margin:auto 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:.12em}
-.tira .cubo{width:calc(var(--l)*.47);height:calc(var(--l)*.47);font-size:calc(var(--l)*.26);border-radius:calc(var(--l)*.11)}
+.tira .cubo{width:calc(var(--l)*.42);height:calc(var(--l)*.42);font-size:calc(var(--l)*.235);border-radius:calc(var(--l)*.11)}
 #paginas{position:absolute;right:2px;top:10px;display:flex;gap:9px}
 #paginas:empty{display:none}
 #paginas i{width:9px;height:9px;border-radius:50%;border:1px solid var(--sobre)}
