@@ -339,7 +339,7 @@ function voz(){
   // Cerca de los bordes, la pantalla (o la fila) se desliza sola
   function desliza(){
     if(!c?.va)return;
-    const lado=lateral(),p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
+    const lado=lateral(),p=lado?c.x:c.y,r=document.querySelector('.abajo footer').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
     const v=p<ini?-Math.min(14,(ini-p)/4+2):p>fin?Math.min(14,(p-fin)/4+2):0;
     if(v){if(lado)c.caja.scrollLeft+=v;else scrollBy(0,v);coloca()}
     requestAnimationFrame(desliza)}
