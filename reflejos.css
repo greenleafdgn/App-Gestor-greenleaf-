@@ -1,0 +1,17 @@
+/* Reflejos realistas de los botones con logo o inicial y de las redes (a prueba, Julio, 29-12-2026, 01:31). Va después de cristal.css:
+   sin este archivo, vuelven los de antes. El logo queda dentro de la gota: detrás, cristal/fondo-….svg; por encima, cristal/luz.svg */
+:root{--fc:url(cristal/fondo-color.svg);--fl:url(cristal/fondo-claro.svg);--g0:var(--fc);--g1:var(--fc);--g2:var(--fc);--g3:var(--fc);--g4:var(--fc);--g5:var(--fc);--g6:var(--fl);--g7:var(--fl)}
+.cubo.logo{--g:var(--fl)!important}
+.cubo:is(.l-whatsapp,.l-youtube,.l-facebook,.l-instagram,.l-tiktok,.l-spotify,.l-netflix,.l-pinterest,.l-colores){--g:var(--fc)!important}
+.redes>*{position:relative;--g:var(--fc)}
+/* La luz atraviesa el color y se recoge abajo, en media luna; debajo del botón, su sombra y la luz teñida que deja pasar */
+.cubo:not(.otro,.auto,.nuevo .cubo),.redes>*{
+  background:var(--g,var(--fc)) 0 0/100% 100%,radial-gradient(68% 68% at 50% 30%,transparent 72%,var(--b,color-mix(in srgb,var(--c) 45%,#fff)) 101%),var(--v,linear-gradient(var(--c),var(--c)));
+  box-shadow:0 .035em .07em rgba(24,18,36,.42),0 .16em .24em -.03em rgba(24,18,36,.3),0 .2em .3em -.05em var(--b,color-mix(in srgb,var(--c) 45%,#fff))}
+.redes>*{font-size:21px}
+:is(.cubo,.redes>*)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:url(cristal/luz.svg) 0 0/100% 100%}
+.otro::after,.auto::after{display:none}
+/* El logo, con un poco de cuerpo: sombra debajo y filo de luz arriba */
+.logo:not(.l-colores) img,.redes svg{filter:drop-shadow(0 .035em .025em rgba(10,8,20,.42)) drop-shadow(0 -.012em 0 rgba(255,255,255,.45))}
+.redes>:nth-child(3) svg{filter:drop-shadow(-1px -.6px 0 #25f4ee) drop-shadow(1px .6px 0 #fe2c55) drop-shadow(0 .035em .025em rgba(0,0,0,.5))}
+.logo.l-web img{filter:drop-shadow(0 .03em .03em rgba(10,8,20,.35))}
