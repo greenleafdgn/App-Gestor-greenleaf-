@@ -74,6 +74,21 @@ body .insB.gr{--r:35px}
 /* El de cada app: gota de color con su resplandor. Las medidas van con la letra (em) */
 .cubo{color:var(--t,#fff);text-shadow:none;background:var(--g,var(--gota2)) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--b,color-mix(in srgb,var(--c) 45%,#fff)) 25%,transparent),var(--v,linear-gradient(var(--c),var(--c)));
   box-shadow:0 0 .08em .03em color-mix(in srgb,var(--b,#fff) 40%,rgba(255,255,255,.7)),0 .13em .22em -.04em var(--b,color-mix(in srgb,var(--c) 45%,#fff))}
+/* Con su logo (logos/): blanco lechoso para los de varios colores y el color de la marca para los demás; las páginas añadidas, su propio icono */
+.cubo.logo{--v:var(--lv,linear-gradient(rgba(255,255,255,.92),rgba(236,241,250,.88)))!important;--b:var(--lb,#fff)!important;--g:var(--lg,var(--gota1))!important}
+.logo img{display:block;width:56%;height:56%;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.l-whatsapp,.l-youtube,.l-facebook,.l-instagram,.l-tiktok,.l-spotify,.l-netflix,.l-pinterest,.l-colores{--lg:var(--gota2)}
+.l-whatsapp{--lv:linear-gradient(#12a150,#12a150);--lb:#5fe39a}
+.l-youtube{--lv:linear-gradient(#e00d0d,#e00d0d);--lb:#ff6a5c}
+.l-facebook{--lv:linear-gradient(#1464d8,#1464d8);--lb:#5aa8ff}
+.l-instagram{--lv:radial-gradient(circle at 28% 106%,#fdc04e 6%,#f5593a 38%,#d02a7c 62%,transparent 88%),linear-gradient(#5b4fd0,#5b4fd0);--lb:#ffb04a}
+:is(.l-tiktok,.l-netflix,.l-spotify){--lv:linear-gradient(#0c0c0f,#0c0c0f);--lb:#4b5058}
+.l-pinterest{--lv:linear-gradient(#d0021b,#d0021b);--lb:#ff7a7a}
+.l-colores{--lv:linear-gradient(#050a16,#050a16);--lb:#b08cff}
+.l-maps img{width:62%;height:62%}
+.l-colores img{position:absolute;inset:4%;z-index:0;width:92%;height:92%;border-radius:50%;object-fit:cover}
+.l-colores::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--gota2) 0 0/100% 100%}
+.l-web img{border-radius:22%}
 .otro{background:var(--gota2) 0 0/100% 100%,conic-gradient(#d9322d,#e59a18,#04705c,#27c0a4,#2f2f92,#6a3fa8,#d9322d)}
 .auto{color:#c77700;background:var(--gota1) 0 0/100% 100%,linear-gradient(135deg,#fff 50%,#1f2933 50.5%)}
 .nuevo .cubo{color:inherit;background:var(--gota) 0 0/100% 100%;box-shadow:none}

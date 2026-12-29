@@ -17,13 +17,13 @@ const PATRON={
   micro:'<rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'
 };
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
-// Sugerencias para añadir con un toque: nombre, dirección, color (posición en COLORES) y nombre de la app en Google Play
+// Sugerencias para añadir con un toque: nombre, dirección, color (posición en COLORES), nombre de la app en Google Play y su logo (logos/ y .l-… en cristal.css)
 const CATALOGO=[
-  ['WhatsApp','whatsapp://send',3,'com.whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm'],['Google Maps','https://www.google.com/maps',0,'com.google.android.apps.maps'],
-  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana'],['Instagram','https://www.instagram.com/',4,'com.instagram.android'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically'],['Google Fotos','https://photos.google.com/',2,'com.google.android.apps.photos'],
-  ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox'],['RTVE Play','https://www.rtve.es/play/',5,'rtve.tablet.android'],['El tiempo (AEMET)','https://www.aemet.es/',6,'es.aemet'],['Spotify','https://open.spotify.com/',3,'com.spotify.music'],
-  ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient'],['Amazon','https://www.amazon.es/',2,'com.amazon.mShop.android.shopping'],['Pinterest','https://www.pinterest.es/',1,'com.pinterest'],['Wikipedia','https://es.wikipedia.org/',7,'org.wikipedia'],
-  ['Colores','https://colores.greenleafdgn.com/',4]
+  ['WhatsApp','whatsapp://send',3,'com.whatsapp','whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube','youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm','gmail'],['Google Maps','https://www.google.com/maps',0,'com.google.android.apps.maps','maps'],
+  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana','facebook'],['Instagram','https://www.instagram.com/',4,'com.instagram.android','instagram'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically','tiktok'],['Google Fotos','https://photos.google.com/',2,'com.google.android.apps.photos','fotos'],
+  ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox','google'],['RTVE Play','https://www.rtve.es/play/',5,'rtve.tablet.android'],['El tiempo (AEMET)','https://www.aemet.es/',6,'es.aemet'],['Spotify','https://open.spotify.com/',3,'com.spotify.music','spotify'],
+  ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient','netflix'],['Amazon','https://www.amazon.es/',2,'com.amazon.mShop.android.shopping','amazon'],['Pinterest','https://www.pinterest.es/',1,'com.pinterest','pinterest'],['Wikipedia','https://es.wikipedia.org/',7,'org.wikipedia','wikipedia'],
+  ['Colores','https://colores.greenleafdgn.com/',4,,'colores']
 ];
 
 // ---- DATOS ----
@@ -68,7 +68,26 @@ function el(tag,props={},...hijos){
   const e=document.createElement(tag);
   for(const k in props){const v=props[k];if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==undefined&&v!==false)e.setAttribute(k,v===true?'':v)}
   e.append(...hijos.filter(h=>h!=null));return e}
-const cubo=(a,cl='')=>el('span',{class:'cubo '+cl,style:tono(a.color),'aria-hidden':'true'},[...a.nombre.trim()][0]?.toUpperCase()||'');
+// Logo: el de la lista si la dirección es de una de sus apps; en las demás páginas, el icono que tenga la propia página (se le pide solo a ella,
+// a nadie más). Sin logo, o si la persona elige un color (a.inicial), la inicial.
+const llana=u=>u.replace(/^https?:\/\/(www\.)?/i,'').toLowerCase();
+const logoDe=u=>u?CATALOGO.filter(c=>c[4]&&(c[1]===u||llana(u).startsWith(llana(c[1])))).sort((x,y)=>y[1].length-x[1].length)[0]?.[4]:'';
+const prueba=src=>new Promise(ok=>{const i=new Image();i.referrerPolicy='no-referrer';i.onload=()=>ok(Math.min(i.naturalWidth,i.naturalHeight)>=32);i.onerror=()=>ok(false);setTimeout(ok,9000,false);i.src=src});
+const BUSCADOS=new Map();
+function buscaLogo(url){
+  const u=new URL(url),base='https://'+u.host,l=[base+'/apple-touch-icon.png',base+'/favicon.ico'];
+  if(/(^|\.)greenleafdgn\.(com|github\.io)$/.test(u.hostname))l.unshift(new URL('iconos/icono-180.png',base+u.pathname.replace(/[^/]*$/,'')).href);
+  if(!BUSCADOS.has(l[0]))BUSCADOS.set(l[0],(async()=>{for(const x of l)if(await prueba(x))return x;return ''})());
+  return BUSCADOS.get(l[0])}
+function cubo(a,cl=''){
+  const e=el('span',{class:'cubo '+cl,style:tono(a.color),'aria-hidden':'true'}),inicial=()=>{e.className='cubo '+cl;e.replaceChildren([...a.nombre.trim()][0]?.toUpperCase()||'')};
+  const pon=(src,c)=>{e.className=`cubo ${cl} logo ${c}`;e.replaceChildren(el('img',{src,alt:'',draggable:'false',referrerpolicy:'no-referrer',onerror:inicial}))};
+  const l=a.inicial?'':logoDe(a.url);
+  if(l)pon(`logos/${l}.${l==='colores'?'webp':'svg'}`,'l-'+l);
+  else{inicial();
+    if(a.id&&!a.inicial&&/^http/.test(a.url)){if(/^https:/.test(a.logo))pon(a.logo,'l-web');
+      else buscaLogo(a.url).then(x=>{if(!x)return;if(a.logo!==x){a.logo=x;guarda()}pon(x,'l-web')})}}
+  return e}
 const abre=a=>()=>{a.usos=(a.usos||0)+1;guarda()};
 const enlace=(a,...h)=>el('a',{href:a.url,target:/^http/.test(a.url)?'_blank':undefined,rel:'noopener',onclick:abre(a)},...h);
 const bot=(k,cl,fn,d)=>el('button',{class:'bot '+cl,type:'button',onclick:fn},d?el('span',{html:dib(d),style:'display:flex'}):null,T(k));
@@ -147,21 +166,21 @@ hoja.addEventListener('close',()=>{document.body.style.overflow='';$('hojaC').re
 function formulario(a,alGuardar){
   const nom=el('input',{type:'text',maxlength:'40',autocomplete:'off'}),dir=el('input',{type:'text',inputmode:'url',autocapitalize:'none',autocorrect:'off',spellcheck:'false',autocomplete:'off',placeholder:T('direccionEj')}),err=el('div',{class:'error',role:'alert'});
   nom.value=a?a.nombre:'';dir.value=a?a.url:'';
-  const color=a?a.color:D.apps.length%COLORES.length;
+  const color=a?a.color:D.apps.length%COLORES.length,logo=!!a&&(!!logoDe(a.url)||!!a.logo),conLogo=logo&&!a.inicial;
   return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
       const n=nom.value.trim(),u=direccion(dir.value);
       if(!n){err.textContent=T('errNombre');nom.focus();return}
       if(!u){err.textContent=T('errDir');dir.focus();return}
-      alGuardar({nombre:n,url:u,color:+e.target.elements.color.value})}},
+      const c=e.target.elements.color.value;alGuardar({nombre:n,url:u,...(c==='logo'?{inicial:false}:{color:+c,inicial:logo})})}},
     el('label',{},T('nombre'),nom),el('label',{},T('direccion'),dir),
-    el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:tono(i)}))))),
+    el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},logo?el('label',{},el('input',{type:'radio',name:'color',value:'logo',checked:conLogo,'aria-label':T('suLogo')}),cubo({...a,inicial:false})):null,...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:!conLogo&&i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:tono(i)}))))),
     err,el('button',{class:'bot azul',type:'submit'},T('guardar')))}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
 function anadir(){
   const boton=c=>{const b=el('button',{type:'button',onclick(){
       const i=D.apps.findIndex(a=>a.url===c[1]);if(i<0)mete({nombre:c[0],url:c[1],color:c[2]});else{D.apps.splice(i,1);guarda()}pon()}});
-    const pon=()=>{const si=D.apps.some(a=>a.url===c[1]);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre:c[0],color:c[2]}),el('span',{},c[0]),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
+    const pon=()=>{const si=D.apps.some(a=>a.url===c[1]);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre:c[0],color:c[2],url:c[1]}),el('span',{},c[0]),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
     pon();return el('li',{},b)};
   abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>hoja.close()))}
 function otra(){abreHoja(T('otra'),formulario(null,o=>{mete(o);hoja.close();aviso(T('guardada',{n:o.nombre}))}))}
@@ -203,7 +222,7 @@ function opciones(a){
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
-    bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
+    bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
