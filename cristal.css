@@ -156,3 +156,7 @@ h1{font-size:50px;line-height:1.05}
 @media(max-width:375px){.cab{background-size:auto 96px,auto;background-position:calc(50% + 92px) 32px,0 0}}
 @media(max-width:350px){.cab{background-size:auto 86px,auto;background-position:calc(50% + 92px) 36px,0 0}}
 @media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto;background-position:calc(50% + 90px) calc(100% - 16px),0 0}}
+/* Para que quepa una fila más: casillas de «Mis apps» algo más bajas y el pie más recogido */
+@media(min-width:341px){#lista.cuadros li{aspect-ratio:1/.91}#lista.cuadros a{padding-top:9cqw}}
+.abajo footer .credit{padding-bottom:9px}
+@media(min-width:381px) and (max-width:405px){#buscar{font-size:18px;padding-inline:14px 10px}}
