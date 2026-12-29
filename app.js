@@ -150,7 +150,18 @@ function pinta(){
   $('vacio').hidden=ver.length>0;$('verTodas').hidden=!hay;
   const g=!q&&filtro.startsWith('g:')?filtro.slice(2):'',k=!hay?['vacioT','vacioP']:q?['nadaT','nadaP']:g?['','gNadaP']:['favoritas','nadaF'];
   $('verTodas').textContent=T(g?'gElegir':'verTodas');
-  $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1])}
+  $('vacioT').textContent=g?nomGrupo(g):T(k[0]);$('vacioP').textContent=T(k[1]);
+  filas()}
+// Sin casillas cortadas abajo: «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
+function filas(){
+  const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo');l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
+  if(!li||$('conApps').hidden||matchMedia('(max-height:560px)').matches)return;
+  const alto=li.offsetHeight,hueco=parseFloat(getComputedStyle(l).rowGap)||0,
+    libre=innerHeight-abajo.offsetHeight-6-(l.getBoundingClientRect().top+scrollY);
+  if(l.offsetHeight<=libre)return;
+  let n=Math.floor((libre+hueco)/(alto+hueco));
+  if(n<1){n=1;abajo.classList.add('suelto')} // pantalla baja: «Añadir apps» y el pie van detrás de las filas, sin taparlas
+  l.classList.add('tope');l.style.maxHeight=n*(alto+hueco)-hueco+10+'px';l.scrollTop=antes}
 
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
@@ -339,9 +350,10 @@ function voz(){
   // Cerca de los bordes, la pantalla (o la fila) se desliza sola
   function desliza(){
     if(!c?.va)return;
-    const lado=lateral(),p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),fin=lado?innerWidth-40:Math.min(innerHeight,r.top)-30,ini=lado?40:70;
+    const lado=lateral(),p=lado?c.x:c.y,r=$('anadir').getBoundingClientRect(),dentro=!lado&&c.caja.classList.contains('tope')&&c.caja.getBoundingClientRect(),
+      fin=lado?innerWidth-40:dentro?dentro.bottom-30:Math.min(innerHeight,r.top)-30,ini=lado?40:dentro?dentro.top+30:70;
     const v=p<ini?-Math.min(14,(ini-p)/4+2):p>fin?Math.min(14,(p-fin)/4+2):0;
-    if(v){if(lado)c.caja.scrollLeft+=v;else scrollBy(0,v);coloca()}
+    if(v){if(lado)c.caja.scrollLeft+=v;else if(dentro)c.caja.scrollTop+=v;else scrollBy(0,v);coloca()}
     requestAnimationFrame(desliza)}
   function acaba(vale){
     clearTimeout(espera);if(!c)return;
@@ -383,5 +395,6 @@ $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('clic
 I18N.alCambiar(pinta);
 I18N.aplica();pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
+addEventListener('resize',filas);document.fonts.ready.then(filas);new ResizeObserver(filas).observe($('instalar'));filas();
 navigator.storage?.persist?.().catch(()=>{});
 })();

@@ -140,3 +140,10 @@ body .insB.gr{--r:35px}
   #lista.cuadros .lis{height:38px}
   #lista.cuadros .lis svg{width:19px;height:19px}
 }
+/* «Mis apps» cuando no caben todas las filas: se deslizan dentro, siempre por filas enteras */
+#lista.tope{overflow-y:auto;overscroll-behavior-y:contain;align-content:start;grid-auto-rows:max-content;padding:4px 4px 6px;margin:-4px -4px -6px;scroll-snap-type:y mandatory;scroll-padding-top:4px;scrollbar-width:none}
+#lista.tope::-webkit-scrollbar{display:none}
+#lista.tope>li{scroll-snap-align:start}
+.moviendo #lista.tope{scroll-snap-type:none}
+/* En pantallas bajas no cabe ni una fila sobre el pie: no se queda fijo */
+.abajo.suelto{position:static}.abajo.suelto::before{display:none}
