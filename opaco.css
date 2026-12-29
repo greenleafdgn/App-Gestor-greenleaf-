@@ -1,0 +1,10 @@
+/* Cristal algo opaco, esmerilado (a prueba, Julio, 29-12-2026, 01:35): el fondo se ve difuminado y con una bruma. Va después de cristal.css;
+   sin este archivo, vuelve el cristal transparente. --humo es el de los fondos oscuros, donde se escribe en blanco (lo pone colores.js) */
+:root{--difu:blur(5px) saturate(1.2);--vidrio:linear-gradient(155deg,rgba(255,255,255,.52),rgba(255,255,255,.26) 48%,rgba(255,255,255,.38));
+  --humo:linear-gradient(155deg,rgba(18,24,44,.1),rgba(18,24,44,.26) 48%,rgba(18,24,44,.18));
+  --niebla:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.24) 50%,rgba(255,255,255,.38));
+  --hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 4px 9px rgba(50,42,28,.2)}
+:is(#lista li,.tira>*,.saludo,#buscar,.ficha:not([aria-pressed=true]),.bot:not(.azul,.rojo),.catalogo button:not([aria-pressed=true],[aria-checked=true]),.cab,.red:not(.cab .red)){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+/* Un difuminado por los lados impide ver el fondo a través: solo cuando hace falta deslizar */
+:is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
+@media(prefers-reduced-transparency:reduce){:root{--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
