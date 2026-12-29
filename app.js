@@ -273,7 +273,7 @@ function ajustes(){
   const ins=el('button',{type:'button'});
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('estilos','',estilos,'estilos'),bot('idiomas','',idiomas,'mundo'))}
+  abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('idiomas','',idiomas,'mundo'))}
 // La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
 // La «i»: una leyenda encima de la misma pantalla, sin cambiar a otra. Se quita tocando fuera, otra vez la «i» o con Escape
 let leyenda=null;
@@ -296,39 +296,41 @@ function idiomas(foco){
         el('span',{class:'cubo sigla',style:tono(i),'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
-// Lo que cada persona puede cambiar a su gusto
-function personalizar(){abreHoja(T('personalizar'),bot('colores','',colores,'paleta'),bot('cristal','',cristal,'gota'),bot('letras','',letras,'letra'))}
+// Lo que cada persona puede cambiar a su gusto: cada cosa, con sus estilos y sus colores, en un solo sitio (Julio, 29-12-2026)
+function personalizar(){abreHoja(T('personalizar'),bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
+  COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();personalizar()}):null)}
 
-// Colores de fondo, botones y texto: se ven al momento; colores.js los guarda y cuida que se lea bien
-function colores(){
-  const parte=p=>{
-    const lista=COLOR.lista[p],ya=COLOR.elegido(p),suyo=!lista.some(c=>c[1]===ya),letra=p==='texto'?'A':'';
-    const otro=el('input',{type:'color',value:ya,class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});
-    const pinta=c=>cubo.style.background='var(--gota2,none) 0 0/100% 100%,'+c;if(suyo)pinta(ya);
-    const radios=lista.map(([n,c])=>{const r=el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';COLOR.pon(p,c)}});
-      return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c},letra))});
-    otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value)});
-    return el('fieldset',{},el('legend',{},T('co_'+p)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)))};
-  abreHoja(T('colores'),...['fondo','botones','texto'].map(parte),el('p',{style:'font-size:18px'},T('co_nota')),
-    bot('co_serie','',()=>{COLOR.deSerie();colores()}))}
+// Colores sueltos de una parte (fondo, botones o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
+// Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
+function sueltos(p,titulo,elige){
+  const lista=COLOR.lista[p],ya=COLOR.suelto(p),suyo=!!ya&&!lista.some(c=>c[1]===ya),letra=p==='texto'?'A':'';
+  const otro=el('input',{type:'color',value:ya||lista[0][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});
+  const pinta=c=>cubo.style.background='var(--gota2,none) 0 0/100% 100%,'+c;if(suyo)pinta(ya);
+  const radios=lista.map(([n,c])=>{const r=el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';COLOR.pon(p,c);elige?.()}});
+    return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c},letra))});
+  const limpia=()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.remove('va');cubo.style.background=''};
+  otro.addEventListener('input',()=>{limpia();otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value);elige?.()});
+  return {limpia,caja:[el('fieldset',{class:'sueltos'},el('legend',{},T(titulo)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))),el('p',{style:'font-size:18px'},T('co_nota'))]}}
 
-// Estilos: los fondos ya hechos, en miniatura; se aplica al tocarlo y no cambia los botones ni el texto
+// Fondo: los ya hechos, en miniatura, y los colores sueltos; se aplica al tocarlo y no cambia los botones ni el texto
 function estilos(){
-  const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
+  const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.limpia();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
-  abreHoja(T('estilos'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('estilos')},...todos))}
+  const mas=sueltos('fondo','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
+  abreHoja(T('co_fondo'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),...mas.caja)}
 
 // Gama de botones: los dos cristales sin teñir y los teñidos, sobre el fondo que tenga cada uno; se aplica al tocarlo
 function cristal(){
-  const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
+  const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);mas.limpia();todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
     el('span',{class:'mini '+(css?'tenida':k)+(fondo.oscuro?' noche':''),style:`background:${fondo.css};${css}`,'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')})),el('span',{},T(n))));
-  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos.filter((b,i)=>!COLOR.gama[i].figura),el('h2',{},T('fi_titulo')),...todos.filter((b,i)=>COLOR.gama[i].figura)))}
+  const mas=sueltos('botones','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos.filter((b,i)=>!COLOR.gama[i].figura),el('h2',{},T('fi_titulo')),...todos.filter((b,i)=>COLOR.gama[i].figura)),...mas.caja)}
 
-// Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
+// Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
-  abreHoja(T('letras'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
+  abreHoja(T('co_texto'),el('h2',{},T('letras')),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y}},
-      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
+      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),...sueltos('texto','co_deltexto').caja);
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----

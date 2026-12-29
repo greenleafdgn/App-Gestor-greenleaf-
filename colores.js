@@ -4,7 +4,7 @@
 (function(){
 const CLAVE='gestal-tema',PARTES=['fondo','botones','texto'],BLANCO='#ffffff',NEGRO='#000000',TINTA='#1f2933';
 const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#a9bed4'],azul:['#3a3996','#2d2c86']};
-// ESTILOS de fondo (Ajustes > Estilos): clave de i18n.js (es_…) y color; el primero es el de serie (Julio, 29-12-2026).
+// ESTILOS de fondo (Ajustes > Personalizar > Fondo): clave de i18n.js (es_…) y color; el primero es el de serie (Julio, 29-12-2026).
 // Los dos grises desgastados llevan textura (desgastado.webp, un mosaico sin juntas) y, detrás del encabezado, la pintura más saltada
 // (desconchado.webp), para que se note el cristal; el primero, además, los tres cubos del logo
 // como manchas (manchas.webp) y otra rojiza detrás del botón de Ajustes (mancha-roja.webp); se reconocen por su color, que solo cambia en una cifra
@@ -82,14 +82,17 @@ function aplica(){
   const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',D.cristal==='transparente');for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
-  // Los de cada parte: nombre (clave col_… de i18n.js) y color; el primero es el de siempre
+  // Colores sueltos de cada parte: nombre (clave col_… de i18n.js) y color. En el texto, el primero es el de siempre
   lista:{
-    fondo:[['cubos',CUBOS],['crema',CREMA],['azul',AZUL],['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480']],
-    botones:[['azul','#2d2c86'],['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
+    fondo:[['verde','#3d6b58'],['granate','#7b3048'],['morado','#5b4b8a'],['turquesa','#2f7480']],
+    botones:[['verde','#2c6b45'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#1a6a75'],['gris','#46525e'],['ambar','#a86c08']],
     texto:[['auto',TINTA],['azul','#1c3f7c'],['verde','#23633b'],['granate','#8a1050'],['morado','#5b3a98'],['turquesa','#14606b'],['marron','#7a4a12']]},
   estilos:ESTILOS.map(([n,c])=>({n,c,css:papel(c,true).css})),
-  elegido:p=>D[p]||COLOR.lista[p][0][1],
-  pon(p,c){if(c===COLOR.lista[p][0][1])delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
+  elegido:p=>D[p]||(p==='fondo'?CUBOS:''),
+  // El color suelto que está puesto; vacío si manda un estilo
+  suelto:p=>p==='texto'?D.texto||TINTA:p==='fondo'&&ESTILOS.some(e=>e[1]===COLOR.elegido(p))?'':D[p]||'',
+  get cambiado(){return PARTES.some(p=>D[p])||!!D.cristal&&D.cristal!=='transparente'},
+  pon(p,c){if(c===(p==='fondo'?CUBOS:p==='texto'?TINTA:''))delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
   deSerie(){for(const p of PARTES)delete D[p];if(D.cristal!=='transparente')delete D.cristal;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: lo último que se toca manda, así que elegir un estilo quita el color de botones que hubiera
