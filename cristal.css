@@ -81,6 +81,12 @@ body .insB.gr{--r:35px}
 .gama .opaco{--vidrio:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25))}
 .gama .opaco.noche{--vidrio:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12))}
 .gama .transparente{--vidrio:none}
+.gama h2{grid-column:1/-1;margin:10px 0 0}
+/* Con figuras, cada casilla enseña un trozo distinto del dibujo (en %, a los demás estilos no les afecta) */
+:is(#lista li,.tira>*):nth-child(5n+1){background-position:8% 22%}
+:is(#lista li,.tira>*):nth-child(5n+2){background-position:78% 5%}
+:is(#lista li,.tira>*):nth-child(5n+3){background-position:35% 88%}
+:is(#lista li,.tira>*):nth-child(5n+4){background-position:98% 60%}
 
 /* ---- Botones redondos ---- */
 .red,.redes>*,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}

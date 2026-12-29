@@ -322,7 +322,7 @@ function estilos(){
 function cristal(){
   const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
     el('span',{class:'mini '+(css?'tenida':k)+(fondo.oscuro?' noche':''),style:`background:${fondo.css};${css}`,'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')})),el('span',{},T(n))));
-  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos))}
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos.filter((b,i)=>!COLOR.gama[i].figura),el('h2',{},T('fi_titulo')),...todos.filter((b,i)=>COLOR.gama[i].figura)))}
 
 // Estilo de texto: cada uno se enseña con su letra y se aplica al tocarlo
 function letras(foco){

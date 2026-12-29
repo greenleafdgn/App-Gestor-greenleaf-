@@ -32,12 +32,19 @@ const GAMA={opaco:['cr_opaco'],transparente:['cr_transparente'],
   melocoton:['es_melocoton',{c:['#fde3cb','#f3bd8f'],a:['#a8501c','#873c10','#ffa05a'],o:76}],
   azul:['col_azul',{c:['#2f62a8','#1c4279'],a:['#e9b44a','#cf922a','#ffe08a'],ta:'#0b0b0d',o:92}],
   granate:['col_granate',{c:['#8c2450','#651337'],a:['#e9b44a','#cf922a','#ffe08a'],ta:'#0b0b0d',o:92}],
-  dorado:['cr_dorado',{c:['#f1cb77','#d9a03a'],a:['#8c2450','#6d163d','#e0608f'],o:92}]};
+  dorado:['cr_dorado',{c:['#f1cb77','#d9a03a'],a:['#8c2450','#6d163d','#e0608f'],o:92}],
+  // Con figuras abstractas (figuras/, mosaicos sin juntas; f: el archivo). Con texto negro todos sus colores son claros, y con texto blanco, oscuros
+  bloques:['fi_bloques',{f:1,c:['#2b5590','#1b3b6b'],a:['#e9b44a','#cf922a','#ffe08a'],ta:'#0b0b0d'}],
+  ondas:['fi_ondas',{f:1,c:['#d8f1f5','#7cc0dc'],a:['#1a6a8a','#12506c','#4fc4e8']}],
+  circulos:['fi_circulos',{f:1,c:['#fdeedd','#f2946f'],a:['#a8431c','#873110','#ff9a6a']}],
+  triangulos:['fi_triangulos',{f:1,c:['#f3e4fb','#bda5ee'],a:['#6442ad','#4d3190','#a084f5']}],
+  confeti:['fi_confeti',{f:1,c:['#fbfaf6','#f0e9da'],a:['#3a3996','#2d2c86','#5a55e0']}],
+  manchas:['fi_manchas',{f:1,c:['#25408f','#1b2050'],a:['#f3bd8f','#e39a63','#ffe0c0'],ta:'#0b0b0d'}]};
 // Lo que cambia un estilo de la gama: sirve para la app y para su miniatura. «--tinte» es 100 % para quien pide menos transparencias
 function tenido(k){
   const g=GAMA[k][1];if(!g)return null;
   const t=luz(g.c[1])<.2?BLANCO:'#0b0b0d',m=c=>`color-mix(in srgb,${c} var(--tinte,${g.o}%),transparent)`;
-  return {vidrio:`linear-gradient(155deg,${m(mezcla(g.c[0],BLANCO,.12))},${m(g.c[0])} 40%,${m(g.c[1])})`,envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:t===BLANCO?'var(--aro2)':'var(--aro1)',gota:t===BLANCO?'var(--gota2)':'var(--gota1)'}}
+  return {vidrio:g.f?`linear-gradient(rgba(255,255,255,${t===BLANCO?.1:.34}),transparent 55%),url(figuras/${k}.svg) 50% 50%/${t===BLANCO?200:210}px,linear-gradient(${g.c[1]},${g.c[1]})`:`linear-gradient(155deg,${m(mezcla(g.c[0],BLANCO,.12))},${m(g.c[0])} 40%,${m(g.c[1])})`,envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:t===BLANCO?'var(--aro2)':'var(--aro1)',gota:t===BLANCO?'var(--gota2)':'var(--gota1)'}}
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
@@ -69,7 +76,7 @@ function aplica(){
   const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
   if(facil&&!D.botones&&!tinte&&!D.texto)v.envidrio='#0b0b0d';
   // Con un tinte claro, el encabezado también se tiñe, más suave para que se lea el título
-  if(tinte&&luz(tinte.c[1])>.4){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
+  if(tinte&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
   if(v.envidrio)v.envacio=v.envidrio;
   if(D.texto)v.maciza='100%';
   const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',D.cristal==='transparente');for(const k in v)r.style.setProperty('--'+k,v[k]);
@@ -86,7 +93,7 @@ window.COLOR={
   deSerie(){for(const p of PARTES)delete D[p];if(D.cristal!=='transparente')delete D.cristal;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: lo último que se toca manda, así que elegir un estilo quita el color de botones que hubiera
-  gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
+  gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],figura:!!g[1]?.f,css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
   get cristal(){return D.botones?'':D.cristal||'opaco'},ponCristal(c){delete D.botones;if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
