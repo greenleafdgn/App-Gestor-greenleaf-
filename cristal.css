@@ -130,5 +130,5 @@ body .insB.gr{--r:35px}
 :is(#lista li,.tira a).lleva{background:var(--vidrio) border-box,var(--liso);background:var(--vidrio),linear-gradient(var(--liso),var(--liso)) border-box;box-shadow:0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.4)}
 /* En los móviles muy estrechos, como estaban: si no, se corta la segunda línea del nombre */
 @media(max-width:340px){.tira>*{padding:calc(var(--l)*.09) 1px 1px;font-size:13px;line-height:1}}
-/* Aire por encima y por debajo de los filtros (Todas, Favoritas, Mi menú) */
-#fichas{margin-block:16px}
+/* Aire entre los filtros (Todas, Favoritas, Mi menú) y las casillas de debajo */
+#fichas{margin-bottom:16px}
