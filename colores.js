@@ -39,7 +39,8 @@ function aplica(){
   if(D.texto){
     const c=D.texto,claros=[...metal,'#d5dde5'];
     v.tinta=legible(c,claros);v.gris=legible(mezcla(v.tinta,'#808080',.25),claros);v.aviso=v.gris;v.sobre=legible(c,fondo);v.sobre2=v.sobre;v.enazul=legible(c,azul);if(D.botones)v.envidrio=v.envoz=v.enazul}
-  if(f!==AZUL||D.botones){const d=D.botones?azul:fondo;v.estrella=legible(contraste(TINTA,d[1])>contraste(BLANCO,d[1])?'#a85c00':'#ffc94d',D.botones?d:[d[1]])}
+  // La estrella de las favoritas, siempre del dorado del cubo; lo que cambia es su filo, oscuro o claro según el fondo, para que se distinga
+  {const d=(D.botones?azul:fondo)[1];if(contraste(TINTA,d)>contraste(BLANCO,d))v.filo='#5c390b'}
   // En los fondos oscuros la bruma también es oscura
   if(!D.botones&&p.t===BLANCO)v.vidrio='var(--humo)';
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
