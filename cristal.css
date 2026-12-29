@@ -128,3 +128,8 @@ body .insB.gr{--r:35px}
 :is(#lista li:has(a:active),.tira a:active){transform:scale(.96);box-shadow:inset 0 2px 12px rgba(50,42,28,.34)}
 .ficha.lleva{box-shadow:0 0 0 3px var(--foco)}
 :is(#lista li,.tira a).lleva{background:var(--vidrio) border-box,var(--liso);background:var(--vidrio),linear-gradient(var(--liso),var(--liso)) border-box;box-shadow:0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.4)}
+/* El logo, en el centro de su casilla y el nombre debajo; si el nombre ocupa dos líneas, sube lo justo */
+.tira>*,#lista.cuadros a{padding-top:0;padding-bottom:6px}
+.tira>::before{content:'';flex:0 1 calc(var(--l)*.29 - 1px);min-height:6px}
+#lista.cuadros a::before{content:'';flex:0 1 28cqw;min-height:8px}
+.tira>*>*,#lista.cuadros a>*{flex-shrink:0}
