@@ -328,24 +328,19 @@ const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t
 function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
 
 // La lista de opciones que va encima del pie fijo se desliza sola y siempre enseña filas enteras, nunca cortadas por el pie (Julio, 30-12-2026).
-// Si caben todas, se quedan a su tamaño; si no, las que quepan se reparten el alto. «ideal» da el alto de una fila. Como ya no asoma la siguiente,
-// una flecha en el pie dice que hay más: baja una pantalla y, al final, vuelve arriba. Con el móvil tumbado se desliza la pantalla entera
-function porFilas(lista,pie,ideal){
+// Si caben todas, se quedan a su tamaño; si no, las que quepan se reparten el alto. «ideal» da el alto de una fila. Sin flecha (Julio, 21:41).
+// Con el móvil tumbado se desliza la pantalla entera
+function porFilas(lista,ideal){
   lista.classList.add('desliza');
-  const paginas=()=>lista.scrollTop+lista.clientHeight>=lista.scrollHeight-4,flecha=el('button',{class:'red mas',type:'button','aria-label':T('verMas'),hidden:true,html:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6" stroke-width="3"/></svg>',
-    onclick(){lista.scrollTo({top:paginas()?0:lista.scrollTop+lista.clientHeight-16+hueco,behavior:'smooth'})}});
-  let hueco=0;
-  const marca=()=>flecha.classList.toggle('sube',paginas());
   const mide=()=>{if(!lista.isConnected)return;
     const y=lista.scrollTop;lista.classList.remove('justa');lista.style.gridAutoRows='';lista.style.removeProperty('--nombre');
     const propia=getComputedStyle(lista).overflowY==='auto',alto=lista.clientHeight-16;
     const nombre=Math.max(0,...[...lista.querySelectorAll('.estilo>span:last-child')].map(n=>n.offsetHeight));if(nombre)lista.style.setProperty('--nombre',nombre+'px');
-    hueco=parseFloat(getComputedStyle(lista).rowGap)||0;const sobra=propia&&lista.scrollHeight>lista.clientHeight+1;
+    const hueco=parseFloat(getComputedStyle(lista).rowGap)||0,sobra=propia&&lista.scrollHeight>lista.clientHeight+1;
     if(sobra){const i=ideal(nombre),n=Math.max(1,Math.floor((alto+hueco)/(i+hueco)+.35));lista.style.gridAutoRows=(alto+hueco)/n-hueco+'px'}
-    lista.classList.toggle('justa',sobra);lista.scrollTop=y;flecha.hidden=!sobra;marca()};
-  lista.addEventListener('scroll',marca,{passive:true});
+    lista.classList.toggle('justa',sobra);lista.scrollTop=y};
   if(window.ResizeObserver)new ResizeObserver(mide).observe(lista);document.fonts?.ready.then(mide);
-  pie.append(flecha);lista.aLaVista=()=>{mide();const m=lista.querySelector('[aria-checked=true]');if(m&&lista.classList.contains('justa'))lista.scrollTop=(m.closest('li')||m).offsetTop-lista.offsetTop-8};
+  lista.aLaVista=()=>{mide();const m=lista.querySelector('[aria-checked=true]');if(m&&lista.classList.contains('justa'))lista.scrollTop=(m.closest('li')||m).offsetTop-lista.offsetTop-8};
   return lista}
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. En Fondo, Botones y Texto, mismo título y mismos círculos (Julio, 30-12-2026). Se ven al momento; colores.js los guarda y cuida que se lea bien.
@@ -370,7 +365,7 @@ function estilos(){
   const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.pinta();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   const mas=sueltos('fondo',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
-  const lista=porFilas(el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),mas.caja,n=>todos[0].offsetWidth*1.25+8+n);
+  const lista=porFilas(el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),n=>todos[0].offsetWidth*1.25+8+n);
   abreHoja(T('co_fondo'),lista,mas.caja);lista.aLaVista()}
 
 // Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
@@ -380,7 +375,7 @@ function cristal(){
   const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`)};
   const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
   const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){if(k===COLOR.cristal){COLOR.ponTono('');viste(minis[i],k)}COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));mas.pinta()}},minis[i],el('span',{},T(n))));
-  const mas=sueltos('botones',()=>{const i=gama.findIndex(g=>g.k===COLOR.cristal);viste(minis[i],gama[i].k)}),pie=mas.caja,lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),pie,n=>todos[0].offsetWidth*1.08+8+n);
+  const mas=sueltos('botones',()=>{const i=gama.findIndex(g=>g.k===COLOR.cristal);viste(minis[i],gama[i].k)}),pie=mas.caja,lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),n=>todos[0].offsetWidth*1.08+8+n);
   abreHoja(T('cristal'),lista,pie);lista.aLaVista()}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
@@ -388,7 +383,7 @@ function letras(foco){
   paso('texto',()=>letras());
   const pie=sueltos('texto').caja,lista=porFilas(el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop,z=lista.scrollTop;if(si)COLOR.pon('texto',COLOR.lista.texto[0][1]);COLOR.ponLetra(k);letras(true);hoja.scrollTop=y;document.querySelector('.desliza').scrollTop=z}},
-      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),pie,()=>70);
+      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),()=>70);
   abreHoja(T('co_texto'),lista,pie);lista.aLaVista();
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
