@@ -294,7 +294,7 @@ function ajustes(){
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>cierra());INSTALAR.boton(ins);
   // Todo junto, sin pasar por «Personalizar»: son pocos botones (Julio, 30-12-2026)
-  abreHoja(T('ajustes'),ins,bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),bot('idiomas','',idiomas,'mundo'),
+  abreHoja(T('ajustes'),bot('idiomas','',idiomas,'mundo'),ins,bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
     COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();ajustes()}):null)}
 // La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
 // La «i»: una leyenda encima de la misma pantalla, sin cambiar a otra. Se quita tocando fuera, otra vez la «i» o con Escape
