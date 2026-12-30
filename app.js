@@ -161,9 +161,24 @@ function cabe(){
   const s=getComputedStyle(i),px=parseFloat(s.fontSize),sitio=i.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-2;
   lapiz.font=`${s.fontWeight} ${px}px ${s.fontFamily}`;const pide=lapiz.measureText(i.placeholder).width;
   if(pide>sitio)i.style.fontSize=Math.max(12,Math.floor(px*sitio/pide*2)/2)+'px'}
+// Ningún nombre toca los extremos de su casilla (Julio, 30-12-2026): si la palabra más larga no cabe a lo ancho o las dos líneas
+// a lo alto, se escribe más pequeño. El margen es el padding de cada casilla, en cristal.css
+function nombres(){
+  // Los filtros de arriba («Todas», «Favoritas», «Mi menú»), con 12 px libres a cada lado
+  const f=[...document.querySelectorAll('.ficha')].filter(b=>b.offsetWidth);f.forEach(b=>b.style.fontSize='');
+  f.map(b=>{const g=document.createRange();g.selectNodeContents(b);const r=g.getBoundingClientRect().width,sitio=b.clientWidth-24;
+    return [b,r>sitio?Math.max(11,Math.floor(parseFloat(getComputedStyle(b).fontSize)*sitio/r*2)/2):0]}).forEach(([b,x])=>{if(x)b.style.fontSize=x+'px'});
+  let q=[...document.querySelectorAll('.tira .nom,#lista.cuadros .nom')].filter(n=>n.offsetWidth);
+  q.forEach(n=>n.style.fontSize='');
+  q=q.map(n=>{const c=n.parentElement,s=getComputedStyle(c),px=parseFloat(s.fontSize);lapiz.font=`${s.fontWeight} ${px}px ${s.fontFamily}`;
+    const pide=Math.max(...n.textContent.split(/\s+/).map(t=>lapiz.measureText(t).width)),sitio=c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-1;
+    return {n,c,pie:parseFloat(s.paddingBottom),px:pide>sitio?Math.max(10,Math.floor(px*sitio/pide*2)/2):px,era:px}});
+  q.forEach(x=>{if(x.px<x.era)x.n.style.fontSize=x.px+'px'});
+  while((q=q.filter(x=>x.px>10&&x.n.getBoundingClientRect().bottom>x.c.getBoundingClientRect().bottom-x.pie+1)).length)q.forEach(x=>x.n.style.fontSize=(x.px-=.5)+'px')}
 // Sin casillas cortadas abajo y con la misma distancia entre los grupos, hasta «Añadir apps» incluido (--sep).
 // «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
-function filas(){
+function filas(){casillas();nombres()}
+function casillas(){
   cabe();
   const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo'),raiz=document.documentElement;
   // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar

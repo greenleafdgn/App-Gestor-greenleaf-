@@ -39,8 +39,8 @@
 :is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
 @media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--tinte:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
 /* Lo escrito deja sitio al borde de cristal */
-.tira>*{font-size:clamp(14px,calc(var(--l)*.175),19px);line-height:1.05}
-#lista.cuadros a{padding-inline:6cqw;font-size:clamp(14px,15.5cqw,20px);line-height:1.08}
+.tira>*{padding-inline:calc(var(--l)*.15);padding-bottom:calc(var(--l)*.09);font-size:clamp(14px,calc(var(--l)*.175),19px);line-height:1.05}
+#lista.cuadros a{padding-inline:15cqw;padding-bottom:9cqw;font-size:clamp(14px,15.5cqw,20px);line-height:1.08}
 .ficha.nueva{gap:2px;font-size:clamp(12px,4.2cqw,17px)}
 :is(:lang(en),:lang(fr),:lang(it)) .ficha.nueva{gap:1px;font-size:clamp(11.5px,3.9cqw,16px)}
 .cab{padding-bottom:18px}
@@ -135,7 +135,7 @@ body .insB.gr{--r:35px}
 .ficha.lleva{box-shadow:0 0 0 3px var(--foco)}
 :is(#lista li,.tira a).lleva{background:var(--vidrio) border-box,var(--liso);background:var(--vidrio),linear-gradient(var(--liso),var(--liso)) border-box;box-shadow:0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.4)}
 /* En los móviles muy estrechos, como estaban: si no, se corta la segunda línea del nombre */
-@media(max-width:340px){.tira>*{padding:calc(var(--l)*.09) 1px 1px;font-size:13px;line-height:1}}
+@media(max-width:340px){.tira>*{padding-top:calc(var(--l)*.09);font-size:13px;line-height:1}}
 /* De los filtros al título «Acceso rápido», lo mismo que del buscador a los filtros (las letras dejan aire encima) */
 #acceso{margin-top:-4px}
 /* «Mis apps», de tres en fila (Julio, 30-12-2026, a prueba; la de cuatro está en el commit 736cbc1). Cuadradas o, para que quepa otra fila, algo más bajas:
@@ -144,7 +144,7 @@ body .insB.gr{--r:35px}
 #lista.cuadros a{padding-top:calc(13cqw - (1 - var(--celda,1))*40cqw)}
 /* El logo, un poco más abajo (Julio, 30-12-2026); con un nombre de dos líneas, este hueco cede el sitio */
 #lista.cuadros a::before{content:"";flex:0 1 5cqw;min-height:0}
-#lista.cuadros :is(.cubo,.nom){flex-shrink:0}
+:is(#lista.cuadros,.tira) :is(.cubo,.nom){flex-shrink:0}
 /* «Mis apps» cuando no caben todas las filas: se deslizan dentro, siempre por filas enteras */
 #lista.tope{overflow-y:auto;overscroll-behavior-y:contain;align-content:start;grid-auto-rows:max-content;padding:4px 4px 6px;margin:-4px -4px -6px;scroll-snap-type:y mandatory;scroll-padding-top:4px;scrollbar-width:none}
 #lista.tope::-webkit-scrollbar{display:none}
