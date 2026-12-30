@@ -208,8 +208,9 @@ main{gap:0;margin-top:0}
 :is(#acceso,.orden,.arriba,.cuerpo) h2,.cuerpo :is(p,label,legend),.credit small,.estilo{text-shadow:var(--halo,none)}
 :is(#lista li,.tira>*),.ficha:not([aria-pressed=true]),#buscar{text-shadow:var(--halo2,none)}
 /* La estrella y los tres puntos, dentro del botón, sin tocar su borde (Julio, 30-12-2026). La zona que se toca sigue siendo la esquina entera */
-#lista.cuadros .lis,:is(.macizo,.material) #lista.cuadros .lis{right:0;top:0;box-sizing:border-box;place-items:start end;padding:11.5cqw 10cqw 0 0}
-#lista.cuadros .lis:last-child,:is(.macizo,.material) #lista.cuadros .lis:last-child{right:auto;left:0;place-items:start;padding:11.5cqw 0 0 8.5cqw}
+#lista.cuadros .lis,:is(.macizo,.material) #lista.cuadros .lis{right:0;top:0;box-sizing:border-box;place-items:start end;padding:13cqw 14cqw 0 0}
+#lista.cuadros .lis:last-child,:is(.macizo,.material) #lista.cuadros .lis:last-child{right:auto;left:0;place-items:start;padding:13cqw 0 0 11.5cqw}
+#lista.cuadros .lis{width:31cqw}
 #lista.cuadros .lis svg{width:16cqw;height:16cqw}
 /* El título y el lema, dentro del borde del encabezado, sin pisarlo (Julio, 30-12-2026) */
 .cab{padding:21px 18px 19px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}
