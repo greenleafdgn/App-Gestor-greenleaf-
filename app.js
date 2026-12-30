@@ -272,7 +272,7 @@ function anadir(){
       const i=D.apps.findIndex(a=>deLista(a.url)===c);if(i<0)mete({nombre:enIdioma(c[0]),url:enIdioma(c[1]),color:c[2]});else{D.apps.splice(i,1);guarda()}pon()}});
     const pon=()=>{const nombre=enIdioma(c[0]),si=D.apps.some(a=>deLista(a.url)===c);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre,color:c[2],url:enIdioma(c[1])}),el('span',{},nombre),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
     pon();return el('li',{},b)};
-  abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>cierra()))}
+  abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),porFilas(el('ul',{class:'catalogo'},...CATALOGO.map(boton)),()=>72),comoAnadir(bot('listo','azul',()=>cierra())))}
 function otra(){paso('otra',otra);abreHoja(T('otra'),...formulario(null,o=>{mete(o);cierra();aviso(T('guardada',{n:o.nombre}))}))}
 
 // Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
@@ -293,26 +293,27 @@ function appsDe(g){
   paso('apps',()=>appsDe(g));
   const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,a.grupo===g,a.grupo===g?T('gEsta'):a.grupo?nomGrupo(a.grupo):'',()=>{a.grupo=a.grupo===g?'':g;asegura(g);guarda();pon(i)})));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;cierra();verFicha()}),
-    ...(D.grupos.includes(g)?[bot('gRenombra','',()=>renombra(g)),bot('gQuitar','rojo',()=>quitaGrupo(g)),el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('gQuitarP'))]:[]))}
+  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),porFilas(ul,()=>72),comoAnadir(
+    D.grupos.includes(g)?el('div',{class:'dos'},bot('gRenombra','',()=>renombra(g)),bot('gQuitar','rojo',()=>quitaGrupo(g))):null,
+    bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;cierra();verFicha()})))}
 // Apps que se quieren en acceso rápido
 function eligeAccesos(){
   paso('acceso',eligeAccesos);
   const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,!!a.fav,'',()=>{cambiaFav(a);pon(i)})));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(T('acceso'),el('p',{},T('accP')),ul,bot('listo','azul',()=>cierra()))}
+  pon();abreHoja(T('acceso'),el('p',{},T('accP')),porFilas(ul,()=>72),comoAnadir(bot('listo','azul',()=>cierra())))}
 function cambiaGrupo(g,otro){D.apps.forEach(a=>{if(a.grupo===g)a.grupo=otro})}
 function renombra(g){
   paso('renombra',()=>renombra(g));
   abreHoja(T('gRenombra'),nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
 function quitaGrupo(g){
   const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();cierra();
-  aviso(T('gQuitado',{n:nomGrupo(g)}),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
+  aviso(T('gQuitado',{n:nomGrupo(g)})+'. '+T('gQuitarP'),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
 // Aquí solo se elige; los grupos se crean en «Mi menú» y van saliendo; si son muchos se deslizan por filas enteras, sin pisar el pie (Julio, 30-12-2026)
 function grupoPara(a){
   paso('mover',()=>grupoPara(a));
   const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
-  abreHoja(a.nombre,el('p',{},T('gDonde')),porFilas(el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),()=>72),comoAnadir(bot('gNinguno','rojo',()=>pon(''))))}
+  abreHoja(a.nombre,el('p',{},T('gDonde')),porFilas(el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),()=>72),comoAnadir(...(a.grupo?[bot('gSaca','rojo',()=>pon(''))]:[])))}
 
 function edita(a){paso('editar',()=>edita(a));
   abreHoja(T('editar'),...formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
@@ -326,7 +327,8 @@ function opciones(a){
     bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>edita(a)),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},a.grupo?`${T('grupo')}: ${nomGrupo(a.grupo)}`:T('gAnade')),
-    /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
+    // Solo en las páginas añadidas a mano: las conocidas no hace falta mandarlas (Julio, 30-12-2026)
+    /^http/.test(a.url)&&!deLista(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{cierra();aviso(T('copiado'))},()=>{})}):null,
     quita)}
 
@@ -341,8 +343,8 @@ function caracteristicas(a){
   const pasos=(...k)=>el('ol',{class:'pasos'},...k.map(x=>el('li',{},T(x,{n:a.nombre}))));
   abreHoja(T('caract'),el('div',{class:'quien'},cubo(a),el('strong',{},a.nombre)),
     ...(APPLE?[el('h2',{},T('cDesins')),pasos('cI1','cI2','cI3')]
-      :[...(propia?[]:[el('a',{class:'bot azul',href,target:href===web?'_blank':undefined,rel:'noopener'},T(id?'cPlay':'cBusca')),el('p',{},T(id?'cPlayP':'cBuscaP'))]),
-        el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
+      :[...(propia?[]:[el('a',{class:'bot azul',href,target:href===web?'_blank':undefined,rel:'noopener'},T(id?'cPlay':'cBusca')),el('p',{class:'caja'},T(id?'cPlayP':'cBuscaP'))]),
+        el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{class:'caja'},T('cAjustesP'))]),
     comoAnadir(bot('volver','',()=>opciones(a))))}
 
 function ajustes(){
@@ -381,7 +383,7 @@ function idiomas(foco){
 const nota=()=>el('p',{class:'pista'},T('co_nota'));
 const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t} of l)if(t.isConnected)hoja.style.setProperty('--alto',t.offsetHeight+'px')});
 function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
-// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Ninguno», «Guardar»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
+// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Quitar del grupo», «Guardar», «Listo»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
 // Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
 const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
 function sueltaPie(){$('hojaC').querySelector('.paleta')?.pinta();const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}

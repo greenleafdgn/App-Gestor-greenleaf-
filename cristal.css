@@ -32,11 +32,11 @@
 .macizo :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(30,24,30,.4),0 .16em .2em -.04em rgba(30,24,30,.42),0 .1em .14em rgba(255,255,255,.4)}
 
 /* ---- Casillas y cápsulas ---- */
-:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
+:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button,.pasos li,.caja),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
 #lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
 .tira>*{--r:calc(var(--l)*.25)}
 /* El fondo, difuminado a través. Los bordes difusos de las filas lo impedirían: solo se ponen cuando hace falta deslizar */
-:is(#lista li,.tira>*,#buscar,.ficha,.bot,.catalogo button,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+:is(#lista li,.tira>*,#buscar,.ficha,.bot,.catalogo button,.pasos li,.caja,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
 :is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
 @media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--tinte:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
 /* Lo escrito deja sitio al borde de cristal */
@@ -51,6 +51,15 @@ body .insB.gr{--r:35px}
 /* En la fila que se desliza, la sombra no pasa de su hueco: si no, se ve cortada */
 .ficha{--r:26px;--hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 2px 4px rgba(50,42,28,.16)}
 .catalogo button{--r:28px;padding-left:12px}
+/* Características: los pasos y los textos, como los botones (Julio, 30-12-2026) */
+.pasos li,.caja{--r:26px}
+.pasos li{padding-inline:12px 20px}
+.pasos li::before{background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%,var(--azul)}
+.cuerpo .caja{padding:12px 26px;font-size:17px;line-height:1.22;text-wrap:balance}
+.pasos{gap:8px}
+/* Dos botones en una fila, encima del de abajo */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos .bot{padding-inline:16px;font-size:17px;line-height:1.1}
 .cab{--r:32px;background:url(cubos.png) calc(50% + 101px) 50px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
 @media(max-width:400px){.cab{background-size:auto 122px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
 @media(max-width:375px){.cab{background-size:auto 110px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
