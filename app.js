@@ -2,8 +2,13 @@
 (function(){
 const $=id=>document.getElementById(id),T=I18N.t;
 const COLORES=['#1c4f9c','#8a1050','#c98210','#2f7d4f','#6a3fa8','#b5402a','#1f7a86','#4a5663','#c02f7c'];
+// Más colores para rellenar la pantalla de cada app: salen por filas de cinco, tantas como quepan (Julio, 30-12-2026)
+const MAS=['#f07c1f','#8bc034','#18a7b5','#7d3fc2','#8a1a3c','#f4b6cf','#f7e08a','#b5e2c0','#a9d4f2','#cdbdf0','#7a4a24','#2f5d2a','#12505e','#1f3f7a','#4b5563','#ff7a6b','#c7a24a','#5fbf8f','#4f8fe6','#b052c4',
+  '#0b0b0d','#8d939b','#ffffff','#c9b79c','#a35a3a','#f2d400','#6f7d2b','#62c7d9','#5b5bd6','#d96b9a'];
 // Color de una app: el de aquí y, con los botones de cristal, el suyo de cristal.css (--v0 a --v8, con su luz, su letra y su dibujo)
-const tono=i=>{i=COLORES[i]?i:0;return `--c:${COLORES[i]};`+['v','b','t','g'].map(x=>`--${x}:var(--${x}${i})`).join(';')};
+// El color también puede ser uno de MAS o uno propio, guardado como «#rrggbb»
+const esHex=c=>/^#[0-9a-f]{6}$/i.test(c),clara=c=>[1,3,5].reduce((s,i,k)=>s+parseInt(c.slice(i,i+2),16)*[.299,.587,.114][k],0)>125;
+const tono=i=>{if(esHex(i))return `--c:${i};--v:linear-gradient(${i},${i});--b:color-mix(in srgb,${i} 45%,#fff);--t:${clara(i)?'#0b0b0d':'#fff'};--g:var(--gota2)`;i=COLORES[i]?i:0;return `--c:${COLORES[i]};`+['v','b','t','g'].map(x=>`--${x}:var(--${x}${i})`).join(';')};
 const PATRON={
   mas:'<path d="M12 5v14M5 12h14"/>', bien:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', cierra:'<path d="M6 6l12 12M18 6 6 18"/>',
   puntos:'<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="4"/>', estrella:'<path d="m12 3.5 2.6 5.5 6 .8-4.4 4.1 1.1 6-5.3-2.9L6.700 19.900l1.1-6L3.400 9.800l6-.8z"/>',
@@ -233,14 +238,28 @@ hoja.addEventListener('close',()=>{if(pila.length>1){hoja.showModal();return atr
 function formulario(a,alGuardar){
   const nom=el('input',{type:'text',maxlength:'40',autocomplete:'off'}),dir=el('input',{type:'text',inputmode:'url',autocapitalize:'none',autocorrect:'off',spellcheck:'false',autocomplete:'off',placeholder:T('direccionEj')}),err=el('div',{class:'error',role:'alert'});
   nom.value=a?a.nombre:'';dir.value=a?a.url:'';
-  const color=a?a.color:D.apps.length%COLORES.length,logo=!!a&&(!!logoDe(a.url)||!!a.logo),conLogo=logo&&!a.inicial;
+  const logo=!!a&&(!!logoDe(a.url)||!!a.logo);let elegido=logo&&!a.inicial?'logo':a?a.color:D.apps.length%COLORES.length;
+  // Los colores llenan el hueco hasta «Guardar» y el último es siempre «+», para elegir uno propio, como en Ajustes (Julio, 30-12-2026)
+  const caja=el('div',{class:'colores paleta'});
+  const pinta=()=>{
+    caja.replaceChildren();const pie=$('hojaC').querySelector('.como-anadir'),sitio=hoja.clientHeight-(pie?.offsetHeight||0)-(caja.getBoundingClientRect().top+hoja.scrollTop)-(err.textContent?err.offsetHeight+14:0)-26;
+    const ancho=caja.clientWidth/5,n=Math.max(3,Math.min(8,Math.floor((sitio+8)/64))),alto=Math.min(ancho+30,(sitio+8)/n),d=Math.round(Math.max(48,Math.min(72,ancho-12,alto-11)));
+    caja.style.setProperty('--d',d+'px');caja.style.rowGap=Math.max(8,Math.floor(alto-d))+'px';
+    const ver=[...(logo?['logo']:[]),...COLORES.keys(),...MAS].slice(0,n*5-1),suyo=!ver.includes(elegido);
+    const otro=el('input',{type:'color',value:esHex(elegido)?elegido:COLORES[elegido]||'#3d6b58',class:suyo?'va':undefined,'aria-label':T('col_otro')}),mas=el('span',{class:'cubo otro',html:dib('mas')});
+    const tinte=()=>{const c=esHex(elegido)?elegido:COLORES[elegido];mas.style.background=otro.classList.contains('va')?'var(--gota2,none) 0 0/100% 100%,'+c:''};tinte();
+    const radios=ver.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:c,checked:c===elegido,'aria-label':c==='logo'?T('suLogo'):T('color')+' '+(i+(logo?0:1)),onchange(){elegido=c;otro.classList.remove('va');tinte()}}),c==='logo'?cubo({...a,inicial:false}):el('span',{class:'cubo',style:tono(c)})));
+    otro.addEventListener('input',()=>{elegido=otro.value;radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');tinte()});
+    caja.append(...radios,el('label',{},otro,mas))};
+  caja.pinta=pinta;
+  const falla=(t,i)=>{err.textContent=T(t);sueltaPie();i.focus()};
   return [el('form',{id:'datos',class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
       const n=nom.value.trim(),u=direccion(dir.value);
-      if(!n){err.textContent=T('errNombre');sueltaPie();nom.focus();return}
-      if(!u){err.textContent=T('errDir');sueltaPie();dir.focus();return}
-      const c=e.target.elements.color.value;alGuardar({nombre:n,url:u,...(c==='logo'?{inicial:false}:{color:+c,inicial:logo})})}},
+      if(!n)return falla('errNombre',nom);
+      if(!u)return falla('errDir',dir);
+      alGuardar({nombre:n,url:u,...(elegido==='logo'?{inicial:false}:{color:elegido,inicial:logo})})}},
     el('label',{},T('nombre'),nom),el('label',{},T('direccion'),dir),
-    el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},logo?el('label',{},el('input',{type:'radio',name:'color',value:'logo',checked:conLogo,'aria-label':T('suLogo')}),cubo({...a,inicial:false})):null,...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:!conLogo&&i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:tono(i)}))))),
+    el('fieldset',{},el('legend',{},T('color')),caja),
     err),comoAnadir(el('button',{class:'bot azul',type:'submit',form:'datos'},T('guardar')))]}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
@@ -362,7 +381,7 @@ function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{c
 // El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Ninguno», «Guardar»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
 // Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
 const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
-function sueltaPie(){const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
+function sueltaPie(){$('hojaC').querySelector('.paleta')?.pinta();const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
 addEventListener('resize',sueltaPie);document.fonts?.addEventListener?.('loadingdone',sueltaPie);
 
 // La lista de opciones que va encima del pie fijo se desliza sola y siempre enseña filas enteras, nunca cortadas por el pie (Julio, 30-12-2026).
