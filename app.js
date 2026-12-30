@@ -19,8 +19,8 @@ const PATRON={
 const dib=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PATRON[n]}</svg>`;
 // Sugerencias para añadir con un toque, conocidas en todos los países (Julio, 29-12-2026): nombre y dirección (si cambian con el idioma, uno por idioma), color (posición en COLORES), nombre de la app en Google Play y su logo (logos/ y .l-… en cristal.css)
 const CATALOGO=[
-  ['WhatsApp','whatsapp://send',3,'com.whatsapp','whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube','youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm','gmail'],['Google Maps','https://www.google.com/maps',0,'com.google.android.apps.maps','maps'],
-  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana','facebook'],['Instagram','https://www.instagram.com/',4,'com.instagram.android','instagram'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically','tiktok'],[{es:'Google Fotos',en:'Google Photos',fr:'Google Photos',it:'Google Foto'},'https://photos.google.com/',2,'com.google.android.apps.photos','fotos'],
+  ['WhatsApp','whatsapp://send',3,'com.whatsapp','whatsapp'],['YouTube','https://www.youtube.com/',5,'com.google.android.youtube','youtube'],['Gmail','https://mail.google.com/',1,'com.google.android.gm','gmail'],['Maps','https://www.google.com/maps',0,'com.google.android.apps.maps','maps'],
+  ['Facebook','https://www.facebook.com/',0,'com.facebook.katana','facebook'],['Instagram','https://www.instagram.com/',4,'com.instagram.android','instagram'],['TikTok','https://www.tiktok.com/',7,'com.zhiliaoapp.musically','tiktok'],[{es:'Fotos',en:'Photos',fr:'Photos',it:'Foto'},'https://photos.google.com/',2,'com.google.android.apps.photos','fotos'],
   ['Google','https://www.google.com/',6,'com.google.android.googlequicksearchbox','google'],['Spotify','https://open.spotify.com/',3,'com.spotify.music','spotify'],
   ['Netflix','https://www.netflix.com/',1,'com.netflix.mediaclient','netflix'],['Amazon',{es:'https://www.amazon.es/',en:'https://www.amazon.com/',fr:'https://www.amazon.fr/',it:'https://www.amazon.it/'},2,'com.amazon.mShop.android.shopping','amazon'],['Pinterest','https://www.pinterest.com/',1,'com.pinterest','pinterest'],['Wikipedia',{es:'https://es.wikipedia.org/',en:'https://en.wikipedia.org/',fr:'https://fr.wikipedia.org/',it:'https://it.wikipedia.org/'},7,'org.wikipedia','wikipedia'],
   ['Colores','https://colores.greenleafdgn.com/',4,,'colores']
@@ -33,6 +33,8 @@ const deLista=u=>CATALOGO.find(c=>formas(c[1]).includes(u));
 const CLAVE='gestal-datos';
 let D={apps:[],orden:'nombre',vista:'cuadros'};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.apps))D={...D,...g}}catch(e){}
+// Las de Google van sin «Google» delante (Julio, 30-12-2026), también en las que ya estaban puestas con el nombre de la lista
+for(const a of D.apps)if(/^Google (Maps|Fotos|Photos|Foto)$/.test(a.nombre)&&deLista(a.url))a.nombre=a.nombre.slice(7);
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}};
 const nuevoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let filtro='todas',busca='';
@@ -143,7 +145,7 @@ function pinta(){
   const cuadros=D.vista==='cuadros';
   $('vista').innerHTML=dib(cuadros?'lista':'cuadros');$('vista').setAttribute('aria-label',T(cuadros?'verLista':'verCuadros'));
   $('orden').setAttribute('aria-label',`${T('ordenar')}: ${T(ORDENES.find(o=>o[0]===D.orden)[1])}`);$('lista').className=cuadros?'cuadros':'';
-  const q=normal(busca),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
+  const q=normal(busca).replace(/^google (?=.)/,''),ver=ordenadas().filter(a=>enFiltro(a)&&(!q||normal(a.nombre).includes(q)));
   $('lista').replaceChildren(...ver.map(a=>el('li',{'data-id':a.id},enlace(a,cubo(a),el('span',{class:'nom'},a.nombre)),
     el('button',{class:'lis',type:'button','aria-pressed':String(!!a.fav),'aria-label':T(a.fav?'favQuita':'favPon',{n:a.nombre}),html:dib('estrella'),onclick(){cambiaFav(a);pinta()}}),
     el('button',{class:'lis',type:'button','aria-label':T('opciones',{n:a.nombre}),html:dib('puntos'),onclick:()=>opciones(a)}))));
@@ -396,7 +398,7 @@ function letras(foco){
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
 const RELLENO=new Set('abre abrir abreme ejecuta ejecutar lanza lanzar inicia iniciar arranca pon poner open launch start the please la el los las aplicacion app aplicaciones de por favor abra inicie lanca o os as aplicacao aplicativo ouvre ouvrir ouvrez lancer demarre demarrer l le les application appli s il te vous plait apri aprire aprimi esegui eseguire avvia avviare lancia lanciare metti il lo gli i applicazione applicazioni per favore'.split(' '));
 // En chino no hay espacios: «打开» (abre), «请» (por favor)... van pegados al nombre
-function limpia(s){const p=normal(s).replace(/^(请|帮我|打开|启动|开启|运行|\s)+/,'').replace(/(应用程序|应用|程序|一下|吧|\s)+$/,'').split(' ').filter(Boolean);while(p.length&&RELLENO.has(p[0]))p.shift();while(p.length&&RELLENO.has(p[p.length-1]))p.pop();return p.join(' ')}
+function limpia(s){const p=normal(s).replace(/^(请|帮我|打开|启动|开启|运行|\s)+/,'').replace(/(应用程序|应用|程序|一下|吧|\s)+$/,'').split(' ').filter(Boolean);while(p.length&&RELLENO.has(p[0]))p.shift();while(p.length&&RELLENO.has(p[p.length-1]))p.pop();if(p.length>1&&p[0]==='google')p.shift();return p.join(' ')}
 function puntos(n,q){if(n===q)return 100;if(n.startsWith(q)||q.startsWith(n))return 85;if(n.includes(q))return 70;const s=new Set(n.split(' '));return q.split(' ').every(p=>s.has(p))?60:0}
 function encuentra(dichos){
   let varias=[];
