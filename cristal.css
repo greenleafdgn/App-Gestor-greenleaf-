@@ -57,10 +57,10 @@ body .insB.gr{--r:35px}
 .transparente .ficha{--hondo:inset 0 0 12px rgba(70,62,48,.15),0 2px 4px rgba(50,42,28,.16)}
 .catalogo button{--r:28px;padding-left:12px}
 .cab{--r:32px;background:url(cubos.png) calc(50% + 101px) 50px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
-@media(max-width:400px){.cab{background-size:auto 122px,auto;background-position:calc(50% + 101px) 50px,0 0}}
-@media(max-width:375px){.cab{background-size:auto 110px,auto;background-position:calc(50% + 101px) 50px,0 0}}
-@media(max-width:350px){.cab{background-size:auto 98px,auto;background-position:calc(50% + 101px) 50px,0 0}}
-@media(max-width:335px){.cab{background-size:auto 84px,auto;background-position:calc(50% + 101px) calc(100% - 24px),0 0}}
+@media(max-width:400px){.cab{background-size:auto 122px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-size:auto 110px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-size:auto 98px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:335px){.cab{background-size:auto 84px,auto,420px;background-position:calc(50% + 101px) calc(100% - 24px),0 0,50% 50%}}
 :is(.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
 #buscar::placeholder{color:var(--envidrio)}
 /* La X de borrar lo buscado, del color del texto */
@@ -73,9 +73,9 @@ body .insB.gr{--r:35px}
 /* Con dos líneas, el texto no toca el reflejo */
 .bot{padding-block:13px}
 /* Macizos: los principales, los elegidos y el de borrar, con su luz abajo */
-:is(.bot.azul,.bot.rojo,.ficha[aria-pressed=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border-image-source:var(--aro2);--m1:color-mix(in srgb,var(--azul1) var(--maciza),transparent);--m2:color-mix(in srgb,var(--azul) var(--maciza),transparent);background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.02) 52%,transparent 60%) border-box,linear-gradient(var(--m1),var(--m2) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box;box-shadow:0 4px 9px -2px color-mix(in srgb,var(--brillo) 65%,transparent)}
+:is(.bot.azul,.bot.rojo,.ficha[aria-pressed=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border-image-source:var(--aro2);--m1:color-mix(in srgb,var(--azul1) var(--maciza),transparent);--m2:color-mix(in srgb,var(--azul) var(--maciza),transparent);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.02) 52%,transparent 60%) border-box,linear-gradient(var(--m1),var(--m2) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box);box-shadow:0 4px 9px -2px color-mix(in srgb,var(--brillo) 65%,transparent)}
 .catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
-.bot.rojo{--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
+.bot.rojo{--tapa:initial;--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
 .vacio .bot{color:var(--envacio,var(--tinta))}
 
 .mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px stretch;border-radius:12px;background:rgba(255,255,255,.08) border-box}
@@ -83,13 +83,13 @@ body .insB.gr{--r:35px}
 .gama .mini{aspect-ratio:1/1.08;grid-template-columns:100%;font-size:19px}
 .gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px stretch;font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
 .gama :not(.transparente)>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
-.gama .az{border-image-source:var(--aro2);color:var(--enazul);background:linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box}
+.gama .az{border-image-source:var(--aro2);color:var(--enazul);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box)}
 .gama :is(.opaco,.transparente){--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:var(--aro1)}
 .gama :is(.opaco,.transparente).noche{--envidrio:#fff}
 .gama .opaco{--vidrio:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25))}
 .gama .opaco.noche{--vidrio:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12))}
 .gama .transparente{--vidrio:none}
-.gama .macizo{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
+.gama .macizo{--tapa:initial;--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
 .gama .macizo.noche{--envidrio:#fff}
 .gama h2{grid-column:1/-1;margin:10px 0 0}
 /* Con figuras, cada casilla enseña un trozo distinto del dibujo (en %, a los demás estilos no les afecta) */
@@ -166,14 +166,14 @@ body .insB.gr{--r:35px}
 /* En pantallas bajas no cabe ni una fila sobre el pie: no se queda fijo */
 .abajo.suelto{position:static}.abajo.suelto::before{display:none}
 /* Encabezado más estrecho (menos alto) */
-.cab{padding-top:6px;padding-bottom:15px;background-size:auto 110px,auto;background-position:calc(50% + 92px) 28px,0 0}
+.cab{padding-top:6px;padding-bottom:15px;background-size:auto 110px,auto,420px;background-position:calc(50% + 92px) 28px,0 0,50% 50%}
 h1{font-size:50px;line-height:1.05}
 .vtag{font-size:24px;margin-top:-8px}
 .cab p{font-size:23px;line-height:1.02;margin-top:0}
-@media(max-width:400px){.cab{background-size:auto 102px,auto;background-position:calc(50% + 92px) 30px,0 0}}
-@media(max-width:375px){.cab{background-size:auto 96px,auto;background-position:calc(50% + 92px) 32px,0 0}}
-@media(max-width:350px){.cab{background-size:auto 86px,auto;background-position:calc(50% + 92px) 36px,0 0}}
-@media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto;background-position:calc(50% + 90px) calc(100% - 16px),0 0}}
+@media(max-width:400px){.cab{background-size:auto 102px,auto,420px;background-position:calc(50% + 92px) 30px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-size:auto 96px,auto,420px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-size:auto 86px,auto,420px;background-position:calc(50% + 92px) 36px,0 0,50% 50%}}
+@media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto,420px;background-position:calc(50% + 90px) calc(100% - 16px),0 0,50% 50%}}
 /* Para que quepa una fila más: casillas de «Mis apps» algo más bajas y el pie más recogido */
 @media(min-width:341px){#lista.cuadros li{aspect-ratio:1/.91}#lista.cuadros a{padding-top:9cqw}}
 .abajo footer .credit{padding-bottom:9px}
@@ -206,6 +206,16 @@ main{gap:0;margin-top:0}
 .sueltos legend{font-size:1.15em}
 .sueltos .colores:has(label:nth-child(5):last-child){grid-template-columns:repeat(5,1fr);gap:12px 0}
 /* Con «Cristal 3D», los tres puntos no pisan el canto */
-.macizo #lista.cuadros .lis:last-child{left:5px}
-.macizo .orden .red::after{background-position:center;background-size:40px 40px;background-repeat:no-repeat}
-.gama .mini:not(.macizo){--aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg)}
+:is(.macizo,.material) #lista.cuadros .lis:last-child{left:5px}
+:is(.macizo,.material) .orden .red::after{background-position:center;background-size:40px 40px;background-repeat:no-repeat}
+.gama .mini:not(.macizo){--tapa:initial;--aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg)}
+/* Estilos de render 3D con otros materiales (Julio, 30-12-2026): metal, madera, plástico, goma, mármol y cristal de color y opaco. Sus valores los pone colores.js */
+:root.material{--maciza:88%;--hondo:0 1px 1px rgba(20,16,14,.4),0 6px 8px -3px rgba(20,16,14,.5)}
+.material .ficha{--hondo:0 1px 1px rgba(20,16,14,.4),0 4px 5px -2px rgba(20,16,14,.42)}
+.material :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(20,16,14,.45),0 .16em .2em -.04em rgba(20,16,14,.5)}
+/* Cristal de color: cada casilla, de un color, como una vidriera */
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+2){--tono:rgba(236,130,170,.78)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+3){--tono:rgba(243,188,82,.8)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+4){--tono:rgba(104,204,150,.78)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+5){--tono:rgba(180,146,242,.78)}
+.color :is(#lista li,.tira>*,.ficha):not(:nth-child(5n+1)){--vidrio:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(var(--tono),var(--tono))}

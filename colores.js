@@ -22,7 +22,16 @@ const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:N
 const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
 // GAMA de botones (Ajustes > Personalizar > Botones; Julio, 29-12-2026): clave de i18n.js y, en los teñidos, c: sus dos tonos; a: los tonos del botón principal y
 // del elegido, y su brillo; ta: lo escrito en ellos, si no es blanco; o: lo que tapa, en % (los de los cubos del logo, casi macizos). Los tres primeros, sin teñir, están en cristal.css
-const GAMA={macizo:['cr_macizo'],opaco:['cr_opaco'],transparente:['cr_transparente'],
+// velo: lo que se apagan las vetas, para que se lea. Los de render 3D llevan m: 1, con texturas en materiales/ (clara, la de todos; oscura, la del botón principal); 2, lisos; 3, de cristal. v: su cristal o su color
+const GAMA={macizo:['cr_macizo'],
+  metal:['ma_metal',{m:1,c:['#d9dce0','#b4b9c0'],a:['#2f62b0','#24519a','#7fa8e8']}],
+  madera:['ma_madera',{m:1,c:['#e0b67d','#c08c52'],a:['#6b4123','#4a2b15','#a8703c']}],
+  plastico:['ma_plastico',{m:2,c:['#8fe0d6','#5cc6bb'],a:['#d03a25','#b82c18','#ff8a70']}],
+  color:['ma_color',{m:3,c:['#a9d0f8','#6aa9f2'],a:['#2a5fd0','#1c3fa0','#5a92ff'],v:'linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(rgba(106,169,242,.78),rgba(106,169,242,.78))',difu:'blur(1.5px) saturate(1.2)'}],
+  esmerilado:['ma_esmerilado',{m:3,c:['#f4f7fb','#cfd8e4'],a:['#3a3996','#2d2c86','#5a55e0'],v:'linear-gradient(160deg,rgba(255,255,255,.72),rgba(244,248,255,.5) 50%,rgba(255,255,255,.62))',difu:'blur(8px) saturate(1.1)'}],
+  goma:['ma_goma',{m:1,c:['#4b5058','#3a3e45'],a:['#b23a1c','#97300f','#ff7a4d']}],
+  marmol:['ma_marmol',{m:1,c:['#f6f6f5','#d3d5d9'],a:['#2b3038','#15181d','#6b7482'],velo:['rgba(255,255,255,.22)','rgba(21,24,29,.5)']}],
+  opaco:['cr_opaco'],transparente:['cr_transparente'],
   ahumado:['cr_ahumado',{c:['#3a3e4d','#1b1e29'],a:['#3a3996','#2d2c86','#6f6af0'],o:74}],
   nacar:['cr_nacar',{c:['#ffffff','#efe9f6'],a:['#3a3996','#2d2c86','#5a55e0'],o:80}],
   celeste:['es_celeste',{c:['#d3ecfc','#a3d0f0'],a:['#1f64a6','#174f88','#4fb0f5'],o:76}],
@@ -44,6 +53,11 @@ const GAMA={macizo:['cr_macizo'],opaco:['cr_opaco'],transparente:['cr_transparen
 function tenido(k){
   const g=GAMA[k][1];if(!g)return null;
   const t=luz(g.c[1])<.2?BLANCO:'#0b0b0d',m=c=>`color-mix(in srgb,${c} var(--tinte,${g.o}%),transparent)`;
+  if(g.m){  // De render 3D: el canto (aro) y la luz de los redondos salen de la pieza de su material
+    const r=k==='color'?'macizo':k,n='linear-gradient(transparent,transparent)',u=x=>`url(${r==='macizo'?'cristal/pieza-'+x:`materiales/${k}-${x}`}.webp)`,te=(x,c)=>g.m===1?`${g.velo?`linear-gradient(${g.velo[+(x==='oscura')]},${g.velo[+(x==='oscura')]}),`:''}${u(x)} 50% 50%/420px,linear-gradient(${c},${c})`:`linear-gradient(${mezcla(c,BLANCO,.1)},${c})`;
+    const o={vidrio:g.v||te('clara',g.c[0]),envidrio:t,enazul:BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:u('panel'),aro1:u('panel'),aro2:u('panel'),gota:n,gota1:n,gota2:n,luz:u('gota'),difu:g.difu||'none'};
+    if(g.m<3){o.tapa=te('oscura',g.a[0]);o.voz=o.tapa;o.envoz=BLANCO;const b=t===BLANCO?.8:.42;o.cab=`linear-gradient(rgba(255,255,255,${b}),rgba(255,255,255,${b})),`+(g.m===1?`${u('clara')} 0 0/420px`:`linear-gradient(${g.c[0]},${g.c[0]})`)}
+    return o}
   return {vidrio:g.f?`linear-gradient(rgba(255,255,255,${t===BLANCO?.1:.34}),transparent 55%),url(figuras/${k}.svg) 50% 50%/${t===BLANCO?200:210}px,linear-gradient(${g.c[1]},${g.c[1]})`:`linear-gradient(155deg,${m(mezcla(g.c[0],BLANCO,.12))},${m(g.c[0])} 40%,${m(g.c[1])})`,envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:t===BLANCO?'var(--aro2)':'var(--aro1)',gota:t===BLANCO?'var(--gota2)':'var(--gota1)'}}
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
 function papel(c,mini){
@@ -73,13 +87,13 @@ function aplica(){
   // En los fondos oscuros la bruma también es oscura
   if(!D.botones&&!tinte&&p.t===BLANCO)v.vidrio='var(--humo)';
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
-  const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab=facil?'var(--niebla)':'var(--leche)';
+  const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab0=v.cab;v.cab=v.cab||(facil?'var(--niebla)':'var(--leche)');
   if(facil&&!D.botones&&!tinte&&!D.texto)v.envidrio='#0b0b0d';
   // Con un tinte claro, el encabezado también se tiñe, más suave para que se lea el título
-  if(tinte&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
+  if(tinte&&!v.cab0&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
   if(v.envidrio)v.envacio=v.envidrio;
   if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');for(const k of ['transparente','macizo'])r.classList.toggle(k,(D.cristal||'macizo')===k);for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');delete v.cab0;const est=D.botones&&!['opaco','transparente'].includes(D.cristal)?'macizo':D.cristal||'macizo';for(const k of ['transparente','macizo','color'])r.classList.toggle(k,est===k);r.classList.toggle('material',!!tinte?.m);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Colores sueltos de cada parte: nombre (clave col_… de i18n.js) y color. En el texto, el primero es el de siempre
@@ -96,7 +110,7 @@ window.COLOR={
   deSerie(){for(const p of PARTES)delete D[p];if(D.cristal!=='transparente')delete D.cristal;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: lo último que se toca manda, así que elegir un estilo quita el color de botones que hubiera
-  gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],figura:!!g[1]?.f,css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
+  gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],figura:!!g[1]?.f,render:k==='macizo'||!!g[1]?.m,css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
   get cristal(){return D.botones?'':D.cristal||'macizo'},ponCristal(c){delete D.botones;if(c==='macizo')delete D.cristal;else D.cristal=c;COLOR.guarda()},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
