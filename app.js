@@ -240,11 +240,14 @@ function formulario(a,alGuardar){
   nom.value=a?a.nombre:'';dir.value=a?a.url:'';
   const logo=!!a&&(!!logoDe(a.url)||!!a.logo);let elegido=logo&&!a.inicial?'logo':a?a.color:D.apps.length%COLORES.length;
   // Los colores llenan el hueco hasta «Guardar» y el último es siempre «+», para elegir uno propio, como en Ajustes (Julio, 30-12-2026)
-  const caja=el('div',{class:'colores paleta'});
+  const caja=el('div',{class:'colores paleta'}),titulo=el('legend',{},T('color'));
   const pinta=()=>{
-    caja.replaceChildren();const pie=$('hojaC').querySelector('.como-anadir'),sitio=hoja.clientHeight-(pie?.offsetHeight||0)-(caja.getBoundingClientRect().top+hoja.scrollTop)-(err.textContent?err.offsetHeight+14:0)-26;
-    const ancho=caja.clientWidth/5,n=Math.max(3,Math.min(8,Math.floor((sitio+8)/64))),alto=Math.min(ancho+30,(sitio+8)/n),d=Math.round(Math.max(48,Math.min(72,ancho-12,alto-11)));
-    caja.style.setProperty('--d',d+'px');caja.style.rowGap=Math.max(8,Math.floor(alto-d))+'px';
+    caja.replaceChildren();
+    // De la palabra «Color» (sin el aire de debajo de la letra) a «Guardar»: lo que sobra se reparte igual por encima y por debajo (Julio, 30-12-2026)
+    const y=e=>e.getBoundingClientRect(),pie=$('hojaC').querySelector('.como-anadir'),l=y(titulo),letra=parseFloat(getComputedStyle(titulo).fontSize)*.7;
+    const base=l.bottom-(l.height-letra)/2,fin=y(hoja).top+hoja.clientHeight-pie.offsetHeight+y(pie.querySelector('.bot')).top-y(pie).top-(err.textContent?err.offsetHeight+4:0),hay=fin-base-hoja.scrollTop;
+    const ancho=caja.clientWidth/5,n=Math.max(3,Math.min(8,Math.floor((hay-24)/64))),alto=Math.min(ancho+30,(hay-24)/n),d=Math.round(Math.max(48,Math.min(72,ancho-12,alto-11))),entre=Math.max(8,Math.floor(alto-d));
+    caja.style.setProperty('--d',d+'px');caja.style.rowGap=entre+'px';caja.style.marginTop=Math.max(12,(hay-n*d-(n-1)*entre)/2)-(l.bottom-base)+'px';
     const ver=[...(logo?['logo']:[]),...COLORES.keys(),...MAS].slice(0,n*5-1),suyo=!ver.includes(elegido);
     const otro=el('input',{type:'color',value:esHex(elegido)?elegido:COLORES[elegido]||'#3d6b58',class:suyo?'va':undefined,'aria-label':T('col_otro')}),mas=el('span',{class:'cubo otro',html:dib('mas')});
     const tinte=()=>{const c=esHex(elegido)?elegido:COLORES[elegido];mas.style.background=otro.classList.contains('va')?'var(--gota2,none) 0 0/100% 100%,'+c:''};tinte();
@@ -259,7 +262,7 @@ function formulario(a,alGuardar){
       if(!u)return falla('errDir',dir);
       alGuardar({nombre:n,url:u,...(elegido==='logo'?{inicial:false}:{color:elegido,inicial:logo})})}},
     el('label',{},T('nombre'),nom),el('label',{},T('direccion'),dir),
-    el('fieldset',{},el('legend',{},T('color')),caja),
+    el('fieldset',{},titulo,caja),
     err),comoAnadir(el('button',{class:'bot azul',type:'submit',form:'datos'},T('guardar')))]}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
