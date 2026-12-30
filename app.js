@@ -182,12 +182,21 @@ function filas(){
 
 // ---- PANTALLAS QUE SE ABREN ENCIMA ----
 const hoja=$('hoja');let alCerrar=null;
+// Al salir de una pantalla se vuelve a la anterior, no al inicio (Julio, 30-12-2026). «pila» guarda por dónde se ha pasado, con cómo
+// volver a pintar cada pantalla; «cierra» sale del todo (Listo, Guardar, Quitar...)
+let pila=[];
+function paso(id,f){const i=pila.findIndex(p=>p.id===id);
+  if(i<0){if(pila.length)pila.at(-1).y=hoja.scrollTop;pila.push({id,f})}else{pila.length=i+1;pila[i].f=f}}
+function cierra(){pila=[];hoja.close()}
+function atras(){if(pila.length<2)return cierra();pila.pop();const p=pila.at(-1);p.f();hoja.scrollTop=p.y||0}
 function abreHoja(titulo,...cuerpo){
-  $('hojaC').replaceChildren(el('div',{class:'arriba'},el('h2',{id:'hojaT',tabindex:'-1'},titulo),el('button',{class:'red',type:'button','aria-label':T('cerrar'),html:dib('cierra'),onclick:()=>hoja.close()})),
+  $('hojaC').replaceChildren(el('div',{class:'arriba'},el('h2',{id:'hojaT',tabindex:'-1'},titulo),el('button',{class:'red',type:'button','aria-label':T(pila.length>1?'volver':'cerrar'),html:dib('cierra'),onclick:atras})),
     el('div',{class:'cuerpo'},...cuerpo),document.querySelector('footer').cloneNode(true));
   if(!hoja.open){hoja.showModal();document.body.style.overflow='hidden'}
   hoja.scrollTop=0;$('hojaT').focus({preventScroll:true})}
-hoja.addEventListener('close',()=>{document.body.style.overflow='';$('hojaC').replaceChildren();if(alCerrar){alCerrar();alCerrar=null}pinta()});
+// Escape y el botón «atrás» del móvil, igual. Si se pulsa atrás dos veces sin tocar nada, el navegador cierra sin preguntar: se reabre
+hoja.addEventListener('cancel',e=>{if(pila.length>1&&e.cancelable){e.preventDefault();atras()}});
+hoja.addEventListener('close',()=>{if(pila.length>1){hoja.showModal();return atras()}pila=[];document.body.style.overflow='';$('hojaC').replaceChildren();if(alCerrar){alCerrar();alCerrar=null}pinta()});
 
 function formulario(a,alGuardar){
   const nom=el('input',{type:'text',maxlength:'40',autocomplete:'off'}),dir=el('input',{type:'text',inputmode:'url',autocapitalize:'none',autocorrect:'off',spellcheck:'false',autocomplete:'off',placeholder:T('direccionEj')}),err=el('div',{class:'error',role:'alert'});
@@ -204,12 +213,13 @@ function formulario(a,alGuardar){
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
 function anadir(){
+  paso('anadir',anadir);
   const boton=c=>{const b=el('button',{type:'button',onclick(){
       const i=D.apps.findIndex(a=>deLista(a.url)===c);if(i<0)mete({nombre:enIdioma(c[0]),url:enIdioma(c[1]),color:c[2]});else{D.apps.splice(i,1);guarda()}pon()}});
     const pon=()=>{const nombre=enIdioma(c[0]),si=D.apps.some(a=>deLista(a.url)===c);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre,color:c[2],url:enIdioma(c[1])}),el('span',{},nombre),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
     pon();return el('li',{},b)};
-  abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>hoja.close()))}
-function otra(){abreHoja(T('otra'),formulario(null,o=>{mete(o);hoja.close();aviso(T('guardada',{n:o.nombre}))}))}
+  abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>cierra()))}
+function otra(){paso('otra',otra);abreHoja(T('otra'),formulario(null,o=>{mete(o);cierra();aviso(T('guardada',{n:o.nombre}))}))}
 
 // Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
 // Con «g», cambia el nombre de ese grupo
@@ -221,44 +231,53 @@ function nuevoGrupo(fn,g){
 const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
 const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%COLORES.length});
 function grupos(){
+  paso('grupos',grupos);
   const lista=l=>el('ul',{class:'catalogo'},...l.map(g=>{const n=D.apps.filter(a=>a.grupo===g).length;return fila(cuboGrupo(g),nomGrupo(g),n>0,n?String(n):'',()=>appsDe(g))})),mios=D.grupos,mas=ideas();
   abreHoja(T('grupos'),nuevoGrupo(g=>{asegura(g);guarda();appsDe(g)}),
     ...(mios.length?[el('h2',{},T('gMios')),el('p',{},T('gElige')),lista(mios)]:[]),...(mas.length?[el('h2',{},T('gIdeas')),lista(mas)]:[]))}
 function appsDe(g){
+  paso('apps',()=>appsDe(g));
   const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,a.grupo===g,a.grupo===g?T('gEsta'):a.grupo?nomGrupo(a.grupo):'',()=>{a.grupo=a.grupo===g?'':g;asegura(g);guarda();pon(i)})));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;hoja.close();verFicha()}),
+  pon();abreHoja(nomGrupo(g),el('p',{},T('gApps')),ul,bot('listo','azul',()=>{asegura(g);guarda();filtro='g:'+g;cierra();verFicha()}),
     ...(D.grupos.includes(g)?[bot('gRenombra','',()=>renombra(g)),bot('gQuitar','rojo',()=>quitaGrupo(g)),el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('gQuitarP'))]:[]))}
 // Apps que se quieren en acceso rápido
 function eligeAccesos(){
+  paso('acceso',eligeAccesos);
   const ul=el('ul',{class:'catalogo'}),pon=foco=>{ul.replaceChildren(...ordenadas().map((a,i)=>fila(cubo(a),a.nombre,!!a.fav,'',()=>{cambiaFav(a);pon(i)})));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(T('acceso'),el('p',{},T('accP')),ul,bot('listo','azul',()=>hoja.close()))}
+  pon();abreHoja(T('acceso'),el('p',{},T('accP')),ul,bot('listo','azul',()=>cierra()))}
 function cambiaGrupo(g,otro){D.apps.forEach(a=>{if(a.grupo===g)a.grupo=otro})}
 function renombra(g){
+  paso('renombra',()=>renombra(g));
   abreHoja(T('gRenombra'),nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
 function quitaGrupo(g){
-  const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();hoja.close();
+  const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();cierra();
   aviso(T('gQuitado',{n:nomGrupo(g)}),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
 function grupoPara(a){
+  paso('mover',()=>grupoPara(a));
   const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
   abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),bot('gNinguno','',()=>pon('')),nuevoGrupo(pon))}
 
+function edita(a){paso('editar',()=>edita(a));
+  abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
 function opciones(a){
+  paso('opciones',()=>opciones(a));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
-    bot('editar','',()=>abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();hoja.close();aviso(T('guardada',{n:a.nombre}))}))),
+    bot('editar','',()=>edita(a)),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
-      else navigator.clipboard?.writeText(a.url).then(()=>{hoja.close();aviso(T('copiado'))},()=>{})}):null,
-    bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();hoja.close();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
+      else navigator.clipboard?.writeText(a.url).then(()=>{cierra();aviso(T('copiado'))},()=>{})}):null,
+    bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();cierra();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
     el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')))}
 
 // Características: ver, actualizar o desinstalar la app. Una web no puede abrir los ajustes de otra app (Android solo deja a Chrome abrir
 // lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.
 const APPLE=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 function caracteristicas(a){
+  paso('caract',()=>caracteristicas(a));
   const id=deLista(a.url)?.[3],propia=/^https:\/\/([^/]+\.)?greenleafdgn\.com\//.test(a.url);
   const web='https://play.google.com/store/'+(id?'apps/details?id='+id:'search?c=apps&q='+encodeURIComponent(a.nombre));
   const href=id&&/Android/i.test(navigator.userAgent)?`intent://details?id=${id}#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=${encodeURIComponent(web)};end`:web;
@@ -270,9 +289,10 @@ function caracteristicas(a){
     bot('volver','',()=>opciones(a)))}
 
 function ajustes(){
+  paso('ajustes',ajustes);
   const ins=el('button',{type:'button'});
   // La ventana de instalar va en la página: antes se cierra esta
-  ins.addEventListener('click',()=>hoja.close());INSTALAR.boton(ins);
+  ins.addEventListener('click',()=>cierra());INSTALAR.boton(ins);
   abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('idiomas','',idiomas,'mundo'))}
 // La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
 // La «i»: una leyenda encima de la misma pantalla, sin cambiar a otra. Se quita tocando fuera, otra vez la «i» o con Escape
@@ -291,13 +311,14 @@ addEventListener('resize',cierraLeyenda);
 
 // Al tocar un idioma cambia toda la app, también esta ventana
 function idiomas(foco){
+  paso('idiomas',()=>idiomas());
   abreHoja(T('idiomas'),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('idiomas')},...I18N.idiomas.map(([c,nombre,region],i)=>{const si=c===I18N.idioma;
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);idiomas(true);hoja.scrollTop=y}},
         el('span',{class:'cubo sigla',style:tono(i),'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // Lo que cada persona puede cambiar a su gusto: cada cosa, con sus estilos y sus colores, en un solo sitio (Julio, 29-12-2026)
-function personalizar(){abreHoja(T('personalizar'),bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
+function personalizar(){paso('personalizar',personalizar);abreHoja(T('personalizar'),bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
   COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();personalizar()}):null)}
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
@@ -314,6 +335,7 @@ function sueltos(p,titulo,elige){
 
 // Fondo: los ya hechos, en miniatura, y los colores sueltos; se aplica al tocarlo y no cambia los botones ni el texto
 function estilos(){
+  paso('fondo',estilos);
   const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.limpia();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   const mas=sueltos('fondo','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
@@ -321,6 +343,7 @@ function estilos(){
 
 // Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
 function cristal(){
+  paso('botones',cristal);
   const fondo=COLOR.fondoMini(),gama=COLOR.gama,caja=el('div',{class:'delMaterial'});
   const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`)};
   const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
@@ -338,6 +361,7 @@ function cristal(){
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
+  paso('texto',()=>letras());
   abreHoja(T('co_texto'),el('h2',{},T('letras')),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y}},
       el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),...sueltos('texto','co_deltexto').caja);
@@ -355,12 +379,13 @@ function encuentra(dichos){
     const m=Math.max(...l.map(x=>x[1])),b=l.filter(x=>x[1]===m).map(x=>x[0]);if(b.length===1)return b;if(!varias.length)varias=b}
   return varias}
 function voz(){
+  paso('voz',voz);
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){aviso(T('vozNo'));return}
   const r=new R(),o=el('div',{class:'oye va',html:dib('micro')}),m=el('p',{class:'centro',role:'status'},T('vozOigo')),res=el('div',{class:'cuerpo',style:'margin:0'});
   r.lang=I18N.region;r.maxAlternatives=5;r.interimResults=false;
   let hecho=false;
   const fin=(texto,apps=[])=>{hecho=true;o.classList.remove('va');m.textContent=texto;
-    res.replaceChildren(...apps.map(a=>{const e=enlace(a,cubo(a),`${T('abrir')} ${a.nombre}`);e.className='bot azul';e.addEventListener('click',()=>setTimeout(()=>hoja.close(),300));return e}),bot('vozOtra','',voz,'micro'))};
+    res.replaceChildren(...apps.map(a=>{const e=enlace(a,cubo(a),`${T('abrir')} ${a.nombre}`);e.className='bot azul';e.addEventListener('click',()=>setTimeout(()=>cierra(),300));return e}),bot('vozOtra','',voz,'micro'))};
   r.onresult=e=>{const d=[...e.results[0]].map(x=>x.transcript),a=encuentra(d);fin(a.length?T(a.length>1?'vozVarias':'vozUna'):T('vozFalta',{n:d[0]}),a)};
   r.onerror=e=>{if(!hecho&&e.error!=='aborted')fin(T(/not-allowed|service/.test(e.error)?'vozPermiso':'vozNada'))};
   r.onend=()=>{if(!hecho&&hoja.open)fin(T('vozNada'))};
