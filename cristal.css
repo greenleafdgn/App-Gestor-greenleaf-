@@ -227,3 +227,5 @@ h1{font-size:44px;line-height:1.02}
 @media(max-width:375px){.cab{--cubo:96px}}
 @media(max-width:350px){.cab{--cubo:86px;--mueve:88px}}
 @media(max-width:335px){.cab{--cubo:72px;--mueve:84px}}
+/* La versión, más a la derecha y algo más grande (Julio, 30-12-2026) */
+.vtag{position:relative;left:40px;top:6px;font-size:26px;margin-top:-13px}
