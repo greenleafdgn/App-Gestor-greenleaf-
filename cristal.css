@@ -211,3 +211,12 @@ main{gap:0;margin-top:0}
 #lista.cuadros .lis,:is(.macizo,.material) #lista.cuadros .lis{right:0;top:0;box-sizing:border-box;place-items:start end;padding:11.5cqw 10cqw 0 0}
 #lista.cuadros .lis:last-child,:is(.macizo,.material) #lista.cuadros .lis:last-child{right:auto;left:0;place-items:start;padding:11.5cqw 0 0 8.5cqw}
 #lista.cuadros .lis svg{width:16cqw;height:16cqw}
+/* El título y el lema, dentro del borde del encabezado, sin pisarlo (Julio, 30-12-2026) */
+.cab{padding:21px 18px 19px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}
+h1{font-size:44px;line-height:1.02}
+.vtag{font-size:21px;margin-top:-8px}
+.cab p{font-size:21.5px;line-height:1;margin:0 0 0 2px;padding-bottom:4px;margin-bottom:-2px}
+@media(max-width:400px){.cab{background-position:calc(50% + 92px) 34px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-position:calc(50% + 92px) 38px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-position:calc(50% + 88px) 44px,0 0,50% 50%}}
+@media(max-width:335px){h1{font-size:41px}.cab p{font-size:20px}.cab{background-position:calc(50% + 84px) calc(100% - 22px),0 0,50% 50%}}
