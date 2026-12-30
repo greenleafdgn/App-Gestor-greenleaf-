@@ -31,7 +31,9 @@ const GAMA={macizo:['cr_macizo',null,[['azul','#2f62b0'],['granate','#8c1d52'],[
   color:['ma_color',{m:3,c:['#a9d0f8','#6aa9f2'],a:['#2a5fd0','#1c3fa0','#5a92ff'],v:'linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(rgba(106,169,242,.78),rgba(106,169,242,.78))',difu:'blur(1.5px) saturate(1.2)'},[['azul','#5d9cec'],['rosa','#ec82aa'],['ambar','#f0b43e'],['verde','#5cc48a'],['morado','#a586ea'],['rojo','#cc3a34']]],
   esmerilado:['ma_esmerilado',{m:3,c:['#f4f7fb','#cfd8e4'],a:['#3a3996','#2d2c86','#5a55e0'],v:'linear-gradient(160deg,rgba(255,255,255,.72),rgba(244,248,255,.5) 50%,rgba(255,255,255,.62))',difu:'blur(8px) saturate(1.1)'},[['azul','#6fa8ee'],['rosa','#f08fb2'],['ambar','#f2b950'],['verde','#66c894'],['morado','#a98cf0'],['gris','#4c525c']]],
   goma:['ma_goma',{m:1,c:['#4b5058','#3a3e45'],a:['#b23a1c','#97300f','#ff7a4d']},[['negro','#24262a'],['rojo','#b53420'],['azul','#2c5590'],['verde','#3c7a48'],['amarillo','#e8b830'],['rosa','#e58aa8']]],
-  marmol:['ma_marmol',{m:1,c:['#f6f6f5','#d3d5d9'],a:['#2b3038','#15181d','#6b7482'],velo:['rgba(255,255,255,.22)','rgba(21,24,29,.5)']},[['negro','#23272e'],['verde','#2c5a48'],['rosa','#e8b8b4'],['azul','#5c7ea4'],['crema','#ead9b8'],['granate','#7c2c40']]]};
+  marmol:['ma_marmol',{m:1,c:['#f6f6f5','#d3d5d9'],a:['#2b3038','#15181d','#6b7482'],velo:['rgba(255,255,255,.22)','rgba(21,24,29,.5)']},[['negro','#23272e'],['verde','#2c5a48'],['rosa','#e8b8b4'],['azul','#5c7ea4'],['crema','#ead9b8'],['granate','#7c2c40']]],
+  // La costura se repite en vez de estirarse (rep)
+  cuero:['ma_cuero',{m:1,rep:'round',c:['#93522a','#7d4421'],a:['#3a2217','#2a170e','#8a5a3c']},[['negro','#26211f'],['crema','#e6d3b3'],['granate','#74233a'],['azul','#2c4a70'],['verde','#435a3c'],['rosa','#dba6a0']]]};
 // Un material con el color elegido para él (o el natural): el color se ajusta para que se lea, y el botón principal lleva el mismo, muy oscuro o casi marfil
 function estilo(k,c){
   const g=GAMA[k][1];if(!c)return g;
@@ -47,7 +49,7 @@ function tenido(k,c){
   const t=luz(g.c[1])<.2&&!g.propio||g.propio&&g.ta===ESCRITO?BLANCO:ESCRITO;
   // El canto (aro) y la luz de los redondos salen de la pieza de su material
   const r=k==='color'?'macizo':k,rel=c=>k==='marmol'&&luz(c)<.2?'relieve2':'relieve',n='linear-gradient(transparent,transparent)',u=x=>`url(${r==='macizo'?'cristal/pieza-'+x:`materiales/${k}-${x}`}.webp)`,te=(x,c)=>g.m===1&&g.propio?`${u(rel(c))} 50% 50%/420px,linear-gradient(${c},${c})`:g.m===1?`${g.velo?`linear-gradient(${g.velo[+(x==='oscura')]},${g.velo[+(x==='oscura')]}),`:''}${u(x)} 50% 50%/420px,linear-gradient(${c},${c})`:`linear-gradient(${mezcla(c,BLANCO,.1)},${c})`;
-  const o={vidrio:g.v||te('clara',g.c[g.propio?1:0]),envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:u('panel'),aro1:u('panel'),aro2:u('panel'),gota:n,gota1:n,gota2:n,luz:u('gota'),tapa:'initial',difu:g.difu||'none'};
+  const o={vidrio:g.v||te('clara',g.c[g.propio?1:0]),envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:u('panel'),aro1:u('panel'),aro2:u('panel'),gota:n,gota1:n,gota2:n,luz:u('gota'),tapa:'initial',rep:GAMA[k][1]?.rep||'stretch',difu:g.difu||'none'};
   if(g.m<3){o.tapa=te('oscura',g.a[0]);o.voz=o.tapa;o.envoz=g.ta||BLANCO;let b=t===BLANCO?.8:.42;if(g.propio)for(b=.42;b<.9&&contraste('#a5660c',mezcla(g.c[1],BLANCO,b))<3.1;)b+=.04;o.cab=`linear-gradient(rgba(255,255,255,${b}),rgba(255,255,255,${b})),`+(g.m===1?`${u(g.propio?rel(g.c[1]):'clara')} 0 0/420px`+(g.propio?`,linear-gradient(${g.c[1]},${g.c[1]})`:'')+``:`linear-gradient(${g.c[0]},${g.c[0]})`)}
   return o}
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas

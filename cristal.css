@@ -31,7 +31,7 @@
 .macizo :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(30,24,30,.4),0 .16em .2em -.04em rgba(30,24,30,.42),0 .1em .14em rgba(255,255,255,.4)}
 
 /* ---- Casillas y cápsulas ---- */
-:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) stretch;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
+:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
 #lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
 .tira>*{--r:calc(var(--l)*.25)}
 /* El fondo, difuminado a través. Los bordes difusos de las filas lo impedirían: solo se ponen cuando hace falta deslizar */
@@ -72,10 +72,10 @@ body .insB.gr{--r:35px}
 .bot.rojo{--tapa:initial;--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
 .vacio .bot{color:var(--envacio,var(--tinta))}
 
-.mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px stretch;border-radius:12px;background:rgba(255,255,255,.08) border-box}
+.mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px var(--rep,stretch);border-radius:12px;background:rgba(255,255,255,.08) border-box}
 /* La gama de «Botones»: cada muestra, con su botón y el principal sobre el fondo elegido, sea cual sea el que está puesto. Los teñidos llevan sus valores en línea (colores.js) */
 .gama .mini{aspect-ratio:1/1.08;grid-template-columns:100%;font-size:19px}
-.gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px stretch;font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
+.gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px var(--rep,stretch);font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
 .gama .mini>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
 .gama .az{border-image-source:var(--aro2);color:var(--enazul);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box)}
 .gama .macizo{--tapa:initial;--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
@@ -122,7 +122,7 @@ body .insB.gr{--r:35px}
 .l-colores img{position:absolute;inset:4%;z-index:0;width:92%;height:92%;border-radius:50%;object-fit:cover}
 .l-web img{border-radius:22%}
 /* Menú de ordenar: el panel oscuro, también de cristal */
-#menuOrden{--r:24px;padding:12px 0;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro2) 200/var(--r) stretch;overflow:hidden;background:linear-gradient(155deg,rgba(30,42,62,.8),rgba(18,26,40,.86)) border-box;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#menuOrden{--r:24px;padding:12px 0;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro2) 200/var(--r) var(--rep,stretch);overflow:hidden;background:linear-gradient(155deg,rgba(30,42,62,.8),rgba(18,26,40,.86)) border-box;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #menuOrden button{padding-inline:24px}
 #menuOrden button[aria-checked=true]{background:linear-gradient(rgba(110,150,215,.42),rgba(80,115,180,.42))}
 .otro{background:var(--gota2) 0 0/100% 100%,conic-gradient(#d9322d,#e59a18,#04705c,#27c0a4,#2f2f92,#6a3fa8,#d9322d)}
