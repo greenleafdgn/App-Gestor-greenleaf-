@@ -190,8 +190,10 @@ function paso(id,f){const i=pila.findIndex(p=>p.id===id);
 function cierra(){pila=[];hoja.close()}
 function atras(){if(pila.length<2)return cierra();pila.pop();const p=pila.at(-1);p.f();hoja.scrollTop=p.y||0}
 function abreHoja(titulo,...cuerpo){
+  // En Ajustes y todas sus pantallas, el pie no se mueve
+  const pie=document.querySelector('footer').cloneNode(true),f=cuerpo.find(c=>c?.classList?.contains('fijo'))||(pila[0]?.id==='ajustes'?fijo():null);
   $('hojaC').replaceChildren(el('div',{class:'arriba'},el('h2',{id:'hojaT',tabindex:'-1'},titulo),el('button',{class:'red',type:'button','aria-label':T(pila.length>1?'volver':'cerrar'),html:dib('cierra'),onclick:atras})),
-    el('div',{class:'cuerpo'},...cuerpo),document.querySelector('footer').cloneNode(true));
+    el('div',{class:'cuerpo'},...cuerpo.filter(c=>c!==f)),f||pie);f?.append(pie);
   if(!hoja.open){hoja.showModal();document.body.style.overflow='hidden'}
   hoja.scrollTop=0;$('hojaT').focus({preventScroll:true})}
 // Escape y el botón «atrás» del móvil, igual. Si se pulsa atrás dos veces sin tocar nada, el navegador cierra sin preguntar: se reabre
@@ -319,6 +321,12 @@ function idiomas(foco){
         el('span',{class:'cubo sigla',style:tono(i),'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
+// El pie de las pantallas de Ajustes (los colores, su nota y la firma con las redes): se queda fijo abajo y lo de encima se desliza por detrás (Julio, 30-12-2026).
+// Criterio para todas: lo que vaya debajo de la lista de opciones va dentro de fijo(). La altura (--alto) la usa estilo.css para taparlo con el mismo fondo
+const nota=()=>el('p',{class:'pista'},T('co_nota'));
+const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t} of l)if(t.isConnected)hoja.style.setProperty('--alto',t.offsetHeight+'px')});
+function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
+
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
 // Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
 function sueltos(p,titulo,elige){
@@ -329,7 +337,7 @@ function sueltos(p,titulo,elige){
     return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c},letra))});
   const limpia=()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.remove('va');cubo.style.background=''};
   otro.addEventListener('input',()=>{limpia();otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value);elige?.()});
-  return {limpia,caja:[el('fieldset',{class:'sueltos'},el('legend',{},T(titulo)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))),el('p',{style:'font-size:18px'},T('co_nota'))]}}
+  return {limpia,caja:fijo(el('fieldset',{class:'sueltos'},el('legend',{},T(titulo)),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))),nota())}}
 
 // Fondo: los ya hechos, en miniatura, y los colores sueltos; se aplica al tocarlo y no cambia los botones ni el texto
 function estilos(){
@@ -337,7 +345,7 @@ function estilos(){
   const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.limpia();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('i'),...[0,5,2].map(k=>el('span',{class:'cubo',style:tono(k)})),el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   const mas=sueltos('fondo','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
-  abreHoja(T('co_fondo'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),...mas.caja)}
+  abreHoja(T('co_fondo'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),mas.caja)}
 
 // Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
 function cristal(){
@@ -355,14 +363,14 @@ function cristal(){
     otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');cubo.style.background=fondoDe(otro.value);pon(otro.value)});
     caja.replaceChildren(el('fieldset',{class:'sueltos'},el('legend',{},T(gama[i].n)+': '+T('ma_elige')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))))}
   colores();
-  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),caja,el('p',{style:'font-size:18px'},T('co_nota')))}
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),fijo(caja,nota()))}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
   paso('texto',()=>letras());
   abreHoja(T('co_texto'),el('h2',{},T('letras')),el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y}},
-      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),...sueltos('texto','co_deltexto').caja);
+      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),sueltos('texto','co_deltexto').caja);
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----

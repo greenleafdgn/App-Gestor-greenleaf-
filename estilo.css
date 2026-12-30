@@ -164,6 +164,20 @@ main{padding-bottom:0}
 
 /* Pantallas que se abren encima: añadir, opciones, ajustes y voz */
 dialog{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:inherit;background:var(--fondo);overscroll-behavior:contain}
+/* El pie fijo de las pantallas de Ajustes, fijo() en app.js: mismo truco que .abajo */
+dialog:has(.fijo){overflow-x:hidden;scroll-padding-bottom:calc(var(--alto,200px) + 24px)}
+.col:has(>.fijo){padding-bottom:0}
+.fijo{position:sticky;bottom:0;z-index:5;margin-top:auto;padding-top:8px}
+.fijo .cuerpo{margin-top:0;gap:10px}
+.fijo footer{padding-top:8px;padding-bottom:env(safe-area-inset-bottom)}
+.fijo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);bottom:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;background:var(--fondo);
+  -webkit-mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px));mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px))}
+.fijo .sueltos{margin-top:0}
+.fijo .pista{font-size:16px;line-height:1.25}
+/* Ocho colores caben en una fila, algo más pequeños */
+.fijo .colores:has(label:nth-child(8):last-child){grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+.fijo .colores:has(label:nth-child(8):last-child) .cubo{width:clamp(32px,10vw,46px);height:clamp(32px,10vw,46px);font-size:22px}
+@media(max-height:560px){.fijo{position:static}.fijo::before{display:none}}
 .arriba{display:flex;align-items:center;gap:12px}
 .cuerpo .nota{padding:16px 18px;border-radius:18px;border:1px solid var(--borde);background:var(--papel);color:var(--tinta);font-size:19px;font-weight:500;text-align:justify;hyphens:auto}
 .arriba h2{flex:1;font-size:27px;outline:0;overflow-wrap:anywhere}
