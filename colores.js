@@ -37,7 +37,11 @@ const GAMA={macizo:['cr_macizo',null,[['azul','#2f62b0'],['granate','#8c1d52'],[
   goma:['ma_goma',{m:1,c:['#4b5058','#3a3e45'],a:['#b23a1c','#97300f','#ff7a4d']},[['negro','#24262a'],['rojo','#b53420'],['azul','#2c5590'],['verde','#3c7a48'],['amarillo','#e8b830'],['rosa','#e58aa8']]],
   marmol:['ma_marmol',{m:1,c:['#f6f6f5','#d3d5d9'],a:['#2b3038','#15181d','#6b7482'],velo:['rgba(255,255,255,.22)','rgba(21,24,29,.5)']},[['negro','#23272e'],['verde','#2c5a48'],['rosa','#e8b8b4'],['azul','#5c7ea4'],['crema','#ead9b8'],['granate','#7c2c40']]],
   // La costura se repite en vez de estirarse (rep)
-  cuero:['ma_cuero',{m:1,rep:'round',c:['#93522a','#7d4421'],a:['#3a2217','#2a170e','#8a5a3c']},[['negro','#26211f'],['crema','#e6d3b3'],['granate','#74233a'],['azul','#2c4a70'],['verde','#435a3c'],['rosa','#dba6a0']]]};
+  cuero:['ma_cuero',{m:1,rep:'round',c:['#93522a','#7d4421'],a:['#3a2217','#2a170e','#8a5a3c']},[['negro','#26211f'],['crema','#e6d3b3'],['granate','#74233a'],['azul','#2c4a70'],['verde','#435a3c'],['rosa','#dba6a0']]],
+  // Tres más (Julio, 30-12-2026, 21:47)
+  ceramica:['ma_ceramica',{m:1,c:['#a5cbb9','#8dbba6'],a:['#1f4186','#173268','#7fa3e6'],velo:['rgba(214,234,225,.3)','rgba(31,65,134,.45)']},[]],
+  vaquera:['ma_vaquera',{m:1,rep:'round',c:['#456d9c','#3a5f8b'],a:['#22304c','#182338','#6f86ad'],velo:['rgba(52,86,128,.4)','rgba(28,40,64,.25)']},[]],
+  corcho:['ma_corcho',{m:1,c:['#cd9f68','#b98a54'],a:['#5c3b24','#432917','#a57a52'],velo:['rgba(222,184,134,.28)','rgba(80,50,30,.3)']},[]]};
 // Un material con el color elegido para él (o el natural): el color se ajusta para que se lea, y el botón principal lleva el mismo, muy oscuro o casi marfil
 function estilo(k,c){
   const g=GAMA[k][1];if(!c)return g;
