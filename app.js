@@ -340,7 +340,8 @@ function porFilas(lista,ideal){
     if(sobra){const i=ideal(nombre),n=Math.max(1,Math.floor((alto+hueco)/(i+hueco)+.35));lista.style.gridAutoRows=(alto+hueco)/n-hueco+'px'}
     lista.classList.toggle('justa',sobra);lista.scrollTop=y};
   if(window.ResizeObserver)new ResizeObserver(mide).observe(lista);document.fonts?.ready.then(mide);
-  lista.aLaVista=()=>{mide();const m=lista.querySelector('[aria-checked=true]');if(m&&lista.classList.contains('justa'))lista.scrollTop=(m.closest('li')||m).offsetTop-lista.offsetTop-8};
+  // Se abre siempre por el principio, aunque lo elegido esté más abajo (Julio, 30-12-2026)
+  lista.mide=mide;
   return lista}
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. En Fondo, Botones y Texto, mismo título y mismos círculos (Julio, 30-12-2026). Se ven al momento; colores.js los guarda y cuida que se lea bien.
@@ -366,7 +367,7 @@ function estilos(){
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   const mas=sueltos('fondo',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
   const lista=porFilas(el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),n=>todos[0].offsetWidth*1.25+8+n);
-  abreHoja(T('co_fondo'),lista,mas.caja);lista.aLaVista()}
+  abreHoja(T('co_fondo'),lista,mas.caja);lista.mide()}
 
 // Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
 function cristal(){
@@ -376,7 +377,7 @@ function cristal(){
   const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
   const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){if(k===COLOR.cristal){COLOR.ponTono('');viste(minis[i],k)}COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));mas.pinta()}},minis[i],el('span',{},T(n))));
   const mas=sueltos('botones',()=>{const i=gama.findIndex(g=>g.k===COLOR.cristal);viste(minis[i],gama[i].k)}),pie=mas.caja,lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),n=>todos[0].offsetWidth*1.08+8+n);
-  abreHoja(T('cristal'),lista,pie);lista.aLaVista()}
+  abreHoja(T('cristal'),lista,pie);lista.mide()}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
@@ -384,7 +385,7 @@ function letras(foco){
   const pie=sueltos('texto').caja,lista=porFilas(el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop,z=lista.scrollTop;if(si)COLOR.pon('texto',COLOR.lista.texto[0][1]);COLOR.ponLetra(k);letras(true);hoja.scrollTop=y;document.querySelector('.desliza').scrollTop=z}},
       el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),()=>70);
-  abreHoja(T('co_texto'),lista,pie);lista.aLaVista();
+  abreHoja(T('co_texto'),lista,pie);lista.mide();
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
 // ---- VOZ: misma forma de buscar que la app Android (quita «abre», «por favor»...) ----
