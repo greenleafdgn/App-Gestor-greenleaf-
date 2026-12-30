@@ -295,14 +295,17 @@ function edita(a){paso('editar',()=>edita(a));
 function opciones(a){
   paso('opciones',()=>opciones(a));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
+  // «Quitar de Gestal», fijo abajo y en el mismo sitio que «Añadir apps» en la pantalla principal (Julio, 30-12-2026); su nota va encima
+  const quita=fijo(el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')),
+    bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();cierra();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}));
+  quita.classList.add('como-anadir');
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>edita(a)),
     el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{cierra();aviso(T('copiado'))},()=>{})}):null,
-    bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();cierra();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}),
-    el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')))}
+    quita)}
 
 // Características: ver, actualizar o desinstalar la app. Una web no puede abrir los ajustes de otra app (Android solo deja a Chrome abrir
 // lo marcado como BROWSABLE, y esa pantalla no lo está): se abre su ficha de Google Play, que lleva «Desinstalar», y se dan los pasos de Ajustes.
