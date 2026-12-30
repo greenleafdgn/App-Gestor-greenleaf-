@@ -319,12 +319,12 @@ function estilos(){
   const mas=sueltos('fondo','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
   abreHoja(T('co_fondo'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),...mas.caja)}
 
-// Gama de botones: primero los de render 3D, luego los teñidos y los de figuras, sobre el fondo que tenga cada uno; se aplica al tocarlo
+// Gama de botones: los de render 3D, sobre el fondo que tenga cada uno; se aplica al tocarlo
 function cristal(){
   const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);mas.limpia();todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
     el('span',{class:'mini '+(css?'tenida':k)+(fondo.oscuro?' noche':''),style:`background:${fondo.css};${css}`,'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')})),el('span',{},T(n))));
   const mas=sueltos('botones','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
-  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos.filter((b,i)=>COLOR.gama[i].render),el('h2',{},T('ma_mas')),...todos.filter((b,i)=>!COLOR.gama[i].figura&&!COLOR.gama[i].render),el('h2',{},T('fi_titulo')),...todos.filter((b,i)=>COLOR.gama[i].figura)),...mas.caja)}
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),...mas.caja)}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){

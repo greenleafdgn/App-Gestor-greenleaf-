@@ -1,12 +1,11 @@
-/* Botones, casillas y encabezado de cristal algo opaco, como en la foto que dio Julio (29-12-2026). Va después de estilo.css y solo cambia el acabado.
-   Los dibujos están en cristal/: en los botones redondos, «fondo-…» va detrás de lo que llevan y «luz» pasa por encima; «panel» es para casillas y
-   cápsulas (nueve trozos: las esquinas miden --r y el resto se estira). Los «-color» son para los macizos.
-   El fondo se ve difuminado (--difu) y con una bruma: --vidrio; --humo, en los fondos oscuros, donde se escribe en blanco; --niebla y --leche, la del
-   encabezado en fondos claros y oscuros. --maciza, lo que tapan los macizos.
-   Con colores.js: --vidrio y --envidrio, el cristal y lo escrito en él (transparente de serie; macizo si se elige color de botones);
-   --aro y --gota, qué dibujo llevan; --voz y --envoz, el micrófono; --estrella, la favorita (el dorado del cubo), y --filo, su borde */
+/* Botones, casillas y encabezado de render 3D (Julio, 30-12-2026). Va después de estilo.css y solo cambia el acabado.
+   Los dibujos salen de Blender: cristal/pieza-… (el de serie) y materiales/ (los demás estilos). «panel» es el canto de casillas y cápsulas (nueve trozos:
+   las esquinas miden --r y el resto se estira) y «gota», la luz que pasa por encima de los redondos; «clara» y «oscura», la textura de todos y la del botón principal.
+   Con colores.js: --vidrio y --envidrio, el material y lo escrito en él; --tapa, el del botón principal y los elegidos; --aro y --luz, qué dibujo llevan;
+   --difu, lo que se difumina el fondo detrás; --humo, --niebla y --leche, la bruma en fondos oscuros y la del encabezado; --maciza, lo que tapan los macizos;
+   --voz y --envoz, el micrófono; --estrella, la favorita (el dorado del cubo), y --filo, su borde */
 :root{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;
-  --aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg);--gota1:url(cristal/fondo-claro.svg);--gota2:url(cristal/fondo-color.svg);--aro:var(--aro1);--gota:var(--gota1);
+  --aro1:url(cristal/pieza-panel.webp);--aro2:var(--aro1);--gota1:linear-gradient(transparent,transparent);--gota2:var(--gota1);--aro:var(--aro1);--gota:var(--gota1);
   --vidrio0:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25));--difu:blur(3px) saturate(1.15);--maciza:92%;
   --vidrio:var(--vidrio0);
   --humo:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12));
@@ -22,10 +21,6 @@
   --v5:#d9322d;--b5:#ff8a5c;--t5:#0b0b0d;--g5:var(--gota2);
   --v6:rgba(255,255,255,.12);--b6:rgba(255,255,255,.7);--t6:var(--envidrio);--g6:var(--gota1);
   --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1)}
-
-/* Ajustes > Personalizar > Botones > «Transparente» (Julio, 29-12-2026): se ve el fondo nítido. La clase la pone colores.js */
-:root.transparente{--difu:none;--maciza:100%;--vidrio0:none;--humo:none;--niebla:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06));
-  --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16)}
 
 /* Ajustes > Personalizar > Botones > «Cristal 3D», el de serie (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
    pieza-panel.webp, para casillas y cápsulas; pieza-gota.webp, encima de los redondos. La clase la pone colores.js */
@@ -54,7 +49,6 @@
 body .insB.gr{--r:35px}
 /* En la fila que se desliza, la sombra no pasa de su hueco: si no, se ve cortada */
 .ficha{--r:26px;--hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 2px 4px rgba(50,42,28,.16)}
-.transparente .ficha{--hondo:inset 0 0 12px rgba(70,62,48,.15),0 2px 4px rgba(50,42,28,.16)}
 .catalogo button{--r:28px;padding-left:12px}
 .cab{--r:32px;background:url(cubos.png) calc(50% + 101px) 50px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
 @media(max-width:400px){.cab{background-size:auto 122px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
@@ -82,17 +76,11 @@ body .insB.gr{--r:35px}
 /* La gama de «Botones»: cada muestra, con su botón y el principal sobre el fondo elegido, sea cual sea el que está puesto. Los teñidos llevan sus valores en línea (colores.js) */
 .gama .mini{aspect-ratio:1/1.08;grid-template-columns:100%;font-size:19px}
 .gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px stretch;font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
-.gama :not(.transparente)>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
+.gama .mini>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
 .gama .az{border-image-source:var(--aro2);color:var(--enazul);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box)}
-.gama :is(.opaco,.transparente){--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:var(--aro1)}
-.gama :is(.opaco,.transparente).noche{--envidrio:#fff}
-.gama .opaco{--vidrio:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25))}
-.gama .opaco.noche{--vidrio:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12))}
-.gama .transparente{--vidrio:none}
 .gama .macizo{--tapa:initial;--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
 .gama .macizo.noche{--envidrio:#fff}
-.gama h2{grid-column:1/-1;margin:10px 0 0}
-/* Con figuras, cada casilla enseña un trozo distinto del dibujo (en %, a los demás estilos no les afecta) */
+/* Con textura (madera, mármol…), cada casilla enseña un trozo distinto */
 :is(#lista li,.tira>*):nth-child(5n+1){background-position:8% 22%}
 :is(#lista li,.tira>*):nth-child(5n+2){background-position:78% 5%}
 :is(#lista li,.tira>*):nth-child(5n+3){background-position:35% 88%}
@@ -103,7 +91,7 @@ body .insB.gr{--r:35px}
 .red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 1px 2px rgba(24,18,36,.4),0 5px 8px -1px rgba(24,18,36,.28)}
 .red svg{stroke-width:2.7}
 /* La luz pasa por encima de lo que lleva el botón */
-:is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:var(--luz,url(cristal/luz.svg)) 0 0/100% 100%}
+:is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%}
 :is(.red,.redes>*,.oye){position:relative}
 .redes svg{stroke-width:2.3}
 /* Cada red con sus colores: Instagram, YouTube y TikTok */
@@ -208,7 +196,6 @@ main{gap:0;margin-top:0}
 /* Con «Cristal 3D», los tres puntos no pisan el canto */
 :is(.macizo,.material) #lista.cuadros .lis:last-child{left:5px}
 :is(.macizo,.material) .orden .red::after{background-position:center;background-size:40px 40px;background-repeat:no-repeat}
-.gama .mini:not(.macizo){--tapa:initial;--aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg)}
 /* Estilos de render 3D con otros materiales (Julio, 30-12-2026): metal, madera, plástico, goma, mármol y cristal de color y opaco. Sus valores los pone colores.js */
 :root.material{--maciza:88%;--hondo:0 1px 1px rgba(20,16,14,.4),0 6px 8px -3px rgba(20,16,14,.5)}
 .material .ficha{--hondo:0 1px 1px rgba(20,16,14,.4),0 4px 5px -2px rgba(20,16,14,.42)}
