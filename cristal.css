@@ -138,14 +138,10 @@ body .insB.gr{--r:35px}
 @media(max-width:340px){.tira>*{padding:calc(var(--l)*.09) 1px 1px;font-size:13px;line-height:1}}
 /* De los filtros al título «Acceso rápido», lo mismo que del buscador a los filtros (las letras dejan aire encima) */
 #acceso{margin-top:-4px}
-/* «Mis apps», de cuatro en fila (a prueba); en los móviles muy estrechos, tres */
-@media(min-width:341px){
-  #lista.cuadros{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  #lista.cuadros li,#lista.cuadros a{--r:22px}
-  #lista.cuadros a{padding-inline:3cqw;font-size:clamp(13px,15.5cqw,17px);line-height:1.05}
-  #lista.cuadros .lis{height:38px}
-  #lista.cuadros .lis svg{width:19px;height:19px}
-}
+/* «Mis apps», de tres en fila (Julio, 30-12-2026, a prueba; la de cuatro está en el commit 736cbc1). Cuadradas o, para que quepa otra fila, algo más bajas:
+   --celda es el alto entre el ancho y lo calcula app.js */
+#lista.cuadros li{aspect-ratio:1/var(--celda,1)}
+#lista.cuadros a{padding-top:calc(13cqw - (1 - var(--celda,1))*40cqw)}
 /* «Mis apps» cuando no caben todas las filas: se deslizan dentro, siempre por filas enteras */
 #lista.tope{overflow-y:auto;overscroll-behavior-y:contain;align-content:start;grid-auto-rows:max-content;padding:4px 4px 6px;margin:-4px -4px -6px;scroll-snap-type:y mandatory;scroll-padding-top:4px;scrollbar-width:none}
 #lista.tope::-webkit-scrollbar{display:none}
@@ -162,8 +158,7 @@ h1{font-size:50px;line-height:1.05}
 @media(max-width:375px){.cab{background-size:auto 96px,auto,420px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}}
 @media(max-width:350px){.cab{background-size:auto 86px,auto,420px;background-position:calc(50% + 92px) 36px,0 0,50% 50%}}
 @media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto,420px;background-position:calc(50% + 90px) calc(100% - 16px),0 0,50% 50%}}
-/* Para que quepa una fila más: casillas de «Mis apps» algo más bajas y el pie más recogido */
-@media(min-width:341px){#lista.cuadros li{aspect-ratio:1/.91}#lista.cuadros a{padding-top:9cqw}}
+/* El pie, más recogido */
 .abajo footer .credit{padding-bottom:9px}
 @media(min-width:381px) and (max-width:405px){#buscar{font-size:18px;padding-inline:14px 10px}}
 /* La misma distancia entre los grupos (--sep, la calcula app.js) */
