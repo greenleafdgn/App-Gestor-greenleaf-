@@ -1,8 +1,8 @@
 // GESTAL: panel de apps y páginas de cada persona. Todo se guarda en su dispositivo (localStorage).
 (function(){
 const $=id=>document.getElementById(id),T=I18N.t;
-const COLORES=['#1c4f9c','#8a1050','#c98210','#2f7d4f','#6a3fa8','#b5402a','#1f7a86','#4a5663'];
-// Color de una app: el de aquí y, con los botones de cristal, el suyo de cristal.css (--v0 a --v7, con su luz, su letra y su dibujo)
+const COLORES=['#1c4f9c','#8a1050','#c98210','#2f7d4f','#6a3fa8','#b5402a','#1f7a86','#4a5663','#c02f7c'];
+// Color de una app: el de aquí y, con los botones de cristal, el suyo de cristal.css (--v0 a --v8, con su luz, su letra y su dibujo)
 const tono=i=>{i=COLORES[i]?i:0;return `--c:${COLORES[i]};`+['v','b','t','g'].map(x=>`--${x}:var(--${x}${i})`).join(';')};
 const PATRON={
   mas:'<path d="M12 5v14M5 12h14"/>', bien:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', cierra:'<path d="M6 6l12 12M18 6 6 18"/>',
@@ -260,7 +260,7 @@ function nuevoGrupo(fn,g){
       const t=i.value.replace(/^[#\s]+/,'').trim(),n=g&&t&&normal(t)===normal(suyo)?(t===suyo?g:t):grupoDe(t);if(n)fn(n);else i.focus()}},
     g?null:el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot azul',type:'submit'},T(g?'guardar':'gCrear')))}
 const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
-const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%COLORES.length});
+const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%8});
 function grupos(){
   paso('grupos',grupos);
   const lista=l=>el('ul',{class:'catalogo'},...l.map(g=>{const n=D.apps.filter(a=>a.grupo===g).length;return fila(cuboGrupo(g),nomGrupo(g),n>0,n?String(n):'',()=>appsDe(g))})),mios=D.grupos,mas=ideas();

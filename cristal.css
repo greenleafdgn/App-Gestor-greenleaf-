@@ -12,7 +12,7 @@
   --niebla:var(--vidrio0);
   --leche:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.76) 50%,rgba(255,255,255,.82));--envidrio:var(--sobre);--voz:linear-gradient(#ecc9a2,#e6c096);--envoz:#0b0b0d;--estrella:#c4841f;--filo:#fff0cc;
   --hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 4px 9px rgba(50,42,28,.2);
-  /* Los ocho colores de las apps, los de la foto. v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
+  /* Los colores de las apps: los ocho de la foto y el rosa (Julio, 30-12-2026). v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
   --v0:#2f2f92;--b0:#1fa2ff;--t0:#fbeed3;--g0:var(--gota2);
   --v1:radial-gradient(circle at 92% 22%,#e8503a 14%,transparent 56%),radial-gradient(circle at 10% 88%,#27c0a4 12%,transparent 54%),linear-gradient(#4668d0,#4668d0);--b1:#35d6ee;--t1:#0b0b0d;--g1:var(--gota2);
   --v2:#e59a18;--b2:#ffe135;--t2:#0b0b0d;--g2:var(--gota2);
@@ -20,7 +20,8 @@
   --v4:#17163a;--b4:#3a3fe0;--t4:#ffe08a;--g4:var(--gota2);
   --v5:#d9322d;--b5:#ff8a5c;--t5:#0b0b0d;--g5:var(--gota2);
   --v6:rgba(255,255,255,.12);--b6:rgba(255,255,255,.7);--t6:var(--envidrio);--g6:var(--gota1);
-  --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1)}
+  --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1);
+  --v8:#d43a8c;--b8:#ff9ccb;--t8:#0b0b0d;--g8:var(--gota2)}
 
 /* Ajustes > Personalizar > Botones > «Cristal 3D», el de serie (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
    pieza-panel.webp, para casillas y cápsulas; pieza-gota.webp, encima de los redondos. La clase la pone colores.js */

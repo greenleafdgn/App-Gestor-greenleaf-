@@ -208,7 +208,9 @@ dialog:has(.fijo){overflow-x:hidden;scroll-padding-bottom:calc(var(--alto,200px)
 fieldset{margin:0;padding:0;border:0}
 legend{padding:0;font-weight:700}
 .colores{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:10px;justify-items:center}
-.colores:has([value=logo]){grid-template-columns:repeat(5,1fr);gap:12px 6px}
+/* Color de una app: con su logo son diez, en dos filas de cinco; sin logo, nueve, en tres de tres. Sin huecos (Julio, 30-12-2026) */
+form .colores{grid-template-columns:repeat(3,1fr)}
+form .colores:has([value=logo]){grid-template-columns:repeat(5,1fr);gap:12px 6px}
 .colores label{position:relative;cursor:pointer}
 .colores input{position:absolute;opacity:0;inset:0;min-height:0;margin:0}
 .colores :is(input:checked,.va)+.cubo{outline:4px solid var(--sobre);outline-offset:3px}
