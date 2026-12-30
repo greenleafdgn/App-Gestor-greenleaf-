@@ -220,3 +220,10 @@ h1{font-size:44px;line-height:1.02}
 @media(max-width:375px){.cab{background-position:calc(50% + 92px) 38px,0 0,50% 50%}}
 @media(max-width:350px){.cab{background-position:calc(50% + 88px) 44px,0 0,50% 50%}}
 @media(max-width:335px){h1{font-size:41px}.cab p{font-size:20px}.cab{background-position:calc(50% + 84px) calc(100% - 22px),0 0,50% 50%}}
+/* El lema, centrado entre el borde de cristal y el cubo azul (Julio, 30-12-2026). --cubo: alto del dibujo; --mueve: lo que va a la derecha del centro */
+.cab{--cubo:110px;--mueve:92px}
+.cab p{position:relative;margin-left:0;left:calc((50% + 35px + var(--mueve) - var(--cubo)*0.5103)/2 - 19px);transform:translateX(-50%)}
+@media(max-width:400px){.cab{--cubo:102px}}
+@media(max-width:375px){.cab{--cubo:96px}}
+@media(max-width:350px){.cab{--cubo:86px;--mueve:88px}}
+@media(max-width:335px){.cab{--cubo:72px;--mueve:84px}}
