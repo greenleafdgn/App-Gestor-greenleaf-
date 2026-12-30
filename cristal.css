@@ -27,7 +27,7 @@
 :root.transparente{--difu:none;--maciza:100%;--vidrio0:none;--humo:none;--niebla:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06));
   --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16)}
 
-/* Ajustes > Personalizar > Botones > «Cristal 3D» (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
+/* Ajustes > Personalizar > Botones > «Cristal 3D», el de serie (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
    pieza-panel.webp, para casillas y cápsulas; pieza-gota.webp, encima de los redondos. La clase la pone colores.js */
 :root.macizo{--aro1:url(cristal/pieza-panel.webp);--aro2:var(--aro1);--gota1:linear-gradient(transparent,transparent);--gota2:var(--gota1);--luz:url(cristal/pieza-gota.webp);
   --difu:blur(1.5px) saturate(1.15);--maciza:86%;--vidrio0:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2));--humo:linear-gradient(160deg,rgba(18,24,44,.04),rgba(18,24,44,.16));

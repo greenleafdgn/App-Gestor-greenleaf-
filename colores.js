@@ -22,7 +22,7 @@ const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:N
 const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
 // GAMA de botones (Ajustes > Personalizar > Botones; Julio, 29-12-2026): clave de i18n.js y, en los teñidos, c: sus dos tonos; a: los tonos del botón principal y
 // del elegido, y su brillo; ta: lo escrito en ellos, si no es blanco; o: lo que tapa, en % (los de los cubos del logo, casi macizos). Los tres primeros, sin teñir, están en cristal.css
-const GAMA={opaco:['cr_opaco'],macizo:['cr_macizo'],transparente:['cr_transparente'],
+const GAMA={macizo:['cr_macizo'],opaco:['cr_opaco'],transparente:['cr_transparente'],
   ahumado:['cr_ahumado',{c:['#3a3e4d','#1b1e29'],a:['#3a3996','#2d2c86','#6f6af0'],o:74}],
   nacar:['cr_nacar',{c:['#ffffff','#efe9f6'],a:['#3a3996','#2d2c86','#5a55e0'],o:80}],
   celeste:['es_celeste',{c:['#d3ecfc','#a3d0f0'],a:['#1f64a6','#174f88','#4fb0f5'],o:76}],
@@ -51,7 +51,7 @@ function papel(c,mini){
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
   return {usado,t,tonos,css:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};
-try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='opaco'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='macizo'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal}catch(e){}
 function aplica(){
   const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
   const f=D.fondo||CUBOS,p=papel(f);fondo=p.tonos;
@@ -79,7 +79,7 @@ function aplica(){
   if(tinte&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
   if(v.envidrio)v.envacio=v.envidrio;
   if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');for(const k of ['transparente','macizo'])r.classList.toggle(k,!D.botones&&D.cristal===k);for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');for(const k of ['transparente','macizo'])r.classList.toggle(k,(D.cristal||'macizo')===k);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Colores sueltos de cada parte: nombre (clave col_… de i18n.js) y color. En el texto, el primero es el de siempre
@@ -97,7 +97,7 @@ window.COLOR={
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: lo último que se toca manda, así que elegir un estilo quita el color de botones que hubiera
   gama:Object.entries(GAMA).map(([k,g])=>{const v=tenido(k);return {k,n:g[0],figura:!!g[1]?.f,css:v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''}}),
-  get cristal(){return D.botones?'':D.cristal||'opaco'},ponCristal(c){delete D.botones;if(c==='opaco')delete D.cristal;else D.cristal=c;COLOR.guarda()},
+  get cristal(){return D.botones?'':D.cristal||'macizo'},ponCristal(c){delete D.botones;if(c==='macizo')delete D.cristal;else D.cristal=c;COLOR.guarda()},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
 aplica();
