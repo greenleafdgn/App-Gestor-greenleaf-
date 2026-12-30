@@ -302,7 +302,7 @@ function opciones(a){
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>edita(a)),
-    el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},`${T('grupo')}: ${a.grupo?nomGrupo(a.grupo):T('gNinguno')}`),
+    el('button',{class:'bot',type:'button',onclick:()=>grupoPara(a)},a.grupo?`${T('grupo')}: ${nomGrupo(a.grupo)}`:T('gAnade')),
     /^http/.test(a.url)?bot('compartir','',()=>{if(navigator.share)navigator.share({title:a.nombre,url:a.url}).catch(()=>{});
       else navigator.clipboard?.writeText(a.url).then(()=>{cierra();aviso(T('copiado'))},()=>{})}):null,
     quita)}
