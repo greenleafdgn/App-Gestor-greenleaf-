@@ -23,7 +23,8 @@ const peor=(c,tonos)=>Math.min(...tonos.map(t=>contraste(c,t)));
 const lleva=(tonos,hacia,vale)=>{for(let i=0;i<60;i++){if(vale(tonos))return tonos;tonos=tonos.map(t=>mezcla(t,hacia,.05))}return tonos.map(()=>hacia)};
 const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:NEGRO,([x])=>peor(x,tonos)>=4.5)[0];
 // Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera, «A mano», es la de serie (Julio, 29-12-2026). El título «Gestal» no cambia
-const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
+const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif',
+  maquina:'"Courier Prime",monospace',elegante:'"Cormorant Garamond",serif',caligrafia:'"Dancing Script",cursive',estrecha:'"Oswald",sans-serif',geometrica:'"Josefin Sans",sans-serif',comic:'"Comic Neue",cursive'};
 // GAMA de botones (Ajustes > Personalizar > Botones; Julio, 30-12-2026): solo los de render 3D; los de antes, quitados. Clave de i18n.js y c: sus dos tonos; a: los tonos del botón principal
 // y del elegido, y su brillo. El primero, el de serie, está en cristal.css
 // velo: lo que se apagan las vetas, para que se lea. m: 1, con texturas en materiales/ (clara, la de todos; oscura, la del botón principal); 2, lisos; 3, de cristal. v: su cristal. Al final, los colores
