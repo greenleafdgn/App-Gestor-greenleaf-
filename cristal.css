@@ -59,7 +59,7 @@ body .insB.gr{--r:35px}
 .pasos{gap:8px}
 /* Dos botones en una fila, encima del de abajo */
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dos .bot{padding-inline:16px;font-size:17px;line-height:1.1}
+.dos .bot{padding-inline:22px;text-align:center;text-wrap:balance;font-size:17px;line-height:1.1}
 .cab{--r:32px;background:url(cubos.png) calc(50% + 101px) 50px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
 @media(max-width:400px){.cab{background-size:auto 122px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
 @media(max-width:375px){.cab{background-size:auto 110px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
@@ -243,3 +243,25 @@ h1{font-size:44px;line-height:1.02}
 @media(max-width:335px){.cab{--cubo:72px;--mueve:84px}}
 /* La versión, más a la derecha y algo más grande (Julio, 30-12-2026) */
 .vtag{position:relative;left:40px;top:6px;font-size:26px;margin-top:-13px}
+/* Repaso de textos en todos los idiomas (Julio, 30-12-2026): nada toca el borde de cristal.
+   El buscador empieza más adentro; si no cabe, cabe() de app.js lo escribe más pequeño */
+#buscar{padding-left:23px}
+@media(max-width:405px){#buscar{padding-left:20px}}
+@media(max-width:335px){#buscar{padding-left:17px}}
+/* Lo pequeño de la derecha de una fila (el grupo, «Añadida»): dos líneas como mucho */
+.catalogo small,.catalogo [aria-pressed]>span:nth-child(2){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:.12em;line-height:1.15}
+.catalogo small{flex:0 1 auto;max-width:42%;min-width:min-content;font-size:17px;text-align:right;overflow-wrap:break-word}
+.catalogo [aria-pressed]>span:nth-child(2){min-width:min-content;overflow-wrap:break-word}
+@media(max-width:380px){.catalogo small{font-size:15px}}
+@media(max-width:350px){.catalogo [aria-pressed]{gap:10px;font-size:19px}.catalogo small{font-size:14px}}
+/* Pantallas con el pie fijo a las que les falta poco sitio: lo de encima se junta un poco. Lo pone sueltaPie() en app.js */
+:is(.junta,.prieta)>.cuerpo{gap:9px;margin-top:10px}
+.junta .pasos{gap:6px}
+.junta .pasos li{min-height:52px;padding-block:6px}
+.junta .caja{padding-block:9px}
+.prieta .pasos li{min-height:48px;font-size:17px;line-height:1.1;padding-block:8px}
+.prieta .pasos li::before{width:32px;height:32px}
+.prieta .caja{font-size:16px;line-height:1.15}
+.prieta .quien .cubo{width:42px;height:42px;font-size:23px}
+.vacio.junta{padding-block:12px}
+.vacio.junta .bot{margin-top:8px}

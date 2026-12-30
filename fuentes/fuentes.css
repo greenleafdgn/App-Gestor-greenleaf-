@@ -11,6 +11,6 @@
 @font-face{font-family:"Courier Prime";font-weight:400 700;font-display:swap;size-adjust:83.5%;src:url(CourierPrime-latin.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:400 700;font-display:swap;size-adjust:114%;src:url(Cormorant-latin.woff2) format("woff2")}
 @font-face{font-family:"Dancing Script";font-weight:400 700;font-display:swap;size-adjust:122%;src:url(DancingScript-latin.woff2) format("woff2")}
-@font-face{font-family:"Oswald";font-weight:400 700;font-display:swap;size-adjust:115%;src:url(Oswald-latin.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-weight:400 700;font-display:swap;size-adjust:115%;ascent-override:98%;descent-override:30%;src:url(Oswald-latin.woff2) format("woff2")}
 @font-face{font-family:"Josefin Sans";font-weight:400 700;font-display:swap;size-adjust:98.5%;src:url(JosefinSans-latin.woff2) format("woff2")}
 @font-face{font-family:"Comic Neue";font-weight:400 700;font-display:swap;size-adjust:104%;src:url(ComicNeue-latin.woff2) format("woff2")}

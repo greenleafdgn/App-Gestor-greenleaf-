@@ -29,6 +29,7 @@ const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;
 #insV li small{display:block;margin-top:6px;font-size:18px;font-weight:500;color:var(--gris)}
 #insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--enazul);font-size:24px;line-height:1}
 @media(max-width:700px){#insV ol{grid-template-columns:1fr}}
+@media(max-width:350px){#insV li svg{max-width:172px}}
 @media(orientation:portrait) and (min-width:560px){#insV ol{grid-template-columns:1fr}#insV li{flex-direction:row;text-align:left;padding:14px 20px 14px 64px;gap:24px}#insV li svg{width:230px}}
 #insV .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 #insV .dir{font-size:24px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
@@ -112,13 +113,19 @@ function copia(){
 function instala(){if(!oferta){abre('android');return}
   const o=oferta;oferta=null;o.prompt();o.userChoice.then(r=>{if(r.outcome==='accepted')cierra();else if(V&&V.classList.contains('show')&&cual==='oferta')cierra()}).catch(()=>abre('android'))}
 const botones=[];
-const ponBotones=()=>{const no=instalada();botones.forEach(b=>{b.hidden=no;const s=b.querySelector('span');if(s)s.textContent=T(movil?'insBotonM':'insBoton')})};
+// El texto va en una línea en todos los idiomas: si no cabe, un poco más pequeño, para no tocar el borde del botón
+const cabe=b=>{const s=b.querySelector('span');if(!s||!b.clientWidth)return;b.style.fontSize='';s.style.whiteSpace='nowrap';
+  const c=getComputedStyle(b),px=parseFloat(c.fontSize),sitio=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(parseFloat(c.columnGap)||0)-b.querySelector('svg').getBoundingClientRect().width,w=s.getBoundingClientRect().width;
+  if(w>sitio)b.style.fontSize=Math.max(14,Math.floor(px*sitio/w*2)/2)+'px'};
+const mira=window.ResizeObserver&&new ResizeObserver(l=>l.forEach(e=>cabe(e.target)));
+document.fonts?.addEventListener?.('loadingdone',()=>botones.forEach(cabe));
+const ponBotones=()=>{const no=instalada();botones.forEach(b=>{b.hidden=no;const s=b.querySelector('span');if(s)s.textContent=T(movil?'insBotonM':'insBoton');cabe(b)})};
 addEventListener('beforeinstallprompt',e=>{if(!android)return;e.preventDefault();oferta=e;if(V&&V.classList.contains('show')&&cual==='android')abre('oferta')});
 addEventListener('appinstalled',()=>{oferta=null;cierra();botones.forEach(b=>b.hidden=true)});
 I18N.alCambiar(()=>{ponBotones();if(V&&V.classList.contains('show'))pinta()});
 window.INSTALAR={
   boton(b){b.classList.add('insB','gr');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14M7.5 10l4.5 4.5L16.5 10M4.5 17v3.5h15V17"/></svg><span></span>';
-    botones.push(b);ponBotones();
+    botones.push(b);ponBotones();mira?.observe(b);
     b.addEventListener('click',e=>{e.stopPropagation();if(dentroDeApp)abre('app');else if(android&&oferta)instala();else abre(android?'android':ios?'ipad':'pc')})},
   // Al entrar: dentro de otra app sale el aviso (una vez por visita). La dirección lleva ?instalar=1 para que, al abrirla
   // en Chrome o Safari desde el menú de esa app, salgan directamente los pasos de instalar.

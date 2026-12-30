@@ -40,6 +40,8 @@ let D={apps:[],orden:'nombre',vista:'cuadros'};
 try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.apps))D={...D,...g}}catch(e){}
 // Las de Google van sin «Google» delante (Julio, 30-12-2026), también en las que ya estaban puestas con el nombre de la lista
 for(const a of D.apps)if(/^Google (Maps|Fotos|Photos|Foto)$/.test(a.nombre)&&deLista(a.url))a.nombre=a.nombre.slice(7);
+// Una app de la lista cuyo nombre cambia con el idioma («Fotos», «Photos») sigue al idioma de la app, si la persona no se lo ha cambiado
+const traduce=()=>{for(const a of D.apps){const n=deLista(a.url)?.[0];if(n&&typeof n!=='string'&&formas(n).includes(a.nombre))a.nombre=enIdioma(n)}};traduce();
 const guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}};
 const nuevoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let filtro='todas',busca='';
@@ -170,9 +172,12 @@ function cabe(){
 // a lo alto, se escribe más pequeño. El margen es el padding de cada casilla, en cristal.css
 function nombres(){
   // Los filtros de arriba («Todas», «Favoritas», «Mi menú»), con 12 px libres a cada lado
-  const f=[...document.querySelectorAll('.ficha')].filter(b=>b.offsetWidth);f.forEach(b=>b.style.fontSize='');
-  f.map(b=>{const g=document.createRange();g.selectNodeContents(b);const r=g.getBoundingClientRect().width,sitio=b.clientWidth-24;
-    return [b,r>sitio?Math.max(11,Math.floor(parseFloat(getComputedStyle(b).fontSize)*sitio/r*2)/2):0]}).forEach(([b,x])=>{if(x)b.style.fontSize=x+'px'});
+  const f=[...document.querySelectorAll('.ficha')].filter(b=>b.offsetWidth);f.forEach(b=>{b.style.fontSize='';b.firstElementChild.style.maxWidth=''});
+  f.map(b=>{const g=document.createRange();g.selectNodeContents(b);const s=getComputedStyle(b),px=parseFloat(s.fontSize),c=g.getBoundingClientRect();const dos=c.height>px*1.9;let r=c.width,sitio=b.clientWidth-24;
+    // Con dos líneas hace falta algo más de sitio, por la curva del botón, y letra más pequeña
+    if(dos){sitio-=8;b.firstElementChild.style.maxWidth=sitio+'px';lapiz.font=`${s.fontWeight} ${px}px ${s.fontFamily}`;r=Math.max(...b.textContent.split(/\s+/).map(t=>lapiz.measureText(t).width))}
+    
+    const x=Math.min(px*(dos?.8:1),px*sitio/r);return [b,x<px?Math.max(11,Math.floor(x*2)/2):0]}).forEach(([b,x])=>{if(x)b.style.fontSize=x+'px'});
   let q=[...document.querySelectorAll('.tira .nom,#lista.cuadros .nom')].filter(n=>n.offsetWidth);
   q.forEach(n=>n.style.fontSize='');
   q=q.map(n=>{const c=n.parentElement,s=getComputedStyle(c),px=parseFloat(s.fontSize);lapiz.font=`${s.fontWeight} ${px}px ${s.fontFamily}`;
@@ -196,6 +201,9 @@ function casillas(){
   // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar
   const todo=!busca&&filtro==='todas';if(todo){for(const v of ['--sep','--celda','--pie'])raiz.style.removeProperty(v)}
   l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
+  // El recuadro de «no hay apps» no se mete debajo de «Añadir apps»: se recoge o, si no cabe, el pie va detrás
+  const v=$('vacio');v.classList.remove('junta');
+  if(!v.hidden){const tapa=()=>v.getBoundingClientRect().bottom+scrollY>innerHeight-abajo.offsetHeight+4;if(tapa())v.classList.add('junta');if(tapa())abajo.classList.add('suelto')}
   if(!li||$('conApps').hidden||matchMedia('(max-height:560px)').matches)return;
   let alto=li.offsetHeight;const ancho=li.offsetWidth,hueco=parseFloat(getComputedStyle(l).rowGap)||0;let paso=alto+hueco;const
     boton=()=>innerHeight-abajo.offsetHeight+parseFloat(getComputedStyle(abajo).paddingTop),arriba=()=>l.getBoundingClientRect().top+scrollY;
@@ -276,12 +284,13 @@ function anadir(){
 function otra(){paso('otra',otra);abreHoja(T('otra'),...formulario(null,o=>{mete(o);cierra();aviso(T('guardada',{n:o.nombre}))}))}
 
 // Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
-// Con «g», cambia el nombre de ese grupo
+// Con «g», cambia el nombre de ese grupo y «Guardar» va aparte, a pie de página, como en las demás pantallas
 function nuevoGrupo(fn,g){
   const i=el('input',{type:'text',maxlength:'24',autocomplete:'off'}),suyo=g?nomGrupo(g):'';i.value=suyo;
-  return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
+  const f=el('form',{id:g?'datos':undefined,class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
       const t=i.value.replace(/^[#\s]+/,'').trim(),n=g&&t&&normal(t)===normal(suyo)?(t===suyo?g:t):grupoDe(t);if(n)fn(n);else i.focus()}},
-    g?null:el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot azul',type:'submit'},T(g?'guardar':'gCrear')))}
+    g?null:el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),g?null:el('button',{class:'bot azul',type:'submit'},T('gCrear')));
+  return g?[f,comoAnadir(el('button',{class:'bot azul',type:'submit',form:'datos'},T('guardar')))]:f}
 const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
 const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%8});
 function grupos(){
@@ -305,7 +314,7 @@ function eligeAccesos(){
 function cambiaGrupo(g,otro){D.apps.forEach(a=>{if(a.grupo===g)a.grupo=otro})}
 function renombra(g){
   paso('renombra',()=>renombra(g));
-  abreHoja(T('gRenombra'),nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
+  abreHoja(T('gRenombra'),...nuevoGrupo(n=>{if(n!==g){cambiaGrupo(g,n);D.grupos=[...new Set(D.grupos.map(x=>x===g?n:x))];if(filtro==='g:'+g)filtro='g:'+n;guarda()}appsDe(n)},g))}
 function quitaGrupo(g){
   const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();cierra();
   aviso(T('gQuitado',{n:nomGrupo(g)})+'. '+T('gQuitarP'),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
@@ -387,7 +396,10 @@ function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{c
 // El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Quitar del grupo», «Guardar», «Listo»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
 // Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
 const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
-function sueltaPie(){$('hojaC').querySelector('.paleta')?.pinta();const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
+function sueltaPie(){$('hojaC').querySelector('.paleta')?.pinta();const c=$('hojaC'),f=c.querySelector('.como-anadir');if(!f)return;
+  // Si falta poco sitio, se juntan las cosas (.junta, .prieta); si aun así no cabe, el pie va detrás
+  const no=()=>hoja.scrollHeight>hoja.clientHeight+1;c.classList.remove('junta','prieta');f.classList.remove('suelto');
+  if(no())c.classList.add('junta');if(no())c.classList.add('prieta');if(no()){c.classList.remove('junta','prieta');f.classList.add('suelto')}}
 addEventListener('resize',sueltaPie);document.fonts?.addEventListener?.('loadingdone',sueltaPie);
 
 // La lista de opciones que va encima del pie fijo se desliza sola y siempre enseña filas enteras, nunca cortadas por el pie (Julio, 30-12-2026).
@@ -541,7 +553,7 @@ $('buscar').addEventListener('input',e=>{busca=e.target.value;pinta()});
 $('vista').addEventListener('click',()=>{D.vista=D.vista==='lista'?'cuadros':'lista';guarda();pinta()});
 $('verTodas').addEventListener('click',()=>{if(!busca&&filtro.startsWith('g:'))return appsDe(filtro.slice(2));filtro='todas';busca=$('buscar').value='';pinta()});
 $('anadir').addEventListener('click',anadir);$('ajustes').addEventListener('click',ajustes);$('info').addEventListener('click',info);$('voz').addEventListener('click',voz);
-I18N.alCambiar(()=>{cierraLeyenda();pinta()});
+I18N.alCambiar(()=>{cierraLeyenda();traduce();guarda();pinta()});
 I18N.aplica();pinta();
 INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
 addEventListener('resize',filas);document.fonts.ready.then(filas);document.fonts.addEventListener?.('loadingdone',filas);new ResizeObserver(filas).observe($('instalar'));filas();
