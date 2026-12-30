@@ -178,6 +178,22 @@ dialog:has(.fijo){overflow-x:hidden;scroll-padding-bottom:calc(var(--alto,200px)
 .fijo .colores:has(label:nth-child(8):last-child){grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
 .fijo .colores:has(label:nth-child(8):last-child) .cubo{width:clamp(32px,10vw,46px);height:clamp(32px,10vw,46px);font-size:22px}
 @media(max-height:560px){.fijo{position:static}.fijo::before{display:none}}
+/* La lista de opciones, porFilas() en app.js: se desliza sola, por filas enteras */
+@media(min-height:561px){
+.col:has(>.cuerpo>.desliza){height:100vh;height:100dvh}
+.cuerpo:has(>.desliza){flex:1;min-height:0}
+.desliza{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scroll-padding:8px;scrollbar-width:none;margin:-8px;padding:8px;align-content:start}
+.desliza>*{scroll-snap-align:start}
+.cuerpo:has(>.desliza)+.fijo::before{display:none}
+.justa .estilo{min-height:0}
+.justa .mini{aspect-ratio:auto!important;flex:1;min-height:0}
+.desliza .estilo>span:last-child{min-height:var(--nombre,0)}
+.justa.catalogo button{height:100%;min-height:0}
+}
+.fijo .red.mas{position:absolute;right:0;top:2px;width:42px;height:42px}
+.fijo .red.mas[hidden]{display:none}
+.red.mas svg{transition:transform .2s}
+.red.mas.sube svg{transform:rotate(180deg)}
 .arriba{display:flex;align-items:center;gap:12px}
 .cuerpo .nota{padding:16px 18px;border-radius:18px;border:1px solid var(--borde);background:var(--papel);color:var(--tinta);font-size:19px;font-weight:500;text-align:justify;hyphens:auto}
 .arriba h2{flex:1;font-size:27px;outline:0;overflow-wrap:anywhere}
