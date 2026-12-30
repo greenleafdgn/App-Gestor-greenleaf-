@@ -142,6 +142,9 @@ body .insB.gr{--r:35px}
    --celda es el alto entre el ancho y lo calcula app.js */
 #lista.cuadros li{aspect-ratio:1/var(--celda,1)}
 #lista.cuadros a{padding-top:calc(13cqw - (1 - var(--celda,1))*40cqw)}
+/* El logo, un poco más abajo (Julio, 30-12-2026); con un nombre de dos líneas, este hueco cede el sitio */
+#lista.cuadros a::before{content:"";flex:0 1 5cqw;min-height:0}
+#lista.cuadros :is(.cubo,.nom){flex-shrink:0}
 /* «Mis apps» cuando no caben todas las filas: se deslizan dentro, siempre por filas enteras */
 #lista.tope{overflow-y:auto;overscroll-behavior-y:contain;align-content:start;grid-auto-rows:max-content;padding:4px 4px 6px;margin:-4px -4px -6px;scroll-snap-type:y mandatory;scroll-padding-top:4px;scrollbar-width:none}
 #lista.tope::-webkit-scrollbar{display:none}
