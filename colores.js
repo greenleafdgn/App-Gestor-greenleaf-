@@ -11,7 +11,9 @@ const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#
 const CUBOS='#bfc1c2',GASTADO='#bfc1c3',AZUL='#42648f',CREMA='#dcd6c9';
 // Los dibujados (30-12-2026): una imagen de pantalla completa en fondos/. Se reconocen por su color, del que salen los tonos de lo que se escribe encima
 const DIBUJOS=[['marfil','#ece4d5'],['azulgastado','#2f62a4'],['granategastado','#7f1d45'],['oro','#d9b25c'],['nochecubos','#242a34'],['hormigon','#b9b8b4'],['marmol','#f1efec'],['hojas','#e3dcc8'],['acuarela','#f0e6e4'],['seda','#4a2a70'],['luces','#141a3a'],['pared','#c5ced8']],DIBUJO=Object.fromEntries(DIBUJOS.map(([n,c])=>[c,n]));
-const ESTILOS=[['cubos',CUBOS],['gastado',GASTADO],['plata','#d3d7dc'],['perla','#f0eeea'],['crema',CREMA],['melocoton','#f0d3b8'],['rosa','#ecd0d0'],['lavanda','#d9d2ea'],['celeste','#c6dcec'],['agua','#c8e0d4'],['azul',AZUL],['noche','#1d2440'],...DIBUJOS];
+// Las imágenes de Julio (30-12-2026), a pantalla completa; funcionan igual, y lo escrito encima lleva un halo (--halo) para que se lea caiga lo que caiga detrás
+const FOTOS=[['cintas','#2f2d46'],['ondas','#5a4b8c'],['aros','#d3c8ba'],['sedacobre','#c69c7a'],['salar','#b7a9c4'],['pizarra','#26292e'],['dunas','#8f5535']],FOTO=Object.fromEntries(FOTOS.map(([n,c])=>[c,n]));
+const ESTILOS=[['cubos',CUBOS],['gastado',GASTADO],...FOTOS,['plata','#d3d7dc'],['perla','#f0eeea'],['crema',CREMA],['melocoton','#f0d3b8'],['rosa','#ecd0d0'],['lavanda','#d9d2ea'],['celeste','#c6dcec'],['agua','#c8e0d4'],['azul',AZUL],['noche','#1d2440'],...DIBUJOS];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mezcla=(a,b,n)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*n).toString(16).padStart(2,'0')).join('')};
 const luz=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -58,7 +60,7 @@ function tenido(k,c){
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
-  return {usado,t,tonos,css:DIBUJO[c]?`url(fondos/${DIBUJO[c]}.webp) 50% 0/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
+  return {usado,t,tonos,foto:!!FOTO[c],css:FOTO[c]?`url(fondos/${FOTO[c]}.webp) 50% 50%/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:DIBUJO[c]?`url(fondos/${DIBUJO[c]}.webp) 50% 0/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};const tonos=()=>D.tonos||={},puesto=()=>D.cristal||'macizo';
 try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='macizo'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal;
   // El color de cada material (tonos). El color suelto de antes pasa a ser el del cristal
@@ -67,6 +69,7 @@ function aplica(){
   const v={};if(D.letra)v.letra=LETRAS[D.letra];let {fondo,metal,azul}=SERIE;
   const f=D.fondo||CUBOS,p=papel(f);fondo=p.tonos;
   if(f!==AZUL){v.fondo=p.css;v.liso=fondo[1];v.sobre=p.t;v.sobre2=legible(mezcla(p.t,f,.2),fondo);v.error=legible('#c22f1f',fondo)}
+  if(p.foto&&!D.texto){v.halo=p.t===BLANCO?'0 0 3px rgba(10,12,24,.95),0 1px 9px rgba(10,12,24,.8)':'0 0 3px rgba(255,250,242,.95),0 0 9px rgba(255,250,242,.85)';if(puesto()==='macizo'&&!tonos().macizo)v.halo2=v.halo}
   // El material de los botones, con su color
   const tinte=estilo(puesto(),tonos()[puesto()]);
   if(tinte){Object.assign(v,tenido(puesto(),tonos()[puesto()]));azul=tinte.a.slice(0,2)}
@@ -77,6 +80,8 @@ function aplica(){
   {const d=tinte?tinte.c[1]:fondo[1];if(contraste(TINTA,d)>contraste(BLANCO,d))v.filo='#5c390b'}
   // En los fondos oscuros la bruma también es oscura
   if(!tinte&&p.t===BLANCO)v.vidrio='var(--humo)';
+  // Sobre una imagen, el cristal lleva algo más de bruma
+  if(!tinte&&p.foto)v.vidrio=p.t===BLANCO?'linear-gradient(rgba(14,16,30,.3),rgba(14,16,30,.3))':'linear-gradient(rgba(255,250,242,.4),rgba(255,250,242,.4))';
   // El encabezado, de cristal como lo demás: sobre un fondo claro el título se lee con poca bruma, y lo escrito en el cristal va en negro; sobre uno oscuro, cristal lechoso
   const facil=p.usado||luz(fondo[1])>.5&&contraste('#a5660c',fondo[1])>=3;v.cab0=v.cab;v.cab=v.cab||(facil?'var(--niebla)':'var(--leche)');
   if(facil&&!tinte&&!D.texto)v.envidrio='#0b0b0d';
