@@ -285,11 +285,11 @@ function renombra(g){
 function quitaGrupo(g){
   const antes=D.grupos,suyas=D.apps.filter(a=>a.grupo===g);cambiaGrupo(g,'');D.grupos=antes.filter(x=>x!==g);guarda();cierra();
   aviso(T('gQuitado',{n:nomGrupo(g)}),T('deshacer'),()=>{D.grupos=antes;suyas.forEach(a=>a.grupo=g);guarda();pinta()})}
-// Aquí solo se elige; los grupos se crean en «Mi menú» (Julio, 30-12-2026)
+// Aquí solo se elige; los grupos se crean en «Mi menú» y van saliendo; si son muchos se deslizan por filas enteras, sin pisar el pie (Julio, 30-12-2026)
 function grupoPara(a){
   paso('mover',()=>grupoPara(a));
   const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
-  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),comoAnadir(bot('gNinguno','rojo',()=>pon(''))))}
+  abreHoja(a.nombre,el('p',{},T('gDonde')),porFilas(el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),()=>72),comoAnadir(bot('gNinguno','rojo',()=>pon(''))))}
 
 function edita(a){paso('editar',()=>edita(a));
   abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}

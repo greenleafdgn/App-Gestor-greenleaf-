@@ -190,6 +190,7 @@ main{gap:0;margin-top:0}
 #anadir,.como-anadir .bot{position:relative;top:-4px}
 /* Si no cabe todo encima, va detrás, como «Añadir apps»: lo mide sueltaPie() en app.js */
 .como-anadir.suelto{position:static}.como-anadir.suelto::before{display:none}
+.cuerpo:has(>.desliza)+.como-anadir{padding-top:18px} /* el mismo aire que entre las filas */
 
 /* Colores sueltos, debajo de los estilos */
 .sueltos{margin-top:10px}
