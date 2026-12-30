@@ -289,7 +289,7 @@ function quitaGrupo(g){
 function grupoPara(a){
   paso('mover',()=>grupoPara(a));
   const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
-  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),bot('gNinguno','',()=>pon('')))}
+  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),comoAnadir(bot('gNinguno','',()=>pon(''))))}
 
 function edita(a){paso('editar',()=>edita(a));
   abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
@@ -358,7 +358,7 @@ function idiomas(foco){
 const nota=()=>el('p',{class:'pista'},T('co_nota'));
 const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t} of l)if(t.isConnected)hoja.style.setProperty('--alto',t.offsetHeight+'px')});
 function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
-// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
+// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Ninguno»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
 // Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
 const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
 function sueltaPie(){const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
