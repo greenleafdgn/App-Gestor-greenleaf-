@@ -300,7 +300,7 @@ function idiomas(foco){
 function personalizar(){abreHoja(T('personalizar'),bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
   COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();personalizar()}):null)}
 
-// Colores sueltos de una parte (fondo, botones o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
+// Colores sueltos de una parte (fondo o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
 // Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
 function sueltos(p,titulo,elige){
   const lista=COLOR.lista[p],ya=COLOR.suelto(p),suyo=!!ya&&!lista.some(c=>c[1]===ya),letra=p==='texto'?'A':'';
@@ -319,12 +319,22 @@ function estilos(){
   const mas=sueltos('fondo','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
   abreHoja(T('co_fondo'),el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),...mas.caja)}
 
-// Gama de botones: los de render 3D, sobre el fondo que tenga cada uno; se aplica al tocarlo
+// Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
 function cristal(){
-  const fondo=COLOR.fondoMini(),ya=COLOR.cristal,todos=COLOR.gama.map(({k,n,css})=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===ya),onclick(){COLOR.ponCristal(k);mas.limpia();todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)))}},
-    el('span',{class:'mini '+(css?'tenida':k)+(fondo.oscuro?' noche':''),style:`background:${fondo.css};${css}`,'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')})),el('span',{},T(n))));
-  const mas=sueltos('botones','col_otro',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
-  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),...mas.caja)}
+  const fondo=COLOR.fondoMini(),gama=COLOR.gama,caja=el('div',{class:'delMaterial'});
+  const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`)};
+  const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
+  const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));colores()}},minis[i],el('span',{},T(n))));
+  // Los colores del material: el natural, los suyos y otro cualquiera, enseñados con ese material
+  function colores(){
+    const i=gama.findIndex(g=>g.k===COLOR.cristal),ya=COLOR.tono,suyo=!!ya&&!COLOR.tonos.some(c=>c[1]===ya);
+    const pon=c=>{COLOR.ponTono(c);viste(minis[i],gama[i].k)},fondoDe=c=>'var(--gota) 0 0/100% 100%,'+COLOR.muestra(c);
+    const otro=el('input',{type:'color',value:ya||COLOR.tonos[1][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});if(suyo)cubo.style.background=fondoDe(ya);
+    const radios=COLOR.tonos.map(([n,c])=>el('label',{},el('input',{type:'radio',name:'c_tono',value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';pon(c)}}),el('span',{class:'cubo',style:'background:'+fondoDe(c)})));
+    otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');cubo.style.background=fondoDe(otro.value);pon(otro.value)});
+    caja.replaceChildren(el('fieldset',{class:'sueltos'},el('legend',{},T(gama[i].n)+': '+T('ma_elige')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))))}
+  colores();
+  abreHoja(T('cristal'),el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),caja,el('p',{style:'font-size:18px'},T('co_nota')))}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
