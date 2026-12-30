@@ -283,3 +283,5 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 .vacio.junta p{margin-top:4px;line-height:1.2}
 #aviso{padding-inline:22px;gap:12px}
 #aviso button{padding-inline:17px}
+/* Pasos en tres columnas estrechas: el número no pisa el dibujo */
+@media(orientation:landscape) and (min-width:701px) and (max-width:1100px){body #insV li svg{margin-top:38px}}
