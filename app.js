@@ -350,20 +350,24 @@ function porFilas(lista,pie,ideal){
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. En Fondo, Botones y Texto, mismo título y mismos círculos (Julio, 30-12-2026). Se ven al momento; colores.js los guarda y cuida que se lea bien.
 // Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
+// Son los mismos colores en las tres (Julio, 30-12-2026). En Botones y Texto, tocar otra vez la opción marcada quita el color; la nota lo dice cuando hay uno
 function sueltos(p,elige){
-  const lista=COLOR.lista[p],ya=COLOR.suelto(p),suyo=!!ya&&!lista.some(c=>c[1]===ya);
-  const otro=el('input',{type:'color',value:ya||lista[0][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});
-  const pinta=c=>cubo.style.background='var(--gota2,none) 0 0/100% 100%,'+c;if(suyo)pinta(ya);
-  const radios=lista.map(([n,c])=>{const r=el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';COLOR.pon(p,c);elige?.()}});
-    return el('label',{},r,el('span',{class:'cubo'+(n==='auto'?' auto':''),style:'--c:'+c}))});
-  const limpia=()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.remove('va');cubo.style.background=''};
-  otro.addEventListener('input',()=>{limpia();otro.classList.add('va');pinta(otro.value);COLOR.pon(p,otro.value);elige?.()});
-  return {limpia,caja:fijo(el('fieldset',{class:'sueltos'},el('legend',{},T('col_otro')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))),nota())}}
+  const lista=COLOR.lista.fondo,suelto=()=>p==='botones'?COLOR.tono:COLOR.suelto(p),pista=nota(),caja=el('fieldset',{class:'sueltos'});
+  const di=()=>pista.textContent=T(p!=='fondo'&&suelto()?'co_quita':'co_nota');
+  const pon=c=>{if(p==='botones')COLOR.ponTono(c);else COLOR.pon(p,c);di();elige?.()};
+  function pinta(){
+    const ya=suelto(),suyo=!!ya&&!lista.some(c=>c[1]===ya),tinte=c=>cubo.style.background=c?'var(--gota2,none) 0 0/100% 100%,'+c:'';
+    const otro=el('input',{type:'color',value:ya||lista[0][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});if(suyo)tinte(ya);
+    const radios=lista.map(([n,c])=>el('label',{},el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');tinte('');pon(c)}}),el('span',{class:'cubo',style:'--c:'+c})));
+    otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');tinte(otro.value);pon(otro.value)});
+    caja.replaceChildren(el('legend',{},T('col_otro')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)));di()}
+  pinta();
+  return {pinta,caja:fijo(caja,pista)}}
 
 // Fondo: los ya hechos, en miniatura, y los colores sueltos; se aplica al tocarlo y no cambia los botones ni el texto
 function estilos(){
   paso('fondo',estilos);
-  const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.limpia();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
+  const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.pinta();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
   const mas=sueltos('fondo',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
   const lista=porFilas(el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),mas.caja,n=>todos[0].offsetWidth*1.25+8+n);
@@ -372,27 +376,18 @@ function estilos(){
 // Botones: los materiales de render 3D, sobre el fondo que tenga cada uno, y debajo los colores del que está puesto; se aplica al tocarlo
 function cristal(){
   paso('botones',cristal);
-  const fondo=COLOR.fondoMini(),gama=COLOR.gama,caja=el('div',{class:'delMaterial'});
+  const fondo=COLOR.fondoMini(),gama=COLOR.gama;
   const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`)};
   const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
-  const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));colores()}},minis[i],el('span',{},T(n))));
-  // Los colores del material: el natural, los suyos y otro cualquiera, enseñados con ese material
-  function colores(){
-    const i=gama.findIndex(g=>g.k===COLOR.cristal),ya=COLOR.tono,suyo=!!ya&&!COLOR.tonos.some(c=>c[1]===ya);
-    const pon=c=>{COLOR.ponTono(c);viste(minis[i],gama[i].k)},fondoDe=c=>'var(--gota) 0 0/100% 100%,'+COLOR.muestra(c);
-    const otro=el('input',{type:'color',value:ya||COLOR.tonos[1][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});if(suyo)cubo.style.background=fondoDe(ya);
-    const radios=COLOR.tonos.map(([n,c])=>el('label',{},el('input',{type:'radio',name:'c_tono',value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');cubo.style.background='';pon(c)}}),el('span',{class:'cubo',style:'background:'+fondoDe(c)})));
-    otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');cubo.style.background=fondoDe(otro.value);pon(otro.value)});
-    caja.replaceChildren(el('fieldset',{class:'sueltos'},el('legend',{},T('col_otro')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo))))}
-  colores();
-  const pie=fijo(caja,nota()),lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),pie,n=>todos[0].offsetWidth*1.08+8+n);
+  const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){if(k===COLOR.cristal){COLOR.ponTono('');viste(minis[i],k)}COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));mas.pinta()}},minis[i],el('span',{},T(n))));
+  const mas=sueltos('botones',()=>{const i=gama.findIndex(g=>g.k===COLOR.cristal);viste(minis[i],gama[i].k)}),pie=mas.caja,lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),pie,n=>todos[0].offsetWidth*1.08+8+n);
   abreHoja(T('cristal'),lista,pie);lista.aLaVista()}
 
 // Texto: su letra, cada una enseñada con la suya, y su color; se aplica al tocarlo
 function letras(foco){
   paso('texto',()=>letras());
   const pie=sueltos('texto').caja,lista=porFilas(el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
-    return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop,z=lista.scrollTop;COLOR.ponLetra(k);letras(true);hoja.scrollTop=y;document.querySelector('.desliza').scrollTop=z}},
+    return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop,z=lista.scrollTop;if(si)COLOR.pon('texto',COLOR.lista.texto[0][1]);COLOR.ponLetra(k);letras(true);hoja.scrollTop=y;document.querySelector('.desliza').scrollTop=z}},
       el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),pie,()=>70);
   abreHoja(T('co_texto'),lista,pie);lista.aLaVista();
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}

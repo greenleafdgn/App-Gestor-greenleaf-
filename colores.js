@@ -99,7 +99,7 @@ window.COLOR={
   estilos:ESTILOS.map(([n,c])=>({n,c,css:papel(c,true).css})),
   elegido:p=>D[p]||(p==='fondo'?CUBOS:''),
   // El color suelto que está puesto; vacío si manda un estilo
-  suelto:p=>p==='texto'?D.texto||TINTA:p==='fondo'&&ESTILOS.some(e=>e[1]===COLOR.elegido(p))?'':D[p]||'',
+  suelto:p=>p==='texto'?D.texto||'':p==='fondo'&&ESTILOS.some(e=>e[1]===COLOR.elegido(p))?'':D[p]||'',
   get cambiado(){return PARTES.some(p=>D[p])||!!D.cristal||!!Object.keys(tonos()).length},
   pon(p,c){if(c===(p==='fondo'?CUBOS:p==='texto'?TINTA:''))delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
   deSerie(){for(const p of PARTES)delete D[p];delete D.cristal;delete D.tonos;COLOR.guarda()},
@@ -108,10 +108,9 @@ window.COLOR={
   get gama(){return Object.entries(GAMA).map(([k,g])=>({k,n:g[0],css:COLOR.miniatura(k)}))},
   miniatura(k){const v=tenido(k,tonos()[k]);return v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''},
   get cristal(){return puesto()},ponCristal(c){if(c==='macizo')delete D.cristal;else D.cristal=c;COLOR.guarda()},
-  // Los colores del material puesto: el natural primero, sin color. «muestra» es cómo queda un color en ese material
-  get tonos(){return [['natural',''],...GAMA[puesto()][2]]},get tono(){return tonos()[puesto()]||''},
+  // El color del material puesto; vacío si es el suyo natural. Se elige entre los de lista.fondo, iguales en las tres pantallas
+  get tono(){return tonos()[puesto()]||''},
   ponTono(c){if(c)tonos()[puesto()]=c.toLowerCase();else delete tonos()[puesto()];COLOR.guarda()},
-  muestra(c){const k=puesto();return !c&&k==='macizo'?'linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.2))':!c&&k==='color'?'conic-gradient(#6aa9f2,#ec82aa,#f3bc52,#68cc96,#b492f2,#6aa9f2)':tenido(k,c).vidrio},
   fondoMini(){const p=papel(D.fondo||CUBOS,true);return {css:p.css,oscuro:p.t===BLANCO}},
   guarda(){try{localStorage.setItem(CLAVE,JSON.stringify(D))}catch(e){}aplica()}};
 aplica();

@@ -173,7 +173,7 @@ dialog:has(.fijo){overflow-x:hidden;scroll-padding-bottom:calc(var(--alto,200px)
 .fijo::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);bottom:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;background:var(--fondo);
   -webkit-mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px));mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px))}
 .fijo .sueltos{margin-top:0}
-.fijo .pista{font-size:16px;line-height:1.25}
+.fijo .pista{font-size:16px;line-height:1.25;min-height:2.5em}
 /* Los colores, iguales en todas las pantallas: cinco por fila, del mismo tamaño */
 .fijo .colores{grid-template-columns:repeat(5,1fr);gap:8px 0}
 @media(max-height:560px){.fijo{position:static}.fijo::before{display:none}}
