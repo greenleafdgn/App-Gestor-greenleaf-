@@ -229,18 +229,19 @@ function abreHoja(titulo,...cuerpo){
 hoja.addEventListener('cancel',e=>{if(pila.length>1&&e.cancelable){e.preventDefault();atras()}});
 hoja.addEventListener('close',()=>{if(pila.length>1){hoja.showModal();return atras()}pila=[];document.body.style.overflow='';$('hojaC').replaceChildren();if(alCerrar){alCerrar();alCerrar=null}pinta()});
 
+// Devuelve los datos y, aparte, «Guardar», que va a pie de página (Julio, 30-12-2026)
 function formulario(a,alGuardar){
   const nom=el('input',{type:'text',maxlength:'40',autocomplete:'off'}),dir=el('input',{type:'text',inputmode:'url',autocapitalize:'none',autocorrect:'off',spellcheck:'false',autocomplete:'off',placeholder:T('direccionEj')}),err=el('div',{class:'error',role:'alert'});
   nom.value=a?a.nombre:'';dir.value=a?a.url:'';
   const color=a?a.color:D.apps.length%COLORES.length,logo=!!a&&(!!logoDe(a.url)||!!a.logo),conLogo=logo&&!a.inicial;
-  return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
+  return [el('form',{id:'datos',class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
       const n=nom.value.trim(),u=direccion(dir.value);
-      if(!n){err.textContent=T('errNombre');nom.focus();return}
-      if(!u){err.textContent=T('errDir');dir.focus();return}
+      if(!n){err.textContent=T('errNombre');sueltaPie();nom.focus();return}
+      if(!u){err.textContent=T('errDir');sueltaPie();dir.focus();return}
       const c=e.target.elements.color.value;alGuardar({nombre:n,url:u,...(c==='logo'?{inicial:false}:{color:+c,inicial:logo})})}},
     el('label',{},T('nombre'),nom),el('label',{},T('direccion'),dir),
     el('fieldset',{},el('legend',{},T('color')),el('div',{class:'colores'},logo?el('label',{},el('input',{type:'radio',name:'color',value:'logo',checked:conLogo,'aria-label':T('suLogo')}),cubo({...a,inicial:false})):null,...COLORES.map((c,i)=>el('label',{},el('input',{type:'radio',name:'color',value:i,checked:!conLogo&&i===color,'aria-label':T('color')+' '+(i+1)}),el('span',{class:'cubo',style:tono(i)}))))),
-    err,el('button',{class:'bot azul',type:'submit'},T('guardar')))}
+    err),comoAnadir(el('button',{class:'bot azul',type:'submit',form:'datos'},T('guardar')))]}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
 function anadir(){
@@ -250,7 +251,7 @@ function anadir(){
     const pon=()=>{const nombre=enIdioma(c[0]),si=D.apps.some(a=>deLista(a.url)===c);b.setAttribute('aria-pressed',si);b.replaceChildren(cubo({nombre,color:c[2],url:enIdioma(c[1])}),el('span',{},nombre),si?el('small',{},T('puesta')):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'}))};
     pon();return el('li',{},b)};
   abreHoja(T('anadir'),el('p',{},T('otraP')),bot('otra','',otra,'mas'),el('p',{},T('anadirP')),el('ul',{class:'catalogo'},...CATALOGO.map(boton)),bot('listo','azul',()=>cierra()))}
-function otra(){paso('otra',otra);abreHoja(T('otra'),formulario(null,o=>{mete(o);cierra();aviso(T('guardada',{n:o.nombre}))}))}
+function otra(){paso('otra',otra);abreHoja(T('otra'),...formulario(null,o=>{mete(o);cierra();aviso(T('guardada',{n:o.nombre}))}))}
 
 // Grupos: lista de grupos > apps de ese grupo. También se elige desde las opciones de cada app.
 // Con «g», cambia el nombre de ese grupo
@@ -292,7 +293,7 @@ function grupoPara(a){
   abreHoja(a.nombre,el('p',{},T('gDonde')),porFilas(el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),()=>72),comoAnadir(bot('gNinguno','rojo',()=>pon(''))))}
 
 function edita(a){paso('editar',()=>edita(a));
-  abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
+  abreHoja(T('editar'),...formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
 function opciones(a){
   paso('opciones',()=>opciones(a));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
@@ -358,7 +359,7 @@ function idiomas(foco){
 const nota=()=>el('p',{class:'pista'},T('co_nota'));
 const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t} of l)if(t.isConnected)hoja.style.setProperty('--alto',t.offsetHeight+'px')});
 function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
-// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Ninguno»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
+// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver», «Ninguno», «Guardar»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
 // Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
 const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
 function sueltaPie(){const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
