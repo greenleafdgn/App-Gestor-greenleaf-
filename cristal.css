@@ -27,6 +27,14 @@
 :root.transparente{--difu:none;--maciza:100%;--vidrio0:none;--humo:none;--niebla:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.06));
   --hondo:inset 0 0 12px rgba(70,62,48,.15),0 3px 7px rgba(50,42,28,.16)}
 
+/* Ajustes > Personalizar > Botones > «Cristal 3D» (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
+   pieza-panel.webp, para casillas y cápsulas; pieza-gota.webp, encima de los redondos. La clase la pone colores.js */
+:root.macizo{--aro1:url(cristal/pieza-panel.webp);--aro2:var(--aro1);--gota1:linear-gradient(transparent,transparent);--gota2:var(--gota1);--luz:url(cristal/pieza-gota.webp);
+  --difu:blur(1.5px) saturate(1.15);--maciza:86%;--vidrio0:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2));--humo:linear-gradient(160deg,rgba(18,24,44,.04),rgba(18,24,44,.16));
+  --hondo:0 1px 1px rgba(40,34,30,.3),0 7px 9px -3px rgba(40,34,30,.4),0 4px 5px -1px rgba(255,255,255,.55)}
+.macizo .ficha{--hondo:0 1px 1px rgba(40,34,30,.3),0 4px 5px -2px rgba(40,34,30,.38)}
+.macizo :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(30,24,30,.4),0 .16em .2em -.04em rgba(30,24,30,.42),0 .1em .14em rgba(255,255,255,.4)}
+
 /* ---- Casillas y cápsulas ---- */
 :is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) stretch;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
 #lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
@@ -81,6 +89,8 @@ body .insB.gr{--r:35px}
 .gama .opaco{--vidrio:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25))}
 .gama .opaco.noche{--vidrio:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12))}
 .gama .transparente{--vidrio:none}
+.gama .macizo{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
+.gama .macizo.noche{--envidrio:#fff}
 .gama h2{grid-column:1/-1;margin:10px 0 0}
 /* Con figuras, cada casilla enseña un trozo distinto del dibujo (en %, a los demás estilos no les afecta) */
 :is(#lista li,.tira>*):nth-child(5n+1){background-position:8% 22%}
@@ -93,7 +103,7 @@ body .insB.gr{--r:35px}
 .red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 1px 2px rgba(24,18,36,.4),0 5px 8px -1px rgba(24,18,36,.28)}
 .red svg{stroke-width:2.7}
 /* La luz pasa por encima de lo que lleva el botón */
-:is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:url(cristal/luz.svg) 0 0/100% 100%}
+:is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:var(--luz,url(cristal/luz.svg)) 0 0/100% 100%}
 :is(.red,.redes>*,.oye){position:relative}
 .redes svg{stroke-width:2.3}
 /* Cada red con sus colores: Instagram, YouTube y TikTok */
@@ -195,3 +205,7 @@ main{gap:0;margin-top:0}
 .sueltos{margin-top:10px}
 .sueltos legend{font-size:1.15em}
 .sueltos .colores:has(label:nth-child(5):last-child){grid-template-columns:repeat(5,1fr);gap:12px 0}
+/* Con «Cristal 3D», los tres puntos no pisan el canto */
+.macizo #lista.cuadros .lis:last-child{left:5px}
+.macizo .orden .red::after{background-position:center;background-size:40px 40px;background-repeat:no-repeat}
+.gama .mini:not(.macizo){--aro1:url(cristal/panel.svg);--aro2:url(cristal/panel-color.svg)}

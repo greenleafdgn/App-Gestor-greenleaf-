@@ -21,8 +21,8 @@ const legible=(c,tonos)=>lleva([c],peor(BLANCO,tonos)>peor(NEGRO,tonos)?BLANCO:N
 // Estilos de texto: clave de i18n.js (le_…) y letra (fuentes/fuentes.css); la primera, «A mano», es la de serie (Julio, 29-12-2026). El título «Gestal» no cambia
 const LETRAS={mano:'"Caveat Brush","Lora",cursive',clasica:'"Lora",Georgia,serif',redonda:'"Nunito",sans-serif',moderna:'"Outfit",sans-serif',divertida:'"Fredoka",sans-serif',facil:'"Atkinson Hyperlegible",sans-serif'};
 // GAMA de botones (Ajustes > Personalizar > Botones; Julio, 29-12-2026): clave de i18n.js y, en los teñidos, c: sus dos tonos; a: los tonos del botón principal y
-// del elegido, y su brillo; ta: lo escrito en ellos, si no es blanco; o: lo que tapa, en % (los de los cubos del logo, casi macizos). Los dos primeros, sin teñir, están en cristal.css
-const GAMA={opaco:['cr_opaco'],transparente:['cr_transparente'],
+// del elegido, y su brillo; ta: lo escrito en ellos, si no es blanco; o: lo que tapa, en % (los de los cubos del logo, casi macizos). Los tres primeros, sin teñir, están en cristal.css
+const GAMA={opaco:['cr_opaco'],macizo:['cr_macizo'],transparente:['cr_transparente'],
   ahumado:['cr_ahumado',{c:['#3a3e4d','#1b1e29'],a:['#3a3996','#2d2c86','#6f6af0'],o:74}],
   nacar:['cr_nacar',{c:['#ffffff','#efe9f6'],a:['#3a3996','#2d2c86','#5a55e0'],o:80}],
   celeste:['es_celeste',{c:['#d3ecfc','#a3d0f0'],a:['#1f64a6','#174f88','#4fb0f5'],o:76}],
@@ -79,7 +79,7 @@ function aplica(){
   if(tinte&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
   if(v.envidrio)v.envacio=v.envidrio;
   if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');r.classList.toggle('transparente',D.cristal==='transparente');for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');for(const k of ['transparente','macizo'])r.classList.toggle(k,!D.botones&&D.cristal===k);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Colores sueltos de cada parte: nombre (clave col_… de i18n.js) y color. En el texto, el primero es el de siempre
