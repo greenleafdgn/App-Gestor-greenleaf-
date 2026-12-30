@@ -104,7 +104,7 @@ const bot=(k,cl,fn,d)=>el('button',{class:'bot '+cl,type:'button',onclick:fn},d?
 let reloj=0;
 function aviso(texto,accion,fn){
   clearTimeout(reloj);$('aviso').replaceChildren(el('span',{},texto),...(accion?[el('button',{type:'button',onclick(){$('aviso').replaceChildren();fn()}},accion)]:[]));
-  reloj=setTimeout(()=>$('aviso').replaceChildren(),accion?8000:3500)}
+  reloj=setTimeout(()=>$('aviso').replaceChildren(),accion?4000:2500)}
 
 // ---- MENÚ DE ORDENAR: se abre junto a su botón, hacia abajo o hacia arriba según el sitio que haya ----
 const ORDENES=[['nombre','oNombre'],['uso','oUso'],['nuevas','oNuevas'],['mio','oMio']];
