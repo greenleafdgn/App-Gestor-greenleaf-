@@ -289,7 +289,7 @@ function quitaGrupo(g){
 function grupoPara(a){
   paso('mover',()=>grupoPara(a));
   const pon=g=>{a.grupo=g;asegura(g);guarda();opciones(a)};
-  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),comoAnadir(bot('gNinguno','',()=>pon(''))))}
+  abreHoja(a.nombre,el('p',{},T('gDonde')),el('ul',{class:'catalogo'},...todosGrupos().map(g=>fila(cuboGrupo(g),nomGrupo(g),a.grupo===g,'',()=>pon(g)))),comoAnadir(bot('gNinguno','rojo',()=>pon(''))))}
 
 function edita(a){paso('editar',()=>edita(a));
   abreHoja(T('editar'),formulario(a,o=>{if(o.url!==a.url)delete a.logo;Object.assign(a,o);guarda();cierra();aviso(T('guardada',{n:a.nombre}))}))}
