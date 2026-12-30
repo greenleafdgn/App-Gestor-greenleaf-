@@ -293,7 +293,9 @@ function ajustes(){
   const ins=el('button',{type:'button'});
   // La ventana de instalar va en la página: antes se cierra esta
   ins.addEventListener('click',()=>cierra());INSTALAR.boton(ins);
-  abreHoja(T('ajustes'),ins,bot('personalizar','',personalizar,'paleta'),bot('idiomas','',idiomas,'mundo'))}
+  // Todo junto, sin pasar por «Personalizar»: son pocos botones (Julio, 30-12-2026)
+  abreHoja(T('ajustes'),ins,bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),bot('idiomas','',idiomas,'mundo'),
+    COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();ajustes()}):null)}
 // La «i» del encabezado (Julio, 29-12-2026; antes estaba en Ajustes)
 // La «i»: una leyenda encima de la misma pantalla, sin cambiar a otra. Se quita tocando fuera, otra vez la «i» o con Escape
 let leyenda=null;
@@ -316,10 +318,6 @@ function idiomas(foco){
       return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),lang:region,onclick(){const y=hoja.scrollTop;I18N.pon(c);idiomas(true);hoja.scrollTop=y}},
         el('span',{class:'cubo sigla',style:tono(i),'aria-hidden':'true'},c==='zh'?'中':c.toUpperCase()),el('span',{},nombre),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})));
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
-
-// Lo que cada persona puede cambiar a su gusto: cada cosa, con sus estilos y sus colores, en un solo sitio (Julio, 29-12-2026)
-function personalizar(){paso('personalizar',personalizar);abreHoja(T('personalizar'),bot('co_fondo','',estilos,'estilos'),bot('cristal','',cristal,'gota'),bot('co_texto','',letras,'letra'),
-  COLOR.cambiado?bot('co_serie','',()=>{COLOR.deSerie();personalizar()}):null)}
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. Se ven al momento; colores.js los guarda y cuida que se lea bien.
 // Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
