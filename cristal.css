@@ -188,8 +188,8 @@ main{gap:0;margin-top:0}
 #leyendaFondo{position:fixed;inset:0;z-index:19}
 /* «Añadir apps», un milímetro más arriba */
 #anadir,.como-anadir .bot{position:relative;top:-4px}
-/* En pantallas bajas no caben todos los botones encima: va detrás de ellos, como «Añadir apps» */
-@media(max-height:740px){.como-anadir{position:static}.como-anadir::before{display:none}}
+/* Si no cabe todo encima, va detrás, como «Añadir apps»: lo mide sueltaPie() en app.js */
+.como-anadir.suelto{position:static}.como-anadir.suelto::before{display:none}
 
 /* Colores sueltos, debajo de los estilos */
 .sueltos{margin-top:10px}

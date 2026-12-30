@@ -224,7 +224,7 @@ function abreHoja(titulo,...cuerpo){
   $('hojaC').replaceChildren(el('div',{class:'arriba'},el('h2',{id:'hojaT',tabindex:'-1'},titulo),el('button',{class:'red',type:'button','aria-label':T(pila.length>1?'volver':'cerrar'),html:dib('cierra'),onclick:atras})),
     el('div',{class:'cuerpo'},...cuerpo.filter(c=>c!==f)),f||pie);f?.append(pie);
   if(!hoja.open){hoja.showModal();document.body.style.overflow='hidden'}
-  hoja.scrollTop=0;$('hojaT').focus({preventScroll:true})}
+  sueltaPie();hoja.scrollTop=0;$('hojaT').focus({preventScroll:true})}
 // Escape y el botón «atrás» del móvil, igual. Si se pulsa atrás dos veces sin tocar nada, el navegador cierra sin preguntar: se reabre
 hoja.addEventListener('cancel',e=>{if(pila.length>1&&e.cancelable){e.preventDefault();atras()}});
 hoja.addEventListener('close',()=>{if(pila.length>1){hoja.showModal();return atras()}pila=[];document.body.style.overflow='';$('hojaC').replaceChildren();if(alCerrar){alCerrar();alCerrar=null}pinta()});
@@ -296,9 +296,8 @@ function opciones(a){
   paso('opciones',()=>opciones(a));
   const ab=enlace(a,T('abrir'));ab.className='bot azul';
   // «Quitar de Gestal», fijo abajo y en el mismo sitio que «Añadir apps» en la pantalla principal (Julio, 30-12-2026); su nota va encima
-  const quita=fijo(el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')),
+  const quita=comoAnadir(el('p',{class:'centro',style:'font-size:18px;font-weight:500'},T('quitarP')),
     bot('quitar','rojo',()=>{const p=D.apps.indexOf(a);D.apps.splice(p,1);guarda();cierra();aviso(T('quitada',{n:a.nombre}),T('deshacer'),()=>{D.apps.splice(p,0,a);guarda();pinta()})}));
-  quita.classList.add('como-anadir');
   abreHoja(a.nombre,cubo(a,'grande'),ab,
     bot('caract','',()=>caracteristicas(a)),
     bot('editar','',()=>edita(a)),
@@ -320,7 +319,7 @@ function caracteristicas(a){
     ...(APPLE?[el('h2',{},T('cDesins')),pasos('cI1','cI2','cI3')]
       :[...(propia?[]:[el('a',{class:'bot azul',href,target:href===web?'_blank':undefined,rel:'noopener'},T(id?'cPlay':'cBusca')),el('p',{},T(id?'cPlayP':'cBuscaP'))]),
         el('h2',{},T('cAjustes')),pasos('cA1','cA2','cA3','cA4'),el('p',{},T('cAjustesP'))]),
-    bot('volver','',()=>opciones(a)))}
+    comoAnadir(bot('volver','',()=>opciones(a))))}
 
 function ajustes(){
   paso('ajustes',ajustes);
@@ -358,6 +357,11 @@ function idiomas(foco){
 const nota=()=>el('p',{class:'pista'},T('co_nota'));
 const mideFijo=window.ResizeObserver&&new ResizeObserver(l=>{for(const {target:t} of l)if(t.isConnected)hoja.style.setProperty('--alto',t.offsetHeight+'px')});
 function fijo(...cosas){const f=el('div',{class:'fijo'},cosas.length?el('div',{class:'cuerpo'},...cosas):null);mideFijo?.disconnect();mideFijo?.observe(f);return f}
+// El botón de abajo de las pantallas de una app («Quitar de Gestal», «Volver»), en el mismo sitio que «Añadir apps» (Julio, 30-12-2026).
+// Si lo de encima no cabe entero en la pantalla, no se queda fijo: va detrás, para no tapar nada
+const comoAnadir=(...c)=>{const f=fijo(...c);f.classList.add('como-anadir');return f};
+function sueltaPie(){const f=$('hojaC').querySelector('.como-anadir');if(f)f.classList.toggle('suelto',hoja.scrollHeight>hoja.clientHeight+1)}
+addEventListener('resize',sueltaPie);document.fonts?.addEventListener?.('loadingdone',sueltaPie);
 
 // La lista de opciones que va encima del pie fijo se desliza sola y siempre enseña filas enteras, nunca cortadas por el pie (Julio, 30-12-2026).
 // Si caben todas, se quedan a su tamaño; si no, las que quepan se reparten el alto. «ideal» da el alto de una fila. Sin flecha (Julio, 21:41).
