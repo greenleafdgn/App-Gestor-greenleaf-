@@ -364,9 +364,10 @@ function info(){
   const b=$('info').getBoundingClientRect(),c=$('info').parentElement.getBoundingClientRect();
   leyenda=el('div',{id:'leyenda',role:'status'},el('strong',{},T('info')),el('p',{},T('queEs')));
   leyenda.style.cssText=`top:${b.bottom+scrollY+10}px;left:${c.left}px;width:${c.width}px`;
-  leyenda.style.setProperty('--pico',b.left+b.width/2-c.left+'px');
-  // Debajo, un fondo invisible: tocar fuera solo cierra, sin abrir lo que haya detrás
-  document.body.append(el('div',{id:'leyendaFondo',onclick:cierraLeyenda}),leyenda);$('info').setAttribute('aria-expanded','true')}
+  // Debajo, un fondo que difumina la pantalla: tocar fuera solo cierra, sin abrir lo que haya detrás
+  document.body.append(el('div',{id:'leyendaFondo',onclick:cierraLeyenda}),leyenda);$('info').setAttribute('aria-expanded','true');
+  // Si no cabe debajo de la «i», sube lo justo para verse entera
+  leyenda.style.top=Math.max(16,Math.min(b.bottom+10,innerHeight-leyenda.offsetHeight-16))+scrollY+'px'}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cierraLeyenda()});
 addEventListener('resize',cierraLeyenda);
 

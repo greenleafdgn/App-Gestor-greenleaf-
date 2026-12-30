@@ -189,12 +189,11 @@ main{gap:0;margin-top:0}
 #conApps #lista.tope{margin-top:12px}
 /* «Mi menú», con el texto igual de grande que «Todas» y «Favoritas», en todos los idiomas */
 .fichas .ficha.nueva{gap:2px;padding-inline:2px;font-size:clamp(14px,4.8cqw,19px)}
-/* La leyenda de la «i»: letra blanca sobre cristal oscuro, con un pico que señala el botón */
-#leyenda{position:absolute;z-index:20;padding:16px 20px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.45);background:rgba(22,30,46,.95);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);font-size:19px;line-height:1.35}
-#leyenda strong{display:block;font-size:22px;margin-bottom:6px}
-#leyenda p{margin:0}
-#leyenda::before{content:"";position:absolute;top:-8px;left:calc(var(--pico) - 8px);width:15px;height:15px;transform:rotate(45deg);background:inherit;border-left:1px solid rgba(255,255,255,.45);border-top:1px solid rgba(255,255,255,.45)}
-#leyendaFondo{position:fixed;inset:0;z-index:19}
+/* La leyenda de la «i», del mismo material que los botones y el encabezado; detrás, la pantalla se difumina para que se lea bien */
+#leyenda{--r:32px;position:absolute;z-index:20;padding:24px 30px 26px;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box,color-mix(in srgb,var(--liso,#c3c5c7) 45%,transparent) border-box;box-shadow:var(--hondo),0 12px 26px -6px rgba(20,24,36,.35);font-size:19px;line-height:1.35}
+#leyenda strong{display:block;font-size:24px;margin-bottom:8px}
+#leyenda p{margin:0;text-wrap:pretty}
+#leyendaFondo{position:fixed;inset:0;z-index:19;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 /* «Añadir apps», un milímetro más arriba */
 #anadir,.como-anadir .bot{position:relative;top:-4px}
 /* Si no cabe todo encima, va detrás, como «Añadir apps»: lo mide sueltaPie() en app.js */
