@@ -177,25 +177,32 @@ function nombres(){
   while((q=q.filter(x=>x.px>10&&x.n.getBoundingClientRect().bottom>x.c.getBoundingClientRect().bottom-x.pie+1)).length)q.forEach(x=>x.n.style.fontSize=(x.px-=.5)+'px')}
 // Sin casillas cortadas abajo y con la misma distancia entre los grupos, hasta «Añadir apps» incluido (--sep).
 // «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
-function filas(){casillas();nombres()}
+function filas(){casillas();iguala();nombres()}
+// Los redondeos y el alto del pie dejan unos píxeles de diferencia entre lo de encima y lo de debajo de «Añadir apps»: se reparten
+function iguala(){
+  if(busca||filtro!=='todas')return;
+  const l=$('lista'),abajo=document.querySelector('.abajo'),b=$('anadir').getBoundingClientRect(),red=abajo.querySelector('.redes>*').getBoundingClientRect(),t=l.getBoundingClientRect().top;
+  const n=l.classList.contains('tope')?l.scrollTop+parseFloat(l.style.maxHeight):1e9,fin=Math.max(0,...[...l.children].map(x=>x.offsetTop-l.firstElementChild.offsetTop+x.offsetHeight).filter(y=>y<=n+1));
+  const fila=l.firstElementChild?l.firstElementChild.getBoundingClientRect().top+fin:t,d=(b.top-fila)-(red.top-b.bottom);
+  if(fin&&Math.abs(d)<14)document.documentElement.style.setProperty('--pie',(getComputedStyle(abajo).position==='sticky'?d/2:d)+'px')}
 function casillas(){
   cabe();
   const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo'),raiz=document.documentElement;
   // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar
-  const todo=!busca&&filtro==='todas';if(todo){raiz.style.removeProperty('--sep');raiz.style.removeProperty('--celda')}
+  const todo=!busca&&filtro==='todas';if(todo){for(const v of ['--sep','--celda','--pie'])raiz.style.removeProperty(v)}
   l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
   if(!li||$('conApps').hidden||matchMedia('(max-height:560px)').matches)return;
   let alto=li.offsetHeight;const ancho=li.offsetWidth,hueco=parseFloat(getComputedStyle(l).rowGap)||0;let paso=alto+hueco;const
     boton=()=>innerHeight-abajo.offsetHeight+parseFloat(getComputedStyle(abajo).paddingTop),arriba=()=>l.getBoundingClientRect().top+scrollY;
   if(todo){
-    // Cinco distancias iguales: cuatro entre los grupos y una encima de «Añadir apps»
-    const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,libre=boton()-arriba()+4*g0;
+    // Seis distancias iguales (siete con el botón de instalar a la vista): cuatro entre los grupos, una encima de «Añadir apps» y otra debajo, hasta las redes (Julio, 30-12-2026)
+    const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,k=$('instalar').offsetHeight?7:6,libre=boton()-arriba()+(k-1)*g0;
     // En cuadros, si con las casillas hasta un quinto más bajas cabe otra fila, se bajan lo justo
     if(l.classList.contains('cuadros')){
-      const sitio=libre-5*14+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/3));
+      const sitio=libre-k*14+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/3));
       if(n>0){raiz.style.setProperty('--celda',Math.min(1,(sitio/n-hueco)/ancho).toFixed(3));alto=li.offsetHeight;paso=alto+hueco}}
-    const caben=Math.floor((libre-5*10+hueco)/paso);
-    if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/5)+'px')}
+    const caben=Math.floor((libre-k*10+hueco)/paso);
+    if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/k)+'px')}
   const libre=boton()-(parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0)-arriba();
   if(l.offsetHeight<=libre+1)return;
   let n=Math.floor((libre+hueco+1)/paso);
