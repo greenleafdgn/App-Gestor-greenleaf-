@@ -9,7 +9,9 @@ const SERIE={fondo:['#577ba9','#42648f','#2b4872'],metal:['#eef2f6','#c4d3e3','#
 // (desconchado.webp), para que se note el cristal; el primero, además, los tres cubos del logo
 // como manchas (manchas.webp) y otra rojiza detrás del botón de Ajustes (mancha-roja.webp); se reconocen por su color, que solo cambia en una cifra
 const CUBOS='#bfc1c2',GASTADO='#bfc1c3',AZUL='#42648f',CREMA='#dcd6c9';
-const ESTILOS=[['cubos',CUBOS],['gastado',GASTADO],['plata','#d3d7dc'],['perla','#f0eeea'],['crema',CREMA],['melocoton','#f0d3b8'],['rosa','#ecd0d0'],['lavanda','#d9d2ea'],['celeste','#c6dcec'],['agua','#c8e0d4'],['azul',AZUL],['noche','#1d2440']];
+// Los dibujados (30-12-2026): una imagen de pantalla completa en fondos/. Se reconocen por su color, del que salen los tonos de lo que se escribe encima
+const DIBUJOS=[['marfil','#ece4d5'],['azulgastado','#2f62a4'],['granategastado','#7f1d45'],['oro','#d9b25c'],['nochecubos','#242a34'],['hormigon','#b9b8b4'],['marmol','#f1efec'],['hojas','#e3dcc8'],['acuarela','#f0e6e4'],['seda','#4a2a70'],['luces','#141a3a'],['pared','#c5ced8']],DIBUJO=Object.fromEntries(DIBUJOS.map(([n,c])=>[c,n]));
+const ESTILOS=[['cubos',CUBOS],['gastado',GASTADO],['plata','#d3d7dc'],['perla','#f0eeea'],['crema',CREMA],['melocoton','#f0d3b8'],['rosa','#ecd0d0'],['lavanda','#d9d2ea'],['celeste','#c6dcec'],['agua','#c8e0d4'],['azul',AZUL],['noche','#1d2440'],...DIBUJOS];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mezcla=(a,b,n)=>{const x=rgb(a),y=rgb(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*n).toString(16).padStart(2,'0')).join('')};
 const luz=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
@@ -56,7 +58,7 @@ function tenido(k,c){
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
-  return {usado,t,tonos,css:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
+  return {usado,t,tonos,css:DIBUJO[c]?`url(fondos/${DIBUJO[c]}.webp) 50% 0/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};const tonos=()=>D.tonos||={},puesto=()=>D.cristal||'macizo';
 try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='macizo'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal;
   // El color de cada material (tonos). El color suelto de antes pasa a ser el del cristal
