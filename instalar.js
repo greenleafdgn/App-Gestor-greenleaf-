@@ -71,7 +71,7 @@ const PASOS={
   android:()=>paso(1,pantalla(aro(165,32,16)+puntos(165,32,1)),'insA1')+paso(2,menu(T('insDibMas'),MAS),'insA2','insA2n')+paso(3,ventana(T('insDibInstalar')),'insA3'),
   ipad:()=>paso(1,pantalla(aro(165,32,17)+compartir(165,31,1)),movil?'insP1m':'insP1',movil?'insP1mn':'')+paso(2,menu(T('insDibMasI'),MAS),'insP2','insP2n')+paso(3,ventana(T('insDibAnadir')),'insP3','insP3n'),
   // Dentro de otra app: el menú de los tres puntos cambia de sitio según la app, por eso se dibujan los puntos grandes y no un lugar
-  app:()=>paso(1,svg(aro(58,65,36)+`<g transform="translate(58 65) scale(2)">${puntos(0,0,0)}</g>`+aro(146,65,36)+`<g transform="translate(146 65) scale(2)">${puntos(0,0,1)}</g>`),'insD1','insD1n')
+  app:()=>paso(1,svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill="#e3eaf1" stroke="${TINTA}" stroke-width="3"/>`+aro(58,65,36)+`<g transform="translate(58 65) scale(2)">${puntos(0,0,0)}</g>`+aro(146,65,36)+`<g transform="translate(146 65) scale(2)">${puntos(0,0,1)}</g>`),'insD1','insD1n')
     +paso(2,menu(T('insDibNavegador'),MUNDO),'insD2','insD2n')
     +paso(3,svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill="#e3eaf1" stroke="${TINTA}" stroke-width="3"/><rect x="22" y="37" width="156" height="56" rx="28" fill="rgba(255,190,60,.3)" stroke="${ORO}" stroke-width="4"/>${texto(T(movil?'insDibBotonM':'insDibBoton'),100,65,16,TINTA,'middle')}`),'insD3')
 };

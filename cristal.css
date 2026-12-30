@@ -265,3 +265,21 @@ h1{font-size:44px;line-height:1.02}
 .prieta .quien .cubo{width:42px;height:42px;font-size:23px}
 .vacio.junta{padding-block:12px}
 .vacio.junta .bot{margin-top:8px}
+/* Todo del mismo material que los botones (Julio, 30-12-2026, 23:52): el recuadro de «no hay apps», el aviso con «Deshacer», los pasos de instalar y los campos de escribir */
+.vacio,#aviso,body #insV li,.cuerpo input:not([type=radio],[type=color]){border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo);-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+.vacio{--r:32px;padding:26px 28px 24px}
+.vacio :is(strong,p){text-wrap:balance}
+/* El aviso va encima de las casillas: más fondo y más difuminado, para que se lea */
+#aviso{--r:28px;padding:16px 24px;background:var(--vidrio) border-box,color-mix(in srgb,var(--liso,#c3c5c7) 72%,transparent) border-box;box-shadow:var(--hondo),0 12px 26px -6px rgba(20,24,36,.45);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+#aviso button{--r:22px;flex:none;padding:6px 20px;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro2) 200/var(--r) var(--rep,stretch);color:var(--enazul);background:var(--tapa,linear-gradient(var(--azul1),var(--azul))) border-box}
+body #insV li{--r:30px;padding:20px 22px}
+body #insV li small{color:inherit}
+body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%,var(--azul)}
+.cuerpo input:not([type=radio],[type=color]){--r:27px;padding-inline:24px}
+.cuerpo input::placeholder{color:inherit;opacity:.72}
+@media(orientation:portrait) and (min-width:560px){body #insV li{padding:18px 26px 18px 70px}}
+.vacio .bot{color:var(--envidrio)}
+.vacio.junta{padding-block:17px 13px}
+.vacio.junta p{margin-top:4px;line-height:1.2}
+#aviso{padding-inline:22px;gap:12px}
+#aviso button{padding-inline:17px}
