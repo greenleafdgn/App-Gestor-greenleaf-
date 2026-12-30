@@ -258,7 +258,7 @@ function nuevoGrupo(fn,g){
   const i=el('input',{type:'text',maxlength:'24',autocomplete:'off'}),suyo=g?nomGrupo(g):'';i.value=suyo;
   return el('form',{class:'cuerpo',style:'margin:0',novalidate:true,onsubmit(e){e.preventDefault();
       const t=i.value.replace(/^[#\s]+/,'').trim(),n=g&&t&&normal(t)===normal(suyo)?(t===suyo?g:t):grupoDe(t);if(n)fn(n);else i.focus()}},
-    g?null:el('h2',{},T('gNuevo')),el('label',{},T('gNombre'),i),el('button',{class:'bot azul',type:'submit'},T(g?'guardar':'gCrear')))}
+    el('label',{},T('gNombre'),i),el('button',{class:'bot azul',type:'submit'},T(g?'guardar':'gCrear')))}
 const fila=(cub,nombre,si,nota,fn)=>el('li',{},el('button',{type:'button','aria-pressed':String(si),onclick:fn},cub,el('span',{},nombre),nota?el('small',{},nota):'',el('span',{html:dib(si?'bien':'mas'),style:'display:flex'})));
 const cuboGrupo=g=>cubo({nombre:nomGrupo(g),color:[...g].reduce((s,x)=>s+x.codePointAt(0),0)%8});
 function grupos(){
