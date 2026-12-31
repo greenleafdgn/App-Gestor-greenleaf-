@@ -421,16 +421,18 @@ function porFilas(lista,ideal){
 
 // Colores sueltos de una parte (fondo o texto), debajo de sus estilos. En Fondo, Botones y Texto, mismo título y mismos círculos (Julio, 30-12-2026). Se ven al momento; colores.js los guarda y cuida que se lea bien.
 // Al elegir uno se llama a «elige», y «limpia» quita la marca cuando se toca un estilo
-// Son los mismos colores en las tres (Julio, 30-12-2026). En Botones y Texto, tocar otra vez la opción marcada quita el color; la nota lo dice cuando hay uno
+// Son los mismos colores en las tres (Julio, 30-12-2026), y delante el preestablecido de cada fondo, botón o texto. En Botones y Texto, tocar otra vez la opción marcada también quita el color
 function sueltos(p,elige){
   const lista=COLOR.lista.fondo,suelto=()=>p==='botones'?COLOR.tono:COLOR.suelto(p),pista=nota(),caja=el('fieldset',{class:'sueltos'});
-  const di=()=>pista.textContent=T(p!=='fondo'&&suelto()?'co_quita':'co_nota');
+  const di=()=>pista.textContent=T(suelto()?'co_quita':'co_nota');
   const pon=c=>{if(p==='botones')COLOR.ponTono(c);else COLOR.pon(p,c);di();elige?.()};
   function pinta(){
     const ya=suelto(),suyo=!!ya&&!lista.some(c=>c[1]===ya),tinte=c=>cubo.style.background=c?'var(--gota2,none) 0 0/100% 100%,'+c:'';
     const otro=el('input',{type:'color',value:ya||lista[0][1],class:suyo?'va':undefined,'aria-label':T('col_otro')}),cubo=el('span',{class:'cubo otro',html:dib('mas')});if(suyo)tinte(ya);
     const radios=lista.map(([n,c])=>el('label',{},el('input',{type:'radio',name:'c_'+p,value:c,checked:c===ya,'aria-label':T('col_'+n),onchange(){otro.classList.remove('va');tinte('');pon(c)}}),el('span',{class:'cubo',style:'--c:'+c})));
     otro.addEventListener('input',()=>{radios.forEach(l=>l.firstChild.checked=false);otro.classList.add('va');tinte(otro.value);pon(otro.value)});
+    // El primero, el preestablecido, para volver fácil (Julio, 31-12-2026)
+    const o=COLOR.original(p);radios.unshift(el('label',{},el('input',{type:'radio',name:'c_'+p,value:'original',checked:!ya,'aria-label':T(o.n),onchange(){otro.classList.remove('va');tinte('');pon(o.c)}}),el('span',{class:'cubo',style:'background:var(--gota2,none) 0 0/100% 100%,'+o.css})));
     caja.replaceChildren(el('legend',{},T('col_otro')),el('div',{class:'colores'},...radios,el('label',{},otro,cubo)));di()}
   pinta();
   return {pinta,caja:fijo(caja,pista)}}
@@ -440,7 +442,7 @@ function estilos(){
   paso('fondo',estilos);
   const ya=COLOR.elegido('fondo'),todos=COLOR.estilos.map(({n,c,css},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(c===ya),onclick(){COLOR.pon('fondo',c);mas.pinta();todos.forEach((b,k)=>b.setAttribute('aria-checked',String(k===i)))}},
     el('span',{class:'mini',style:'background:'+css,'aria-hidden':'true'},el('b',{html:dib('bien')})),el('span',{},T('es_'+n))));
-  const mas=sueltos('fondo',()=>todos.forEach(b=>b.setAttribute('aria-checked','false')));
+  const mas=sueltos('fondo',()=>todos.forEach((b,i)=>b.setAttribute('aria-checked',String(COLOR.estilos[i].c===COLOR.elegido('fondo')))));
   const lista=porFilas(el('div',{class:'estilos',role:'radiogroup','aria-label':T('co_fondo')},...todos),n=>todos[0].offsetWidth*1.25+8+n);
   abreHoja(T('co_fondo'),lista,mas.caja);lista.mide()}
 

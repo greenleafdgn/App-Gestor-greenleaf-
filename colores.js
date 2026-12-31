@@ -77,7 +77,7 @@ function papel(c,mini){
   const tonos=usado?['#e4e5e5',c,'#94979a','#85888b']:c===AZUL?SERIE.fondo:c===CREMA?['#e6e1d7',c,'#cfc8ba']:lleva([mezcla(c,BLANCO,claro?.4:.14),c,mezcla(c,NEGRO,claro?.1:.3)],claro?BLANCO:NEGRO,x=>peor(t,x)>=4.5);
   return {usado,t,tonos,foto:!!FOTO[c],css:FOTO[c]?`url(fondos/${FOTO[c]}.webp) 50% 50%/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:DIBUJO[c]?`url(fondos/${DIBUJO[c]}.webp) 50% 0/cover no-repeat,linear-gradient(${tonos[1]},${tonos[1]})`:(usado?`url(desgastado.webp) 0 0/${mini?260:600}px,`:'')+(c===CUBOS?`url(mancha-roja.webp) ${mini?'112% -4%/46%':'calc(50vw + min(50vw - 100px,113px) - 100px) calc(max(16px,env(safe-area-inset-top)) + 142px + var(--sep,14px) + var(--sep,14px))/200px'} auto no-repeat,url(manchas.webp) 50% ${mini?'80%/125%':'62%/min(128vw,860px)'} auto no-repeat,`:'')+(usado?`url(desconchado.webp) 50% 0/${mini?'150%':'560px'} auto no-repeat,`:'')+`linear-gradient(160deg,${tonos[0]},${tonos[1]} 55%,${tonos[2]})`}}
 let D={};const tonos=()=>D.tonos||={},puesto=()=>D.cristal||'macizo';
-try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='macizo'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal;
+try{const g=JSON.parse(localStorage.getItem(CLAVE));for(const p of PARTES)if(/^#[0-9a-f]{6}$/i.test(g?.[p]))D[p]=g[p].toLowerCase();if(ESTILOS.some(e=>e[1]===g?.base))D.base=g.base;if(Object.hasOwn(LETRAS,g?.letra))D.letra=g.letra;if(g?.cristal!=='macizo'&&Object.hasOwn(GAMA,g?.cristal))D.cristal=g.cristal;
   // El color de cada material (tonos). El color suelto de antes pasa a ser el del cristal
   const to=g?.tonos||(g?.botones?{macizo:g.botones}:{});if(g?.botones)delete D.cristal;D.tonos=Object.fromEntries(Object.entries(to).filter(([k,c])=>Object.hasOwn(GAMA,k)&&/^#[0-9a-f]{6}$/i.test(c)))}catch(e){}
 function aplica(){
@@ -116,8 +116,15 @@ window.COLOR={
   // El color suelto que está puesto; vacío si manda un estilo
   suelto:p=>p==='texto'?D.texto||'':p==='fondo'&&ESTILOS.some(e=>e[1]===COLOR.elegido(p))?'':D[p]||'',
   get cambiado(){return PARTES.some(p=>D[p])||!!D.cristal||!!Object.keys(tonos()).length},
-  pon(p,c){if(c===(p==='fondo'?CUBOS:p==='texto'?TINTA:''))delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
-  deSerie(){for(const p of PARTES)delete D[p];delete D.cristal;delete D.tonos;COLOR.guarda()},
+  // El preestablecido, el primer círculo de «Elegir otro color» (Julio, 31-12-2026): el último fondo elegido (D.base), el color propio del botón puesto o el automático del texto.
+  // n: su nombre; c: lo que se guarda al tocarlo; css: cómo se ve
+  original(p){
+    if(p==='fondo'){const c=COLOR.suelto(p)?D.base||CUBOS:COLOR.elegido(p),[n]=ESTILOS.find(e=>e[1]===c);return {n:'es_'+n,c,css:papel(c,true).css}}
+    if(p==='texto'){const c=papel(D.fondo||CUBOS).t;return {n:'col_auto',c:TINTA,css:`linear-gradient(${c},${c})`}}
+    const k=puesto(),v=tenido(k,'');return {n:GAMA[k][0],c:'',css:(v?v.vidrio:'linear-gradient(160deg,rgba(255,255,255,.6),rgba(255,255,255,.15) 60%,rgba(255,255,255,.45))')+','+papel(D.fondo||CUBOS,true).css}},
+  pon(p,c){if(p==='fondo'){const antes=COLOR.elegido(p);if(ESTILOS.some(e=>e[1]===c))delete D.base;else if(antes!==CUBOS&&ESTILOS.some(e=>e[1]===antes))D.base=antes}
+    if(c===(p==='fondo'?CUBOS:p==='texto'?TINTA:''))delete D[p];else D[p]=c.toLowerCase();COLOR.guarda()},
+  deSerie(){for(const p of PARTES)delete D[p];delete D.base;delete D.cristal;delete D.tonos;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: cada material recuerda su color
   get gama(){return Object.entries(GAMA).map(([k,g])=>({k,get n(){return nombre(k)},css:COLOR.miniatura(k)}))},

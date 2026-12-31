@@ -174,8 +174,9 @@ dialog:has(.fijo){overflow-x:hidden;scroll-padding-bottom:calc(var(--alto,200px)
   -webkit-mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px));mask-image:linear-gradient(to top,#000 var(--alto,200px),transparent calc(var(--alto,200px) + 18px))}
 .fijo .sueltos{margin-top:0}
 .fijo .pista{font-size:16px;line-height:1.25;min-height:2.5em}
-/* Los colores, iguales en todas las pantallas: cinco por fila, del mismo tamaño */
-.fijo .colores{grid-template-columns:repeat(5,1fr);gap:8px 0}
+/* Los colores, iguales en todas las pantallas: seis en una fila, del mismo tamaño */
+.fijo .colores{grid-template-columns:repeat(6,1fr);gap:8px 0}
+.fijo .colores .cubo{width:min(54px,calc((100vw - 32px)/6 - 12px));height:auto;aspect-ratio:1}
 @media(max-height:560px){.fijo{position:static}.fijo::before{display:none}}
 /* La lista de opciones, porFilas() en app.js: se desliza sola, por filas enteras */
 @media(min-height:561px){
