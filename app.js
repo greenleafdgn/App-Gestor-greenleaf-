@@ -459,7 +459,7 @@ function letras(foco){
   paso('texto',()=>letras());
   const pie=sueltos('texto').caja,lista=porFilas(el('ul',{class:'catalogo',role:'radiogroup','aria-label':T('letras')},...Object.entries(COLOR.letras).map(([k,familia],i)=>{const si=k===COLOR.letra;
     return el('li',{role:'none'},el('button',{type:'button',role:'radio','aria-checked':String(si),style:'font-family:'+familia,onclick(){const y=hoja.scrollTop,z=lista.scrollTop;if(si)COLOR.pon('texto',COLOR.lista.texto[0][1]);COLOR.ponLetra(k);letras(true);hoja.scrollTop=y;document.querySelector('.desliza').scrollTop=z}},
-      el('span',{class:'cubo sigla muestra',style:tono(i),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),()=>70);
+      el('span',{class:'cubo sigla muestra',style:tono(i%8),'aria-hidden':'true'},'Aa'),el('span',{},T('le_'+k)),si?el('span',{html:dib('bien'),style:'display:flex'}):null))})),()=>70);
   abreHoja(T('co_texto'),lista,pie);lista.mide();
   if(foco===true)$('hojaC').querySelector('[aria-checked=true]').focus({preventScroll:true})}
 
