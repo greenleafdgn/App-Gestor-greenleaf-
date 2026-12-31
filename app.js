@@ -101,7 +101,10 @@ function cubo(a,cl=''){
       else buscaLogo(a.url).then(x=>{if(!x)return;if(a.logo!==x){a.logo=x;guarda()}pon(x,'l-web')})}}
   return e}
 const abre=a=>()=>{a.usos=(a.usos||0)+1;guarda()};
-const enlace=(a,...h)=>el('a',{href:a.url,target:/^http/.test(a.url)?'_blank':undefined,rel:'noopener',onclick:abre(a)},...h);
+// En Android, «whatsapp://send» a secas responde «no se puede abrir»; este abre WhatsApp en «Enviar a…» (probado en el móvil de Julio, 31-12-2026).
+// Solo cambia lo que se abre: lo guardado sigue igual, y en iPhone, también
+const destino=u=>u==='whatsapp://send'&&/Android/i.test(navigator.userAgent)?'intent://send/?text=%20#Intent;scheme=whatsapp;package=com.whatsapp;end':u;
+const enlace=(a,...h)=>el('a',{href:destino(a.url),target:/^http/.test(a.url)?'_blank':undefined,rel:'noopener',onclick:abre(a)},...h);
 const bot=(k,cl,fn,d)=>el('button',{class:'bot '+cl,type:'button',onclick:fn},d?el('span',{html:dib(d),style:'display:flex'}):null,T(k));
 let reloj=0;
 function aviso(texto,accion,fn){
