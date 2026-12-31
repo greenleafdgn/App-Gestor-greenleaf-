@@ -6,7 +6,8 @@
 // Uso: INSTALAR.boton(elemento) prepara un botón (se oculta si la app ya está instalada); INSTALAR.alEntrar() en la presentación.
 // Los textos están en i18n.js (claves ins...). «|» en una clave = salto de línea dentro del dibujo.
 (function(){
-const WEB='gestal.greenleafdgn.com',URL_APP='https://'+WEB+'/';
+// La dirección en la que está abierta: la de GitHub mientras el dominio no esté activado (Julio, 31-12-2026); fuera de esas dos (simulador), la del dominio
+const WEB=/(^|\.)(greenleafdgn\.com|github\.io)$/.test(location.hostname)?(location.host+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''):'gestal.greenleafdgn.com',URL_APP='https://'+WEB+'/';
 const T=(k,v)=>I18N.t(k,v),ua=navigator.userAgent;
 const android=/Android/i.test(ua),ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const movil=/iPhone|iPod/.test(ua)||(android&&Math.min(screen.width,screen.height)<600);
@@ -17,30 +18,31 @@ const dentroDeApp=!instalada()&&[DENTRO.test(ua),android&&/; wv\)/.test(ua),ios&
 const chrome=android&&/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA|OPR|Firefox|DuckDuckGo|; wv\)/.test(ua);
 const INTENT='intent://'+WEB+'/?instalar=1#Intent;scheme=https;package=com.android.chrome;end';
 
-const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:#1f2933;text-align:center;
-  font:700 21px/1.35 "Atkinson Hyperlegible",system-ui,sans-serif;background:linear-gradient(160deg,#eef1f4,#cfd9e3 55%,#aebccb)}
+const css=`#insV{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--sobre);text-align:center;
+  font:700 21px/1.35 var(--letra);background:var(--fondo)}
 #insV.show{display:flex}
 #insV .den{margin:auto;width:100%;max-width:1060px;padding:max(22px,env(safe-area-inset-top)) 20px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px}
 #insV h2{margin:0;font-size:clamp(27px,4.6vmin,38px);line-height:1.15;text-wrap:balance;outline:0}
 #insV p:not(.credit){margin:0;max-width:34em;text-wrap:balance}
 #insV ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-#insV li{position:relative;border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
+#insV li{position:relative;color:var(--tinta);border:1px solid #aeb9c5;border-radius:22px;padding:16px 14px;background:#f8fafb;box-shadow:0 4px 14px rgba(31,41,51,.14);display:flex;flex-direction:column;align-items:center;gap:12px}
 #insV li svg{width:100%;max-width:215px;height:auto;flex:none}
-#insV li small{display:block;margin-top:6px;font-size:18px;font-weight:400;color:#46525e}
-#insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1c3f7c;color:#fff;font-size:24px;line-height:1}
+#insV li small{display:block;margin-top:6px;font-size:18px;font-weight:500;color:var(--gris)}
+#insV .num{position:absolute;left:10px;top:10px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--enazul);font-size:24px;line-height:1}
 @media(max-width:700px){#insV ol{grid-template-columns:1fr}}
+@media(max-width:350px){#insV li svg{max-width:172px}}
 @media(orientation:portrait) and (min-width:560px){#insV ol{grid-template-columns:1fr}#insV li{flex-direction:row;text-align:left;padding:14px 20px 14px 64px;gap:24px}#insV li svg{width:230px}}
 #insV .fila{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-#insV .dir{font-size:24px;color:#1c3f7c;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+#insV .dir{font-size:24px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 #insV .fin{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
 #insV .fin img{width:62px;height:62px;border-radius:15px;box-shadow:0 2px 6px rgba(31,41,51,.35);flex:none}
 #insV .ok:empty{display:none}
 .insB{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px 26px;border-radius:999px;cursor:pointer;text-decoration:none;
-  font:700 21px/1.15 "Atkinson Hyperlegible",system-ui,sans-serif;color:#1f2933;border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
+  font:700 21px/1.15 var(--letra);color:var(--tinta);border:1px solid #7f8d9b;background:linear-gradient(#fff,#d5dde5);
   box-shadow:0 2px 6px rgba(31,41,51,.25),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
-.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:#fff;border-color:#122c5a;background:linear-gradient(#2f62b0,#1c3f7c);box-shadow:0 4px 12px rgba(28,63,124,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.insB.gr{min-height:70px;font-size:24px;padding:8px 34px;color:var(--enazul);border-color:#dbe6f3;background:linear-gradient(var(--azul1),var(--azul));box-shadow:0 4px 12px rgba(31,41,51,.4),inset 0 1px 0 rgba(255,255,255,.45)}
 .insB:active{transform:scale(.97)}
-.insB:focus-visible{outline:4px solid #c77700;outline-offset:4px}
+.insB:focus-visible{outline:4px solid #ffc94d;outline-offset:4px}
 .insB[hidden]{display:none}
 .insB[aria-pressed=false]{opacity:.6}
 .insB svg{width:28px;height:28px;flex:none}`;
@@ -49,7 +51,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 // ---- DIBUJOS (200 x 130): azul acero sobre claro; lo que hay que tocar va en dorado, como los cubos ----
 const ORO='#c77700',TINTA='#1f2933';
 const FLECHA=`<path d="M12 15V4M8 7.5 12 3.5l4 4M8 11H6v9.5h12V11h-2" fill="none" stroke="${TINTA}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-const svg=d=>`<svg viewBox="0 0 200 130" aria-hidden="true" font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-weight="700">${d}</svg>`;
+const svg=d=>`<svg viewBox="0 0 200 130" aria-hidden="true" font-weight="700">${d}</svg>`;
 const texto=(s,x,y,t=14,c=TINTA,a='start')=>s.split('|').map((l,i,L)=>`<text x="${x}" y="${y+(i-(L.length-1)/2)*(t+1)+t*.35}" font-size="${t}" fill="${c}" text-anchor="${a}">${l}</text>`).join('');
 const aro=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,190,60,.3)" stroke="${ORO}" stroke-width="4"/>`;
 const puntos=(x,y,v)=>[-7,0,7].map(d=>`<circle cx="${x+(v?0:d)}" cy="${y+(v?d:0)}" r="2.8" fill="${TINTA}"/>`).join('');
@@ -68,9 +70,9 @@ const ventana=(b)=>svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill=
 const paso=(n,dib,t,nota)=>`<li><span class="num">${n}</span>${dib}<div>${T(t)}${nota?`<small>${T(nota)}</small>`:''}</div></li>`;
 const PASOS={
   android:()=>paso(1,pantalla(aro(165,32,16)+puntos(165,32,1)),'insA1')+paso(2,menu(T('insDibMas'),MAS),'insA2','insA2n')+paso(3,ventana(T('insDibInstalar')),'insA3'),
-  ipad:()=>paso(1,pantalla(aro(165,32,17)+compartir(165,31,1)),movil?'insP1m':'insP1',movil?'insP1mn':'')+paso(2,menu(T('insDibMas'),MAS),'insP2','insP2n')+paso(3,ventana(T('insDibAnadir')),'insP3','insP3n'),
+  ipad:()=>paso(1,pantalla(aro(165,32,17)+compartir(165,31,1)),movil?'insP1m':'insP1',movil?'insP1mn':'')+paso(2,menu(T('insDibMasI'),MAS),'insP2','insP2n')+paso(3,ventana(T('insDibAnadir')),'insP3','insP3n'),
   // Dentro de otra app: el menú de los tres puntos cambia de sitio según la app, por eso se dibujan los puntos grandes y no un lugar
-  app:()=>paso(1,svg(aro(58,65,36)+`<g transform="translate(58 65) scale(2)">${puntos(0,0,0)}</g>`+aro(146,65,36)+`<g transform="translate(146 65) scale(2)">${puntos(0,0,1)}</g>`),'insD1','insD1n')
+  app:()=>paso(1,svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill="#e3eaf1" stroke="${TINTA}" stroke-width="3"/>`+aro(58,65,36)+`<g transform="translate(58 65) scale(2)">${puntos(0,0,0)}</g>`+aro(146,65,36)+`<g transform="translate(146 65) scale(2)">${puntos(0,0,1)}</g>`),'insD1','insD1n')
     +paso(2,menu(T('insDibNavegador'),MUNDO),'insD2','insD2n')
     +paso(3,svg(`<rect x="8" y="6" width="184" height="118" rx="12" fill="#e3eaf1" stroke="${TINTA}" stroke-width="3"/><rect x="22" y="37" width="156" height="56" rx="28" fill="rgba(255,190,60,.3)" stroke="${ORO}" stroke-width="4"/>${texto(T(movil?'insDibBotonM':'insDibBoton'),100,65,16,TINTA,'middle')}`),'insD3')
 };
@@ -93,7 +95,7 @@ function contenido(){
   if(cual==='oferta')return T0+`<p>${T('insOfertaP')}</p><div class="fila">${boton('instala','insDibInstalar','gr')}</div>${final()}<div class="fila">${boton('cierra','insAhoraNo')}</div>`;
   return T0+(cual==='android'&&!chrome?`<p>${T('insOtroP')}</p><div class="fila"><a class="insB gr" href="${INTENT}">${T('insAbrirChrome')}</a></div>`:'')
     +`<ol>${PASOS[cual]()}</ol>${final()}<div class="fila">${boton('cierra','entendido')}</div>`}
-function pinta(){V.innerHTML=`<div class="den">${contenido()}<p class="credit"><span class="lk"><img class="lgo" src="logo.png" alt="" width="22" height="22"><span>@appgreenleafdgn</span></span><small>© greenleafdgn</small></p></div>`}
+function pinta(){V.innerHTML=`<div class="den">${contenido()}${document.querySelector('footer .credit').outerHTML}</div>`}
 function abre(c){
   if(!V){V=document.createElement('div');V.id='insV';V.setAttribute('role','dialog');V.setAttribute('aria-modal','true');V.setAttribute('aria-labelledby','insT');document.body.appendChild(V);V.addEventListener('click',toca);
     addEventListener('keydown',e=>{if(e.key==='Escape')cierra()})}
@@ -112,13 +114,19 @@ function copia(){
 function instala(){if(!oferta){abre('android');return}
   const o=oferta;oferta=null;o.prompt();o.userChoice.then(r=>{if(r.outcome==='accepted')cierra();else if(V&&V.classList.contains('show')&&cual==='oferta')cierra()}).catch(()=>abre('android'))}
 const botones=[];
-const ponBotones=()=>{const no=instalada();botones.forEach(b=>{b.hidden=no;const s=b.querySelector('span');if(s)s.textContent=T(movil?'insBotonM':'insBoton')})};
+// El texto va en una línea en todos los idiomas: si no cabe, un poco más pequeño, para no tocar el borde del botón
+const cabe=b=>{const s=b.querySelector('span');if(!s||!b.clientWidth)return;b.style.fontSize='';s.style.whiteSpace='nowrap';
+  const c=getComputedStyle(b),px=parseFloat(c.fontSize),sitio=b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-(parseFloat(c.columnGap)||0)-b.querySelector('svg').getBoundingClientRect().width,w=s.getBoundingClientRect().width;
+  if(w>sitio)b.style.fontSize=Math.max(14,Math.floor(px*sitio/w*2)/2)+'px'};
+const mira=window.ResizeObserver&&new ResizeObserver(l=>l.forEach(e=>cabe(e.target)));
+document.fonts?.addEventListener?.('loadingdone',()=>botones.forEach(cabe));
+const ponBotones=()=>{const no=instalada();botones.forEach(b=>{b.hidden=no;const s=b.querySelector('span');if(s)s.textContent=T(movil?'insBotonM':'insBoton');cabe(b)})};
 addEventListener('beforeinstallprompt',e=>{if(!android)return;e.preventDefault();oferta=e;if(V&&V.classList.contains('show')&&cual==='android')abre('oferta')});
 addEventListener('appinstalled',()=>{oferta=null;cierra();botones.forEach(b=>b.hidden=true)});
 I18N.alCambiar(()=>{ponBotones();if(V&&V.classList.contains('show'))pinta()});
 window.INSTALAR={
-  boton(b){b.classList.add('insB','gr');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14M7.5 10l4.5 4.5L16.5 10M4.5 17v3.5h15V17"/></svg><span></span>';
-    botones.push(b);ponBotones();
+  boton(b){b.classList.add('insB','gr');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5V14M7.5 10l4.5 4.5L16.5 10M4.5 17v3.5h15V17"/></svg><span></span>';
+    botones.push(b);ponBotones();mira?.observe(b);
     b.addEventListener('click',e=>{e.stopPropagation();if(dentroDeApp)abre('app');else if(android&&oferta)instala();else abre(android?'android':ios?'ipad':'pc')})},
   // Al entrar: dentro de otra app sale el aviso (una vez por visita). La dirección lleva ?instalar=1 para que, al abrirla
   // en Chrome o Safari desde el menú de esa app, salgan directamente los pasos de instalar.

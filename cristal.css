@@ -1,0 +1,294 @@
+/* Botones, casillas y encabezado de render 3D (Julio, 30-12-2026). Va después de estilo.css y solo cambia el acabado.
+   Los dibujos salen de Blender: cristal/pieza-… (el de serie) y materiales/ (los demás estilos). «panel» es el canto de casillas y cápsulas (nueve trozos:
+   las esquinas miden --r y el resto se estira) y «gota», la luz que pasa por encima de los redondos; «clara» y «oscura», la textura de todos y la del botón principal.
+   Con colores.js: --vidrio y --envidrio, el material y lo escrito en él; --tapa, el del botón principal y los elegidos; --aro y --luz, qué dibujo llevan;
+   --difu, lo que se difumina el fondo detrás; --humo, --niebla y --leche, la bruma en fondos oscuros y la del encabezado; --maciza, lo que tapan los macizos;
+   --voz y --envoz, el micrófono; --estrella, la favorita (el dorado del cubo), y --filo, su borde */
+:root{--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;
+  --aro1:url(cristal/pieza-panel.webp);--aro2:var(--aro1);--gota1:linear-gradient(transparent,transparent);--gota2:var(--gota1);--aro:var(--aro1);--gota:var(--gota1);
+  --vidrio0:linear-gradient(155deg,rgba(255,255,255,.36),rgba(255,255,255,.15) 48%,rgba(255,255,255,.25));--difu:blur(3px) saturate(1.15);--maciza:92%;
+  --vidrio:var(--vidrio0);
+  --humo:linear-gradient(155deg,rgba(18,24,44,.06),rgba(18,24,44,.17) 48%,rgba(18,24,44,.12));
+  --niebla:var(--vidrio0);
+  --leche:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.76) 50%,rgba(255,255,255,.82));--envidrio:var(--sobre);--voz:linear-gradient(#ecc9a2,#e6c096);--envoz:#0b0b0d;--estrella:#c4841f;--filo:#fff0cc;
+  --hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 4px 9px rgba(50,42,28,.2);
+  /* Los colores de las apps: los ocho de la foto y el rosa (Julio, 30-12-2026). v: color; b: su luz de abajo y su resplandor; t: la letra; g: el dibujo */
+  --v0:#2f2f92;--b0:#1fa2ff;--t0:#fbeed3;--g0:var(--gota2);
+  --v1:radial-gradient(circle at 92% 22%,#e8503a 14%,transparent 56%),radial-gradient(circle at 10% 88%,#27c0a4 12%,transparent 54%),linear-gradient(#4668d0,#4668d0);--b1:#35d6ee;--t1:#0b0b0d;--g1:var(--gota2);
+  --v2:#e59a18;--b2:#ffe135;--t2:#0b0b0d;--g2:var(--gota2);
+  --v3:#04705c;--b3:#2fe0b4;--t3:#0b0b0d;--g3:var(--gota2);
+  --v4:#17163a;--b4:#3a3fe0;--t4:#ffe08a;--g4:var(--gota2);
+  --v5:#d9322d;--b5:#ff8a5c;--t5:#0b0b0d;--g5:var(--gota2);
+  --v6:rgba(255,255,255,.12);--b6:rgba(255,255,255,.7);--t6:var(--envidrio);--g6:var(--gota1);
+  --v7:#e8c59c;--b7:#ffe9cf;--t7:#0b0b0d;--g7:var(--gota1);
+  --v8:#d43a8c;--b8:#ff9ccb;--t8:#0b0b0d;--g8:var(--gota2)}
+
+/* Ajustes > Personalizar > Botones > «Cristal 3D», el de serie (Julio, 30-12-2026): los cantos, brillos y sombras son de un render de cristal macizo (Blender, PBR).
+   pieza-panel.webp, para casillas y cápsulas; pieza-gota.webp, encima de los redondos. La clase la pone colores.js */
+:root.macizo{--aro1:url(cristal/pieza-panel.webp);--aro2:var(--aro1);--gota1:linear-gradient(transparent,transparent);--gota2:var(--gota1);--luz:url(cristal/pieza-gota.webp);
+  --difu:blur(1.5px) saturate(1.15);--maciza:86%;--vidrio0:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2));--humo:linear-gradient(160deg,rgba(18,24,44,.04),rgba(18,24,44,.16));
+  --hondo:0 1px 1px rgba(40,34,30,.3),0 7px 9px -3px rgba(40,34,30,.4),0 4px 5px -1px rgba(255,255,255,.55)}
+.macizo .ficha{--hondo:0 1px 1px rgba(40,34,30,.3),0 4px 5px -2px rgba(40,34,30,.38)}
+.macizo :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(30,24,30,.4),0 .16em .2em -.04em rgba(30,24,30,.42),0 .1em .14em rgba(255,255,255,.4)}
+
+/* ---- Casillas y cápsulas ---- */
+:is(#lista li,.tira>*,.tira .nuevo),#buscar,:is(.bot,.ficha,.ficha.nueva,.catalogo button,.pasos li,.caja),body .insB,.cab{border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo)}
+#lista li,#lista.cuadros li,#lista.cuadros a{--r:27px;border-radius:var(--r)}
+.tira>*{--r:calc(var(--l)*.25)}
+/* El fondo, difuminado a través. Los bordes difusos de las filas lo impedirían: solo se ponen cuando hace falta deslizar */
+:is(#lista li,.tira>*,#buscar,.ficha,.bot,.catalogo button,.pasos li,.caja,.cab,.red,.insB){-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+:is(.fichas,.tira):not(.izq,.der){-webkit-mask-image:none;mask-image:none}
+@media(prefers-reduced-transparency:reduce){:root{--maciza:100%;--tinte:100%;--vidrio:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.76))}}
+/* Lo escrito deja sitio al borde de cristal */
+.tira>*{padding-inline:calc(var(--l)*.15);padding-bottom:calc(var(--l)*.09);font-size:clamp(14px,calc(var(--l)*.175),19px);line-height:1.05}
+#lista.cuadros a{padding-inline:15cqw;padding-bottom:9cqw;font-size:clamp(14px,15.5cqw,20px);line-height:1.08}
+.ficha.nueva{gap:2px;font-size:clamp(12px,4.2cqw,17px)}
+:is(:lang(en),:lang(fr),:lang(it)) .ficha.nueva{gap:1px;font-size:clamp(11.5px,3.9cqw,16px)}
+.cab{padding-bottom:18px}
+@media(min-width:360px){.cab p{margin-left:2px}}
+#buscar,.bot,body .insB{--r:29px}
+body .insB.gr{--r:35px}
+/* En la fila que se desliza, la sombra no pasa de su hueco: si no, se ve cortada */
+.ficha{--r:26px;--hondo:inset 0 0 14px rgba(255,255,255,.3),inset 0 -6px 14px rgba(70,72,100,.1),0 2px 4px rgba(50,42,28,.16)}
+.catalogo button{--r:28px;padding-left:12px}
+/* Características: los pasos y los textos, como los botones (Julio, 30-12-2026) */
+.pasos li,.caja{--r:26px}
+.pasos li{padding-inline:12px 20px}
+.pasos li::before{background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%,var(--azul)}
+.cuerpo .caja{padding:12px 26px;font-size:17px;line-height:1.22;text-wrap:balance}
+.pasos{gap:8px}
+/* Dos botones en una fila, encima del de abajo */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos .bot{padding-inline:22px;text-align:center;text-wrap:balance;font-size:17px;line-height:1.1}
+.cab{--r:32px;background:url(cubos.png) calc(50% + 101px) 50px/auto 136px no-repeat,var(--cab,var(--metal)) border-box}
+@media(max-width:400px){.cab{background-size:auto 122px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-size:auto 110px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-size:auto 98px,auto,420px;background-position:calc(50% + 101px) 50px,0 0,50% 50%}}
+@media(max-width:335px){.cab{background-size:auto 84px,auto,420px;background-position:calc(50% + 101px) calc(100% - 24px),0 0,50% 50%}}
+:is(.lis,.catalogo :is(small,svg)){color:var(--envidrio)}
+#buscar::placeholder{color:var(--envidrio)}
+/* La X de borrar lo buscado, del color del texto */
+#buscar::-webkit-search-cancel-button{-webkit-appearance:none;width:24px;height:24px;cursor:pointer;background:currentColor;--x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:var(--x);mask:var(--x)}
+#lista :focus-visible{outline-color:var(--foco)}
+.lis[aria-pressed=true]{color:var(--filo)}
+.lis[aria-pressed=true] svg{fill:var(--estrella);stroke-width:1.5}
+#lista.cuadros .lis{right:1px;top:2px}
+#lista.cuadros .lis:last-child{right:auto;left:1px}
+/* Con dos líneas, el texto no toca el reflejo */
+.bot{padding-block:13px}
+/* Macizos: los principales, los elegidos y el de borrar, con su luz abajo */
+:is(.bot.azul,.bot.rojo,.ficha[aria-pressed=true],.catalogo button:is([aria-pressed=true],[aria-checked=true])),body .insB.gr{color:var(--enazul);border-image-source:var(--aro2);--m1:color-mix(in srgb,var(--azul1) var(--maciza),transparent);--m2:color-mix(in srgb,var(--azul) var(--maciza),transparent);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.02) 52%,transparent 60%) border-box,linear-gradient(var(--m1),var(--m2) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box);box-shadow:0 4px 9px -2px color-mix(in srgb,var(--brillo) 65%,transparent)}
+.catalogo button:is([aria-pressed=true],[aria-checked=true]) :is(small,svg){color:var(--enazul)}
+.bot.rojo{--tapa:initial;--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
+.vacio .bot{color:var(--envacio,var(--tinta))}
+
+.mini i{border:1px solid transparent;border-image:var(--aro1) 200/12px var(--rep,stretch);border-radius:12px;background:rgba(255,255,255,.08) border-box}
+/* La gama de «Botones»: cada muestra, con su botón y el principal sobre el fondo elegido, sea cual sea el que está puesto. Los teñidos llevan sus valores en línea (colores.js) */
+.gama .mini{aspect-ratio:1/1.08;grid-template-columns:100%;font-size:19px}
+.gama i{display:grid;place-items:center;width:82%;max-width:none;height:46px;border-radius:21px;border-image:var(--aro) 200/21px var(--rep,stretch);font-style:normal;line-height:1;color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:0 3px 7px rgba(50,42,28,.22)}
+.gama .mini>i{-webkit-backdrop-filter:blur(3px) saturate(1.15);backdrop-filter:blur(3px) saturate(1.15)}
+.gama .az{border-image-source:var(--aro2);color:var(--enazul);background:var(--tapa,linear-gradient(rgba(255,255,255,.12),transparent 60%) border-box,linear-gradient(var(--azul1),var(--azul) 60%,color-mix(in srgb,var(--azul) 50%,var(--brillo))) border-box)}
+.gama .macizo{--tapa:initial;--azul1:#3a3996;--azul:#2d2c86;--brillo:#5a55e0;--enazul:#fff;--envidrio:#0b0b0d;--aro:url(cristal/pieza-panel.webp);--aro2:var(--aro);--vidrio:linear-gradient(160deg,rgba(240,247,255,.26),rgba(232,240,252,.1) 45%,rgba(240,247,255,.2))}
+.gama .macizo.noche{--envidrio:#fff}
+/* Con textura (madera, mármol…), cada casilla enseña un trozo distinto */
+:is(#lista li,.tira>*):nth-child(5n+1){background-position:8% 22%}
+:is(#lista li,.tira>*):nth-child(5n+2){background-position:78% 5%}
+:is(#lista li,.tira>*):nth-child(5n+3){background-position:35% 88%}
+:is(#lista li,.tira>*):nth-child(5n+4){background-position:98% 60%}
+
+/* ---- Botones redondos ---- */
+.red,.redes>*,.oye,.cubo,#lista.cuadros .cubo,.tira .cubo,.grande.cubo{border:0;border-radius:50%}
+.red{color:var(--envidrio);background:var(--gota) 0 0/100% 100%,var(--vidrio);box-shadow:0 1px 2px rgba(24,18,36,.4),0 5px 8px -1px rgba(24,18,36,.28)}
+.red svg{stroke-width:2.7}
+/* La luz pasa por encima de lo que lleva el botón */
+:is(.red,.redes>*,.oye,.cubo)::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%}
+:is(.red,.redes>*,.oye){position:relative}
+.redes svg{stroke-width:2.3}
+/* Cada red con sus colores: Instagram, YouTube y TikTok */
+.redes>*{color:#fff;font-size:21px}
+.redes>:nth-child(1){--b:#ffb04a;--v:radial-gradient(circle at 28% 106%,#fdc04e 6%,#f5593a 38%,#d02a7c 62%,transparent 88%),linear-gradient(#5b4fd0,#5b4fd0)}
+.redes>:nth-child(2){--b:#ff6a5c;--v:linear-gradient(#e00d0d,#e00d0d)}
+.redes>:nth-child(3){--b:#4b5058;--v:linear-gradient(#0c0c0f,#0c0c0f)}
+.redes>:nth-child(3) svg{filter:drop-shadow(-1px -.6px 0 #25f4ee) drop-shadow(1px .6px 0 #fe2c55) drop-shadow(0 .035em .025em rgba(0,0,0,.5))}
+.logo:not(.l-colores) img,.redes>:not(:nth-child(3)) svg{filter:drop-shadow(0 .035em .025em rgba(10,8,20,.42)) drop-shadow(0 -.012em 0 rgba(255,255,255,.45))}
+#voz{color:var(--envoz);background:var(--gota) 0 0/100% 100%,var(--voz)}
+.oye{color:var(--enazul);background:var(--gota2) 0 0/100% 100%,radial-gradient(80% 44% at 50% 106%,var(--brillo) 25%,transparent),linear-gradient(var(--azul1),var(--azul));box-shadow:0 5px 10px -2px var(--brillo)}
+/* El de cada app: gota de color con su resplandor. Las medidas van con la letra (em) */
+.cubo{color:var(--t,#fff);text-shadow:none}
+:is(.cubo,.redes>*){background:var(--g,var(--gota2)) 0 0/100% 100%,radial-gradient(68% 68% at 50% 30%,transparent 72%,var(--b,color-mix(in srgb,var(--c) 45%,#fff)) 101%),var(--v,linear-gradient(var(--c),var(--c)));
+  box-shadow:0 .035em .07em rgba(24,18,36,.42),0 .16em .24em -.03em rgba(24,18,36,.3),0 .2em .3em -.05em var(--b,color-mix(in srgb,var(--c) 45%,#fff))}
+/* Con su logo (logos/): blanco lechoso para los de varios colores y el color de la marca para los demás; las páginas añadidas, su propio icono */
+.cubo.logo{--v:var(--lv,linear-gradient(rgba(255,255,255,.92),rgba(236,241,250,.88)))!important;--b:var(--lb,#fff)!important;--g:var(--lg,var(--gota1))!important}
+.logo img{display:block;width:56%;height:56%;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.l-whatsapp,.l-youtube,.l-facebook,.l-instagram,.l-tiktok,.l-spotify,.l-netflix,.l-pinterest,.l-colores{--lg:var(--gota2)}
+.l-whatsapp{--lv:linear-gradient(#12a150,#12a150);--lb:#5fe39a}
+.l-youtube{--lv:linear-gradient(#e00d0d,#e00d0d);--lb:#ff6a5c}
+.l-facebook{--lv:linear-gradient(#1464d8,#1464d8);--lb:#5aa8ff}
+.l-instagram{--lv:radial-gradient(circle at 28% 106%,#fdc04e 6%,#f5593a 38%,#d02a7c 62%,transparent 88%),linear-gradient(#5b4fd0,#5b4fd0);--lb:#ffb04a}
+:is(.l-tiktok,.l-netflix,.l-spotify){--lv:linear-gradient(#0c0c0f,#0c0c0f);--lb:#4b5058}
+.l-pinterest{--lv:linear-gradient(#d0021b,#d0021b);--lb:#ff7a7a}
+.l-colores{--lv:linear-gradient(#050a16,#050a16);--lb:#b08cff}
+.l-maps img{width:62%;height:62%}
+.l-colores img{position:absolute;inset:4%;z-index:0;width:92%;height:92%;border-radius:50%;object-fit:cover}
+.l-web img{border-radius:22%}
+/* Menú de ordenar: el panel oscuro, también de cristal */
+#menuOrden{--r:24px;padding:12px 0;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro2) 200/var(--r) var(--rep,stretch);overflow:hidden;background:linear-gradient(155deg,rgba(30,42,62,.8),rgba(18,26,40,.86)) border-box;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#menuOrden button{padding-inline:24px}
+#menuOrden button[aria-checked=true]{background:linear-gradient(rgba(110,150,215,.42),rgba(80,115,180,.42))}
+.otro{background:var(--gota2) 0 0/100% 100%,conic-gradient(#d9322d,#e59a18,#04705c,#27c0a4,#2f2f92,#6a3fa8,#d9322d)}
+.auto{color:#c77700;background:var(--gota1) 0 0/100% 100%,linear-gradient(135deg,#fff 50%,#1f2933 50.5%)}
+.nuevo .cubo{color:inherit;background:var(--gota) 0 0/100% 100%;box-shadow:none}
+.nuevo svg{width:56%;height:56%;stroke-width:2.6}
+
+/* ---- Al tocar y al mover ---- */
+:is(#lista li:has(a:active),.tira a:active){transform:scale(.96);box-shadow:inset 0 2px 12px rgba(50,42,28,.34)}
+.ficha.lleva{box-shadow:0 0 0 3px var(--foco)}
+:is(#lista li,.tira a).lleva{background:var(--vidrio) border-box,var(--liso);background:var(--vidrio),linear-gradient(var(--liso),var(--liso)) border-box;box-shadow:0 0 0 3px var(--foco),0 18px 30px rgba(0,0,0,.4)}
+/* En los móviles muy estrechos, como estaban: si no, se corta la segunda línea del nombre */
+@media(max-width:340px){.tira>*{padding-top:calc(var(--l)*.09);font-size:13px;line-height:1}}
+/* De los filtros al título «Acceso rápido», lo mismo que del buscador a los filtros (las letras dejan aire encima) */
+#acceso{margin-top:-4px}
+/* «Mis apps», de tres en fila (Julio, 30-12-2026, a prueba; la de cuatro está en el commit 736cbc1). Cuadradas o, para que quepa otra fila, algo más bajas:
+   --celda es el alto entre el ancho y lo calcula app.js */
+#lista.cuadros li{aspect-ratio:1/var(--celda,1)}
+#lista.cuadros a{padding-top:calc(13cqw - (1 - var(--celda,1))*40cqw)}
+/* El logo, un poco más abajo (Julio, 30-12-2026); con un nombre de dos líneas, este hueco cede el sitio */
+#lista.cuadros a::before{content:"";flex:0 1 5cqw;min-height:0}
+:is(#lista.cuadros,.tira) :is(.cubo,.nom){flex-shrink:0}
+/* «Mis apps» cuando no caben todas las filas: se deslizan dentro, siempre por filas enteras */
+#lista.tope{overflow-y:auto;overscroll-behavior-y:contain;align-content:start;grid-auto-rows:max-content;padding:4px 4px 6px;margin:-4px -4px -6px;scroll-snap-type:y mandatory;scroll-padding-top:4px;scrollbar-width:none}
+#lista.tope::-webkit-scrollbar{display:none}
+#lista.tope>li{scroll-snap-align:start}
+.moviendo #lista.tope{scroll-snap-type:none}
+/* En pantallas bajas no cabe ni una fila sobre el pie: no se queda fijo */
+.abajo.suelto{position:static}.abajo.suelto::before{display:none}
+/* Encabezado más estrecho (menos alto) */
+.cab{padding-top:6px;padding-bottom:15px;background-size:auto 110px,auto,420px;background-position:calc(50% + 92px) 28px,0 0,50% 50%}
+h1{font-size:50px;line-height:1.05}
+.vtag{font-size:24px;margin-top:-8px}
+.cab p{font-size:23px;line-height:1.02;margin-top:0}
+@media(max-width:400px){.cab{background-size:auto 102px,auto,420px;background-position:calc(50% + 92px) 30px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-size:auto 96px,auto,420px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-size:auto 86px,auto,420px;background-position:calc(50% + 92px) 36px,0 0,50% 50%}}
+@media(max-width:335px){h1{font-size:46px}.cab p{font-size:21px}.cab{background-size:auto 72px,auto,420px;background-position:calc(50% + 90px) calc(100% - 16px),0 0,50% 50%}}
+/* El pie, más recogido */
+:is(.abajo,.como-anadir) footer .credit{padding-bottom:9px}
+@media(min-width:381px) and (max-width:405px){#buscar{font-size:18px;padding-inline:14px 10px}}
+/* La misma distancia entre los grupos (--sep, la calcula app.js) */
+:root{--sep:14px;--pie:0px}
+:is(.abajo,.como-anadir) footer{padding-top:calc(var(--sep) - 8px + var(--pie))}
+main{gap:0;margin-top:0}
+#conApps{gap:0}
+#instalar,.vacio,#verTodas{margin-top:var(--sep)}
+#fichas{margin-top:calc(var(--sep) - 6px);margin-bottom:-6px}
+.busca{margin-top:var(--sep)}
+#conApps #acceso{margin-top:calc(var(--sep) - 4px);margin-bottom:0}
+#conApps .tira{margin-bottom:-14px}
+#conApps .orden{margin-top:calc(var(--sep) - 4px)}
+#conApps #lista{margin-top:16px}
+#conApps #lista.tope{margin-top:12px}
+/* «Mi menú», con el texto igual de grande que «Todas» y «Favoritas», en todos los idiomas */
+.fichas .ficha.nueva{gap:2px;padding-inline:2px;font-size:clamp(14px,4.8cqw,19px)}
+/* La leyenda de la «i», del mismo material que los botones y el encabezado; detrás, la pantalla se difumina para que se lea bien */
+#leyenda{--r:32px;position:absolute;z-index:20;padding:24px 30px 26px;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box,color-mix(in srgb,var(--liso,#c3c5c7) 45%,transparent) border-box;box-shadow:var(--hondo),0 12px 26px -6px rgba(20,24,36,.35);font-size:19px;line-height:1.35}
+#leyenda strong{display:block;font-size:24px;margin-bottom:8px}
+#leyenda p{margin:0;text-wrap:pretty}
+#leyendaFondo{position:fixed;inset:0;z-index:19;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* «Añadir apps», un milímetro más arriba */
+#anadir,.como-anadir .bot{position:relative;top:-4px}
+/* Si no cabe todo encima, va detrás, como «Añadir apps»: lo mide sueltaPie() en app.js */
+.como-anadir.suelto{position:static}.como-anadir.suelto::before{display:none}
+.cuerpo:has(>.desliza)+.como-anadir{padding-top:18px} /* el mismo aire que entre las filas */
+
+/* Colores sueltos, debajo de los estilos */
+.sueltos{margin-top:10px}
+.sueltos legend{font-size:1.15em}
+/* Con «Cristal 3D», los tres puntos no pisan el canto */
+:is(.macizo,.material) #lista.cuadros .lis:last-child{left:5px}
+:is(.macizo,.material) .orden .red::after{background-position:center;background-size:40px 40px;background-repeat:no-repeat}
+/* Estilos de render 3D con otros materiales (Julio, 30-12-2026): metal, madera, plástico, goma, mármol y cristal de color y opaco. Sus valores los pone colores.js */
+:root.material{--maciza:88%;--hondo:0 1px 1px rgba(20,16,14,.4),0 6px 8px -3px rgba(20,16,14,.5)}
+.material .ficha{--hondo:0 1px 1px rgba(20,16,14,.4),0 4px 5px -2px rgba(20,16,14,.42)}
+.material :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 1px rgba(20,16,14,.45),0 .16em .2em -.04em rgba(20,16,14,.5)}
+/* Cristal de color: cada casilla, de un color, como una vidriera */
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+2){--tono:rgba(236,130,170,.78)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+3){--tono:rgba(243,188,82,.8)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+4){--tono:rgba(104,204,150,.78)}
+.color :is(#lista li,.tira>*,.ficha):nth-child(5n+5){--tono:rgba(180,146,242,.78)}
+.color :is(#lista li,.tira>*,.ficha):not(:nth-child(5n+1)){--vidrio:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(var(--tono),var(--tono))}
+/* Sobre una imagen: halo en lo escrito encima del fondo (--halo) y en los botones de cristal transparente (--halo2); los pone colores.js */
+:is(#acceso,.orden,.arriba,.cuerpo) h2,.cuerpo :is(p,label,legend),.credit small,.estilo{text-shadow:var(--halo,none)}
+:is(#lista li,.tira>*),.ficha:not([aria-pressed=true]),#buscar{text-shadow:var(--halo2,none)}
+/* La estrella y los tres puntos, dentro del botón, sin tocar su borde (Julio, 30-12-2026). La zona que se toca sigue siendo la esquina entera */
+#lista.cuadros .lis,:is(.macizo,.material) #lista.cuadros .lis{right:0;top:0;box-sizing:border-box;place-items:start end;padding:13cqw 14cqw 0 0}
+#lista.cuadros .lis:last-child,:is(.macizo,.material) #lista.cuadros .lis:last-child{right:auto;left:0;place-items:start;padding:13cqw 0 0 11.5cqw}
+#lista.cuadros .lis{width:31cqw}
+#lista.cuadros .lis svg{width:16cqw;height:16cqw}
+/* El título y el lema, dentro del borde del encabezado, sin pisarlo (Julio, 30-12-2026) */
+.cab{padding:21px 18px 19px;background-position:calc(50% + 92px) 32px,0 0,50% 50%}
+h1{font-size:44px;line-height:1.02}
+.vtag{font-size:21px;margin-top:-8px}
+.cab p{font-size:21.5px;line-height:1;margin:0 0 0 2px;padding-bottom:4px;margin-bottom:-2px}
+@media(max-width:400px){.cab{background-position:calc(50% + 92px) 34px,0 0,50% 50%}}
+@media(max-width:375px){.cab{background-position:calc(50% + 92px) 38px,0 0,50% 50%}}
+@media(max-width:350px){.cab{background-position:calc(50% + 88px) 44px,0 0,50% 50%}}
+@media(max-width:335px){h1{font-size:41px}.cab p{font-size:20px}.cab{background-position:calc(50% + 84px) calc(100% - 22px),0 0,50% 50%}}
+/* El lema, centrado entre el borde de cristal y el cubo azul (Julio, 30-12-2026). --cubo: alto del dibujo; --mueve: lo que va a la derecha del centro */
+.cab{--cubo:110px;--mueve:92px}
+.cab p{position:relative;margin-left:0;left:calc((50% + 35px + var(--mueve) - var(--cubo)*0.5103)/2 - 19px);transform:translateX(-50%)}
+@media(max-width:400px){.cab{--cubo:102px}}
+@media(max-width:375px){.cab{--cubo:96px}}
+@media(max-width:350px){.cab{--cubo:86px;--mueve:88px}}
+@media(max-width:335px){.cab{--cubo:72px;--mueve:84px}}
+/* La versión, más a la derecha y algo más grande (Julio, 30-12-2026) */
+.vtag{position:relative;left:40px;top:6px;font-size:26px;margin-top:-13px}
+/* Repaso de textos en todos los idiomas (Julio, 30-12-2026): nada toca el borde de cristal.
+   El buscador empieza más adentro; si no cabe, cabe() de app.js lo escribe más pequeño */
+#buscar{padding-left:23px}
+@media(max-width:405px){#buscar{padding-left:20px}}
+@media(max-width:335px){#buscar{padding-left:17px}}
+/* Lo pequeño de la derecha de una fila (el grupo, «Añadida»): dos líneas como mucho */
+.catalogo small,.catalogo [aria-pressed]>span:nth-child(2){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:.12em;line-height:1.15}
+.catalogo small{flex:0 1 auto;max-width:42%;min-width:min-content;font-size:17px;text-align:right;overflow-wrap:break-word}
+.catalogo [aria-pressed]>span:nth-child(2){min-width:min-content;overflow-wrap:break-word}
+@media(max-width:380px){.catalogo small{font-size:15px}}
+@media(max-width:350px){.catalogo [aria-pressed]{gap:10px;font-size:19px}.catalogo small{font-size:14px}}
+/* Pantallas con el pie fijo a las que les falta poco sitio: lo de encima se junta un poco. Lo pone sueltaPie() en app.js */
+:is(.junta,.prieta)>.cuerpo{gap:9px;margin-top:10px}
+.junta .pasos{gap:6px}
+.junta .pasos li{min-height:52px;padding-block:6px}
+.junta .caja{padding-block:9px}
+.prieta .pasos li{min-height:48px;font-size:17px;line-height:1.1;padding-block:8px}
+.prieta .pasos li::before{width:32px;height:32px}
+.prieta .caja{font-size:16px;line-height:1.15}
+.prieta .quien .cubo{width:42px;height:42px;font-size:23px}
+.vacio.junta{padding-block:12px}
+.vacio.junta .bot{margin-top:8px}
+/* Todo del mismo material que los botones (Julio, 30-12-2026, 23:52): el recuadro de «no hay apps», el aviso con «Deshacer», los pasos de instalar y los campos de escribir */
+.vacio,#aviso,body #insV li,.cuerpo input:not([type=radio],[type=color]){border:1px solid transparent;border-radius:var(--r);border-image:var(--aro) 200/var(--r) var(--rep,stretch);color:var(--envidrio);background:var(--vidrio) border-box;box-shadow:var(--hondo);-webkit-backdrop-filter:var(--difu);backdrop-filter:var(--difu)}
+.vacio{--r:32px;padding:26px 28px 24px}
+.vacio :is(strong,p){text-wrap:balance}
+/* El aviso va encima de las casillas: más fondo y más difuminado, para que se lea */
+#aviso{--r:28px;padding:16px 24px;background:var(--vidrio) border-box,color-mix(in srgb,var(--liso,#c3c5c7) 72%,transparent) border-box;box-shadow:var(--hondo),0 12px 26px -6px rgba(20,24,36,.45);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+#aviso button{--r:22px;flex:none;padding:6px 20px;border:1px solid transparent;border-radius:var(--r);border-image:var(--aro2) 200/var(--r) var(--rep,stretch);color:var(--enazul);background:var(--tapa,linear-gradient(var(--azul1),var(--azul))) border-box}
+body #insV li{--r:30px;padding:20px 22px}
+body #insV li small{color:inherit}
+body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.webp)) 0 0/100% 100%,var(--azul)}
+.cuerpo input:not([type=radio],[type=color]){--r:27px;padding-inline:24px}
+.cuerpo input::placeholder{color:inherit;opacity:.72}
+@media(orientation:portrait) and (min-width:560px){body #insV li{padding:18px 26px 18px 70px}}
+.vacio .bot{color:var(--envidrio)}
+.vacio.junta{padding-block:17px 13px}
+.vacio.junta p{margin-top:4px;line-height:1.2}
+#aviso{padding-inline:22px;gap:12px}
+#aviso button{padding-inline:17px}
+/* Pasos en tres columnas estrechas: el número no pisa el dibujo */
+@media(orientation:landscape) and (min-width:701px) and (max-width:1100px){body #insV li svg{margin-top:38px}}
+
+/* Los botones simples (colores.js, m 4): lisos, sin canto, brillo ni textura; solo una sombra suave */
+.simple{--hondo:0 2px 5px rgba(20,16,14,.28)}
+.simple .ficha{--hondo:0 1px 4px rgba(20,16,14,.26)}
+.simple :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 4px rgba(20,16,14,.3)}
+.simple .bot.rojo{background:#c92622 border-box}
+/* Un filo claro, para que un logo del mismo color que el botón no se pierda (Facebook en azul, YouTube en rojo) */
+.simple .cubo.logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 1px 4px rgba(20,16,14,.3)}

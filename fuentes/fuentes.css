@@ -1,4 +1,24 @@
-/* Letras guardadas en la propia web: Caveat Brush (título y versión) y Atkinson Hyperlegible (textos). Licencia OFL. */
-@font-face{font-family:"Caveat Brush";font-weight:400;font-display:swap;src:url(CaveatBrush-latin.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(AtkinsonHyperlegible-400-latin.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(AtkinsonHyperlegible-700-latin.woff2) format("woff2")}
+/* Letras guardadas en la propia web: Playfair Display (título y versión) y Caveat Brush («A mano», la de los textos si no se elige otra). Licencia OFL. */
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:800;font-display:swap;src:url(PlayfairDisplay-latin.woff2) format("woff2")}
+@font-face{font-family:"Lora";font-weight:500 700;font-display:swap;src:url(Lora-latin.woff2) format("woff2")}
+/* Las demás, Lora incluida, se eligen en Ajustes > Personalizar y solo se descargan al usarlas. size-adjust las iguala en ancho a Lora, para que todo quepa. Licencia OFL. */
+@font-face{font-family:"Nunito";font-weight:400 700;font-display:swap;size-adjust:96.5%;src:url(Nunito-latin.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:400 700;font-display:swap;size-adjust:99%;src:url(Outfit-latin.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:400 600;font-display:swap;src:url(Fredoka-latin.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400 500;font-display:swap;src:url(AtkinsonHyperlegible-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:600 700;font-display:swap;src:url(AtkinsonHyperlegible-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Caveat Brush";font-weight:400 700;font-display:swap;size-adjust:118%;src:url(CaveatBrush-latin.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:400 700;font-display:swap;size-adjust:83.5%;src:url(CourierPrime-latin.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400 700;font-display:swap;size-adjust:114%;src:url(Cormorant-latin.woff2) format("woff2")}
+@font-face{font-family:"Dancing Script";font-weight:400 700;font-display:swap;size-adjust:122%;src:url(DancingScript-latin.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-weight:400 700;font-display:swap;size-adjust:115%;ascent-override:98%;descent-override:30%;src:url(Oswald-latin.woff2) format("woff2")}
+@font-face{font-family:"Josefin Sans";font-weight:400 700;font-display:swap;size-adjust:98.5%;src:url(JosefinSans-latin.woff2) format("woff2")}
+@font-face{font-family:"Comic Neue";font-weight:400 700;font-display:swap;size-adjust:104%;src:url(ComicNeue-latin.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-weight:400 700;font-display:swap;size-adjust:102%;src:url(Kalam-latin.woff2) format("woff2")}
+@font-face{font-family:"Patrick Hand";font-weight:400 700;font-display:swap;size-adjust:122%;src:url(PatrickHand-latin.woff2) format("woff2")}
+@font-face{font-family:"Pacifico";font-weight:400 700;font-display:swap;size-adjust:100%;src:url(Pacifico-latin.woff2) format("woff2")}
+@font-face{font-family:"Architects Daughter";font-weight:400 700;font-display:swap;size-adjust:97%;src:url(ArchitectsDaughter-latin.woff2) format("woff2")}
+@font-face{font-family:"Marcellus";font-weight:400 700;font-display:swap;size-adjust:101%;src:url(Marcellus-latin.woff2) format("woff2")}
+@font-face{font-family:"Roboto Slab";font-weight:400 700;font-display:swap;size-adjust:96%;src:url(RobotoSlab-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400 700;font-display:swap;size-adjust:96%;src:url(SpaceGrotesk-latin.woff2) format("woff2")}
+@font-face{font-family:"Bangers";font-weight:400 700;font-display:swap;size-adjust:116%;ascent-override:104%;descent-override:20%;src:url(Bangers-latin.woff2) format("woff2")}
