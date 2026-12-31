@@ -288,7 +288,7 @@ const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o}
 // Todas las apps en una pantalla, para quitar las que se marquen (Julio, 31-12-2026)
 function todasApps(){
   paso('todas',todasApps);
-  const fuera=new Set,ul=el('ul',{class:'catalogo'}),quita=bot('quitar','rojo',()=>{
+  const fuera=new Set,ul=el('ul',{class:'catalogo quitables'}),quita=bot('quitar','rojo',()=>{
     const idas=D.apps.map((a,i)=>[i,a]).filter(([,a])=>fuera.has(a.id));D.apps=D.apps.filter(a=>!fuera.has(a.id));guarda();cierra();
     aviso(idas.length>1?T('quitadas',{n:idas.length}):T('quitada',{n:idas[0][1].nombre}),T('deshacer'),()=>{idas.forEach(([i,a])=>D.apps.splice(i,0,a));guarda();pinta()})});
   const pon=foco=>{quita.disabled=!fuera.size;ul.replaceChildren(...ordenadas().map((a,i)=>el('li',{},el('button',{type:'button','aria-pressed':String(fuera.has(a.id)),onclick(){if(!fuera.delete(a.id))fuera.add(a.id);pon(i)}},

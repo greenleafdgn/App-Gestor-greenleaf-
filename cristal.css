@@ -299,7 +299,6 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 :root.baja h2{font-size:20px;line-height:1}
 :root.baja .orden .red{width:36px;height:36px}
 :root.baja .tira{--l:calc((100cqw - 24px)/4.9);padding-top:4px;padding-bottom:14px}
-.bot:disabled{opacity:.5}
 :root.baja #fichas{margin-top:calc(var(--sep) - 7px)}
 :root.baja .busca{margin-top:calc(var(--sep) - 1px)}
 :root.baja #conApps #acceso{margin-top:calc(var(--sep) - 5px)}
@@ -311,3 +310,6 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 .catalogo.botones button>span:nth-child(2){flex:0 1 auto;min-width:0;max-width:100%}
 .catalogo.botones button>span:last-child{position:absolute;top:8px;right:8px}
 @media(max-width:359px){.catalogo.botones button{font-size:14px;padding-inline:7px}}
+/* Las marcadas para quitar, del mismo rojo que «Quitar de Gestal» (Julio, 31-12-2026) */
+.catalogo.quitables button[aria-pressed=true]{--tapa:initial;--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
+.simple .catalogo.quitables button[aria-pressed=true]{background:#c92622 border-box}
