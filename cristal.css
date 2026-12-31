@@ -285,3 +285,11 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 #aviso button{padding-inline:17px}
 /* Pasos en tres columnas estrechas: el número no pisa el dibujo */
 @media(orientation:landscape) and (min-width:701px) and (max-width:1100px){body #insV li svg{margin-top:38px}}
+
+/* Los botones simples (colores.js, m 4): lisos, sin canto, brillo ni textura; solo una sombra suave */
+.simple{--hondo:0 2px 5px rgba(20,16,14,.28)}
+.simple .ficha{--hondo:0 1px 4px rgba(20,16,14,.26)}
+.simple :is(.red,.cubo,.redes>*,.oye){box-shadow:0 1px 4px rgba(20,16,14,.3)}
+.simple .bot.rojo{background:#c92622 border-box}
+/* Un filo claro, para que un logo del mismo color que el botón no se pierda (Facebook en azul, YouTube en rojo) */
+.simple .cubo.logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 1px 4px rgba(20,16,14,.3)}

@@ -42,7 +42,14 @@ const GAMA={macizo:['cr_macizo',null,[['azul','#2f62b0'],['granate','#8c1d52'],[
   // Tres más (Julio, 30-12-2026, 21:47)
   ceramica:['ma_ceramica',{m:1,c:['#a5cbb9','#8dbba6'],a:['#1f4186','#173268','#7fa3e6'],velo:['rgba(214,234,225,.3)','rgba(31,65,134,.45)']},[]],
   vaquera:['ma_vaquera',{m:1,rep:'round',c:['#456d9c','#3a5f8b'],a:['#22304c','#182338','#6f86ad'],velo:['rgba(52,86,128,.4)','rgba(28,40,64,.25)']},[]],
-  corcho:['ma_corcho',{m:1,c:['#cd9f68','#b98a54'],a:['#5c3b24','#432917','#a57a52'],velo:['rgba(222,184,134,.28)','rgba(80,50,30,.3)']},[]]};
+  corcho:['ma_corcho',{m:1,c:['#cd9f68','#b98a54'],a:['#5c3b24','#432917','#a57a52'],velo:['rgba(222,184,134,.28)','rgba(80,50,30,.3)']},[]],
+  // Simples (Julio, 31-12-2026, 12:26): m 4, un color liso, sin textura, relieve ni brillos. ta: lo escrito en el botón principal
+  blanco:['col_blanco',{m:4,c:['#ffffff','#ffffff'],a:['#242c38','#242c38','#242c38']},[]],
+  negro:['col_negro',{m:4,c:['#23272e','#23272e'],a:['#f2b632','#f2b632','#f2b632'],ta:ESCRITO},[]],
+  azul:['col_azul',{m:4,c:['#2a63c8','#2a63c8'],a:['#12295a','#12295a','#12295a']},[]],
+  rojo:['col_rojo',{m:4,c:['#c5322d','#c5322d'],a:['#541212','#541212','#541212']},[]],
+  verde:['col_verde',{m:4,c:['#1f774c','#1f774c'],a:['#0d3823','#0d3823','#0d3823']},[]],
+  amarillo:['col_amarillo',{m:4,c:['#f6c944','#f6c944'],a:['#3b2f12','#3b2f12','#3b2f12']},[]]};
 // Un material con el color elegido para él (o el natural): el color se ajusta para que se lea, y el botón principal lleva el mismo, muy oscuro o casi marfil
 function estilo(k,c){
   const g=GAMA[k][1];if(!c)return g;
@@ -57,10 +64,12 @@ function tenido(k,c){
   const g=estilo(k,c);if(!g)return null;
   const t=luz(g.c[1])<.2&&!g.propio||g.propio&&g.ta===ESCRITO?BLANCO:ESCRITO;
   // El canto (aro) y la luz de los redondos salen de la pieza de su material
-  const r=k==='color'?'macizo':k,rel=c=>k==='marmol'&&luz(c)<.2?'relieve2':'relieve',n='linear-gradient(transparent,transparent)',u=x=>`url(${r==='macizo'?'cristal/pieza-'+x:`materiales/${k}-${x}`}.webp)`,te=(x,c)=>g.m===1&&g.propio?`${u(rel(c))} 50% 50%/420px,linear-gradient(${c},${c})`:g.m===1?`${g.velo?`linear-gradient(${g.velo[+(x==='oscura')]},${g.velo[+(x==='oscura')]}),`:''}${u(x)} 50% 50%/420px,linear-gradient(${c},${c})`:`linear-gradient(${mezcla(c,BLANCO,.1)},${c})`;
+  const r=k==='color'?'macizo':k,rel=c=>k==='marmol'&&luz(c)<.2?'relieve2':'relieve',n='linear-gradient(transparent,transparent)',u=x=>g.m===4?'none':`url(${r==='macizo'?'cristal/pieza-'+x:`materiales/${k}-${x}`}.webp)`,te=(x,c)=>g.m===4?`linear-gradient(${c},${c})`:g.m===1&&g.propio?`${u(rel(c))} 50% 50%/420px,linear-gradient(${c},${c})`:g.m===1?`${g.velo?`linear-gradient(${g.velo[+(x==='oscura')]},${g.velo[+(x==='oscura')]}),`:''}${u(x)} 50% 50%/420px,linear-gradient(${c},${c})`:`linear-gradient(${mezcla(c,BLANCO,.1)},${c})`;
   const o={vidrio:g.v||te('clara',g.c[g.propio?1:0]),envidrio:t,enazul:g.ta||BLANCO,azul1:g.a[0],azul:g.a[1],brillo:g.a[2],aro:u('panel'),aro1:u('panel'),aro2:u('panel'),gota:n,gota1:n,gota2:n,luz:u('gota'),tapa:'initial',rep:GAMA[k][1]?.rep||'stretch',difu:g.difu||'none'};
-  if(g.m<3){o.tapa=te('oscura',g.a[0]);o.voz=o.tapa;o.envoz=g.ta||BLANCO;let b=t===BLANCO?.8:.42;if(g.propio)for(b=.42;b<.9&&contraste('#a5660c',mezcla(g.c[1],BLANCO,b))<3.1;)b+=.04;o.cab=`linear-gradient(rgba(255,255,255,${b}),rgba(255,255,255,${b})),`+(g.m===1?`${u(g.propio?rel(g.c[1]):'clara')} 0 0/420px`+(g.propio?`,linear-gradient(${g.c[1]},${g.c[1]})`:'')+``:`linear-gradient(${g.c[0]},${g.c[0]})`)}
+  if(g.m!==3){o.tapa=te('oscura',g.a[0]);o.voz=o.tapa;o.envoz=g.ta||BLANCO;let b=t===BLANCO?.8:.42;if(g.propio)for(b=.42;b<.9&&contraste('#a5660c',mezcla(g.c[1],BLANCO,b))<3.1;)b+=.04;o.cab=`linear-gradient(rgba(255,255,255,${b}),rgba(255,255,255,${b})),`+(g.m===1?`${u(g.propio?rel(g.c[1]):'clara')} 0 0/420px`+(g.propio?`,linear-gradient(${g.c[1]},${g.c[1]})`:'')+``:`linear-gradient(${g.c[0]},${g.c[0]})`)}
   return o}
+// Un botón simple se llama como su color, también cuando se le pone otro
+function nombre(k){const c=GAMA[k][1]?.m===4&&tonos()[k];return c?(n=>n?'col_'+n[0]:'color')(COLOR.lista.fondo.find(x=>x[1]===c)):GAMA[k][0]}
 // El papel de un color de fondo: sus tonos, de claro a oscuro, lo que se escribe encima y el fondo ya montado; «mini», para las miniaturas
 function papel(c,mini){
   const usado=c===CUBOS||c===GASTADO,claro=contraste(TINTA,c)>contraste(BLANCO,c),t=usado?'#14181d':claro?TINTA:BLANCO;
@@ -94,7 +103,7 @@ function aplica(){
   if(tinte&&!v.cab0&&luz(tinte.c[1])>.3){const [x,y]=tinte.c.map((c,i)=>mezcla(c,BLANCO,i?.55:.4)),o=facil?70:90;v.cab=`linear-gradient(155deg,color-mix(in srgb,${x} var(--tinte,${o}%),transparent),color-mix(in srgb,${y} var(--tinte,${o}%),transparent))`}
   if(v.envidrio)v.envacio=v.envidrio;
   if(D.texto)v.maciza='100%';
-  const r=document.documentElement;r.removeAttribute('style');delete v.cab0;const est=puesto();r.classList.toggle('macizo',est==='macizo');r.classList.toggle('color',est==='color'&&!tinte.propio);r.classList.toggle('material',!!tinte);for(const k in v)r.style.setProperty('--'+k,v[k]);
+  const r=document.documentElement;r.removeAttribute('style');delete v.cab0;const est=puesto();r.classList.toggle('macizo',est==='macizo');r.classList.toggle('color',est==='color'&&!tinte.propio);r.classList.toggle('material',!!tinte);r.classList.toggle('simple',tinte?.m===4);for(const k in v)r.style.setProperty('--'+k,v[k]);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',fondo[1])}
 window.COLOR={
   // Colores sueltos de cada parte: nombre (clave col_… de i18n.js) y color. En el texto, el primero es el de siempre
@@ -110,7 +119,7 @@ window.COLOR={
   deSerie(){for(const p of PARTES)delete D[p];delete D.cristal;delete D.tonos;COLOR.guarda()},
   letras:LETRAS,get letra(){return D.letra||'mano'},ponLetra(l){if(l==='mano')delete D.letra;else D.letra=l;COLOR.guarda()},
   // La gama de botones: cada material recuerda su color
-  get gama(){return Object.entries(GAMA).map(([k,g])=>({k,n:g[0],css:COLOR.miniatura(k)}))},
+  get gama(){return Object.entries(GAMA).map(([k,g])=>({k,get n(){return nombre(k)},css:COLOR.miniatura(k)}))},
   miniatura(k){const v=tenido(k,tonos()[k]);return v?Object.entries(v).map(([x,y])=>`--${x}:${y}`).join(';'):''},
   get cristal(){return puesto()},ponCristal(c){if(c==='macizo')delete D.cristal;else D.cristal=c;COLOR.guarda()},
   // El color del material puesto; vacío si es el suyo natural. Se elige entre los de lista.fondo, iguales en las tres pantallas

@@ -448,7 +448,7 @@ function estilos(){
 function cristal(){
   paso('botones',cristal);
   const fondo=COLOR.fondoMini(),gama=COLOR.gama;
-  const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`)};
+  const viste=(m,k)=>{const css=COLOR.miniatura(k);m.className='mini '+(css?'tenida':k)+(fondo.oscuro?' noche':'');m.setAttribute('style',`background:${fondo.css};${css}`);if(m.nextSibling)m.nextSibling.textContent=T(gama.find(g=>g.k===k).n)};
   const minis=gama.map(({k})=>{const m=el('span',{'aria-hidden':'true'},el('i',{},'Aa'),el('i',{class:'az'},'Aa'),el('b',{html:dib('bien')}));viste(m,k);return m});
   const todos=gama.map(({k,n},i)=>el('button',{type:'button',class:'estilo',role:'radio','aria-checked':String(k===COLOR.cristal),onclick(){if(k===COLOR.cristal){COLOR.ponTono('');viste(minis[i],k)}COLOR.ponCristal(k);todos.forEach(b=>b.setAttribute('aria-checked',String(b===this)));mas.pinta()}},minis[i],el('span',{},T(n))));
   const mas=sueltos('botones',()=>{const i=gama.findIndex(g=>g.k===COLOR.cristal);viste(minis[i],gama[i].k)}),pie=mas.caja,lista=porFilas(el('div',{class:'estilos gama',role:'radiogroup','aria-label':T('cristal')},...todos),n=>todos[0].offsetWidth*1.08+8+n);
