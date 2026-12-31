@@ -6,7 +6,8 @@
 // Uso: INSTALAR.boton(elemento) prepara un botón (se oculta si la app ya está instalada); INSTALAR.alEntrar() en la presentación.
 // Los textos están en i18n.js (claves ins...). «|» en una clave = salto de línea dentro del dibujo.
 (function(){
-const WEB='gestal.greenleafdgn.com',URL_APP='https://'+WEB+'/';
+// La dirección en la que está abierta: la de GitHub mientras el dominio no esté activado (Julio, 31-12-2026); fuera de esas dos (simulador), la del dominio
+const WEB=/(^|\.)(greenleafdgn\.com|github\.io)$/.test(location.hostname)?(location.host+location.pathname.replace(/index\.html$/,'')).replace(/\/$/,''):'gestal.greenleafdgn.com',URL_APP='https://'+WEB+'/';
 const T=(k,v)=>I18N.t(k,v),ua=navigator.userAgent;
 const android=/Android/i.test(ua),ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const movil=/iPhone|iPod/.test(ua)||(android&&Math.min(screen.width,screen.height)<600);
