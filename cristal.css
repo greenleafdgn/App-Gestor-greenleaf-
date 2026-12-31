@@ -305,3 +305,9 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 :root.baja #conApps #acceso{margin-top:calc(var(--sep) - 5px)}
 :root.baja #conApps .orden{margin-top:calc(var(--sep) - 1px)}
 :root.baja #conApps :is(#lista,#lista.tope){margin-top:calc(var(--sep) - 5px)}
+/* «Todas las apps» en botones cuadrados, de tres en tres, como en la pantalla principal */
+.catalogo.botones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.catalogo.botones button{position:relative;flex-direction:column;justify-content:center;gap:6px;min-height:112px;padding:10px 12px;text-align:center;font-size:17px}
+.catalogo.botones button>span:nth-child(2){flex:0 1 auto;min-width:0;max-width:100%}
+.catalogo.botones button>span:last-child{position:absolute;top:8px;right:8px}
+@media(max-width:359px){.catalogo.botones button{font-size:14px;padding-inline:7px}}

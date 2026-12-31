@@ -294,7 +294,11 @@ function todasApps(){
   const pon=foco=>{quita.disabled=!fuera.size;ul.replaceChildren(...ordenadas().map((a,i)=>el('li',{},el('button',{type:'button','aria-pressed':String(fuera.has(a.id)),onclick(){if(!fuera.delete(a.id))fuera.add(a.id);pon(i)}},
       cubo(a),el('span',{},a.nombre),el('span',{html:fuera.has(a.id)?dib('bien'):'',style:'display:flex;width:24px;flex:none'})))));
     if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
-  pon();abreHoja(T('todasApps'),el('p',{},T('todasP')),porFilas(ul,()=>72),comoAnadir(quita))}
+  // Se ven como botones cuadrados, o en lista (Julio, 31-12-2026); se recuerda
+  const vista=el('button',{class:'red',type:'button',onclick(){D.vistaTodas=D.vistaTodas==='lista'?'cuadros':'lista';guarda();forma();ul.mide()}});
+  const forma=()=>{const c=D.vistaTodas!=='lista';ul.classList.toggle('botones',c);vista.innerHTML=dib(c?'lista':'cuadros');vista.setAttribute('aria-label',T(c?'verLista':'verCuadros'))};
+  porFilas(ul,()=>D.vistaTodas==='lista'?72:112);forma();
+  pon();abreHoja(T('todasApps'),el('div',{class:'orden'},el('p',{},T('todasP')),vista),ul,comoAnadir(quita))}
 $('todas').addEventListener('click',todasApps);
 function anadir(){
   paso('anadir',anadir);
