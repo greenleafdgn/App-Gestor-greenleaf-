@@ -202,7 +202,7 @@ function casillas(){
   cabe();
   const l=$('lista'),li=l.firstElementChild,antes=l.scrollTop,abajo=document.querySelector('.abajo'),raiz=document.documentElement;
   // La distancia se mide solo con todo a la vista, para que nada salte al filtrar o buscar
-  const todo=!busca&&filtro==='todas';if(todo){for(const v of ['--sep','--celda','--pie'])raiz.style.removeProperty(v)}
+  const todo=!busca&&filtro==='todas';if(todo){for(const v of ['--sep','--celda','--pie'])raiz.style.removeProperty(v);raiz.classList.remove('baja')}
   l.classList.remove('tope');l.style.maxHeight='';abajo.classList.remove('suelto');
   // El recuadro de «no hay apps» no se mete debajo de «Añadir apps»: se recoge o, si no cabe, el pie va detrás
   const v=$('vacio');v.classList.remove('junta');
@@ -212,13 +212,21 @@ function casillas(){
     boton=()=>innerHeight-abajo.offsetHeight+parseFloat(getComputedStyle(abajo).paddingTop),arriba=()=>l.getBoundingClientRect().top+scrollY;
   if(todo){
     // Seis distancias iguales (siete con el botón de instalar a la vista): cuatro entre los grupos, una encima de «Añadir apps» y otra debajo, hasta las redes (Julio, 30-12-2026)
-    const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,k=$('instalar').offsetHeight?7:6,libre=boton()-arriba()+(k-1)*g0;
+    const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,k=$('instalar').offsetHeight?7:6;
+    // Que quepan dos filas (Julio, 31-12-2026): si no caben, lo de en medio se hace más bajo (.baja); encabezado y pie, igual
+    const dos=m=>boton()-arriba()+(k-1)*g0-k*m+hueco>=2*((l.clientWidth-20)/3*.8+10);
+    if(!dos(14)){raiz.classList.add('baja');if(!dos(8))raiz.classList.remove('baja')}
+    const baja=raiz.classList.contains('baja'),aire=baja?8:14;paso=(alto=li.offsetHeight)+hueco;
     // En cuadros, si con las casillas hasta un quinto más bajas cabe otra fila, se bajan lo justo
+    const libre=boton()-arriba()+(k-1)*g0;
     if(l.classList.contains('cuadros')){
-      const sitio=libre-k*14+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/3));
+      const sitio=libre-k*aire+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/3));
       if(n>0){raiz.style.setProperty('--celda',Math.min(1,(sitio/n-hueco)/ancho).toFixed(3));alto=li.offsetHeight;paso=alto+hueco}}
-    const caben=Math.floor((libre-k*10+hueco)/paso);
-    if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/k)+'px')}
+    const caben=Math.floor((libre-k*(baja?6:10)+hueco)/paso);
+    if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/k)+'px')
+    // Con lo de en medio más bajo, las dos distancias de abajo (hasta «Añadir apps» y hasta las redes) quedan como las de arriba
+    if(baja&&l.children.length>3){const y=e=>e.getBoundingClientRect(),arr=y($('fichas').firstElementChild).top-y(document.querySelector('.cab')).bottom,aba=y($('anadir')).top-(y(l).top+2*paso-hueco);
+      if(arr>aba)raiz.style.setProperty('--sep',parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))-(arr-aba)/3.5+'px')}}
   const libre=boton()-(parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0)-arriba();
   if(l.offsetHeight<=libre+1)return;
   let n=Math.floor((libre+hueco+1)/paso);
@@ -277,6 +285,17 @@ function formulario(a,alGuardar){
     err),comoAnadir(el('button',{class:'bot azul',type:'submit',form:'datos'},T('guardar')))]}
 const mete=o=>{D.apps.push({id:nuevoId(),fecha:Date.now(),usos:0,fav:false,...o});guarda()};
 
+// Todas las apps en una pantalla, para quitar las que se marquen (Julio, 31-12-2026)
+function todasApps(){
+  paso('todas',todasApps);
+  const fuera=new Set,ul=el('ul',{class:'catalogo'}),quita=bot('quitar','rojo',()=>{
+    const idas=D.apps.map((a,i)=>[i,a]).filter(([,a])=>fuera.has(a.id));D.apps=D.apps.filter(a=>!fuera.has(a.id));guarda();cierra();
+    aviso(idas.length>1?T('quitadas',{n:idas.length}):T('quitada',{n:idas[0][1].nombre}),T('deshacer'),()=>{idas.forEach(([i,a])=>D.apps.splice(i,0,a));guarda();pinta()})});
+  const pon=foco=>{quita.disabled=!fuera.size;ul.replaceChildren(...ordenadas().map((a,i)=>el('li',{},el('button',{type:'button','aria-pressed':String(fuera.has(a.id)),onclick(){if(!fuera.delete(a.id))fuera.add(a.id);pon(i)}},
+      cubo(a),el('span',{},a.nombre),el('span',{html:fuera.has(a.id)?dib('bien'):'',style:'display:flex;width:24px;flex:none'})))));
+    if(foco!==undefined)ul.children[foco].firstChild.focus({preventScroll:true})};
+  pon();abreHoja(T('todasApps'),el('p',{},T('todasP')),porFilas(ul,()=>72),comoAnadir(quita))}
+$('todas').addEventListener('click',todasApps);
 function anadir(){
   paso('anadir',anadir);
   const boton=c=>{const b=el('button',{type:'button',onclick(){
