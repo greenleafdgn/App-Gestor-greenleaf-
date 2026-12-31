@@ -313,3 +313,31 @@ body #insV .num{left:14px;top:14px;background:var(--luz,url(cristal/pieza-gota.w
 /* Las marcadas para quitar, del mismo rojo que «Quitar de Gestal» (Julio, 31-12-2026) */
 .catalogo.quitables button[aria-pressed=true]{--tapa:initial;--maciza:100%;--azul1:#d02c28;--azul:#c92622;--brillo:#ff7a4d;--enazul:#fff}
 .simple .catalogo.quitables button[aria-pressed=true]{background:#c92622 border-box}
+/* En la tablet, Gestal llena la pantalla, de pie y tumbada (Julio, 31-12-2026). Las clases las pone tablet.js; el móvil no cambia */
+.tablet .col{max-width:none;padding-inline:max(24px,env(safe-area-inset-left))}
+/* El encabezado ocupa todo el ancho, con el nombre y los cubos juntos en el centro */
+.tablet .cab{padding-inline:max(18px,calc(50% - 190px))}
+.tablet #lista.cuadros{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+.tablet .tira{--l:112px}
+:root.tablet.baja .tira{--l:96px}
+.tablet .catalogo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tablet .catalogo.botones{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.tablet .estilos{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tablet #aviso{max-width:520px}
+/* Tumbada: a la izquierda el encabezado, los filtros, el buscador y el acceso rápido; a la derecha, tus apps */
+.apaisada body>.col{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;column-gap:28px;height:100dvh;min-height:0;padding-top:max(14px,env(safe-area-inset-top))}
+.apaisada body>.col>main,.apaisada #conApps:not([hidden]){display:contents}
+.apaisada .cab{grid-area:1/1;padding-inline:18px}
+.apaisada #fichas{grid-area:2/1;min-width:0;margin-top:8px;margin-bottom:-6px}
+.apaisada #instalar{grid-area:3/1}
+.apaisada .busca{grid-area:4/1;margin-top:14px}
+.apaisada #conApps #acceso{grid-area:5/1/7/2;min-width:0;align-self:start;margin-top:12px}
+.apaisada #conApps .orden{grid-area:1/2;align-self:start;margin-top:4px}
+.apaisada #conApps #lista{grid-area:1/2/7/3;min-height:0;overflow-y:auto;align-content:start;margin:68px 0 0;padding:0 2px 8px;scrollbar-width:none}
+.apaisada #vacio{grid-area:1/2/7/3;align-self:start;margin-top:68px}
+.apaisada #conApps .tira{--l:calc((100cqw - 24px)/4)}
+.apaisada #conApps #lista.cuadros{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}
+.apaisada .orden{height:56px}
+.apaisada body>.col>.abajo{grid-area:7/1/8/3;position:static}
+.apaisada .abajo::before{display:none}
+.apaisada .abajo footer{padding-top:6px}

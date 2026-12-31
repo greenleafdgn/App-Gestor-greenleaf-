@@ -190,7 +190,11 @@ function nombres(){
   while((q=q.filter(x=>x.px>10&&x.n.getBoundingClientRect().bottom>x.c.getBoundingClientRect().bottom-x.pie+1)).length)q.forEach(x=>x.n.style.fontSize=(x.px-=.5)+'px')}
 // Sin casillas cortadas abajo y con la misma distancia entre los grupos, hasta «Añadir apps» incluido (--sep).
 // «Mis apps» enseña solo filas enteras y, si hay más, se deslizan dentro, fila a fila
-function filas(){casillas();iguala();nombres()}
+function filas(){
+  // La tablet tumbada va en dos columnas y la lista se desliza sola: no hay que medir filas (cristal.css)
+  if(document.documentElement.classList.contains('apaisada')){cabe();const r=document.documentElement;for(const v of ['--sep','--celda','--pie'])r.style.removeProperty(v);r.classList.remove('baja');
+    $('lista').classList.remove('tope');$('lista').style.maxHeight='';document.querySelector('.abajo').classList.remove('suelto');return nombres()}
+  casillas();iguala();nombres()}
 // Los redondeos y el alto del pie dejan unos píxeles de diferencia entre lo de encima y lo de debajo de «Añadir apps»: se reparten
 function iguala(){
   if(busca||filtro!=='todas')return;
@@ -214,18 +218,20 @@ function casillas(){
     // Seis distancias iguales (siete con el botón de instalar a la vista): cuatro entre los grupos, una encima de «Añadir apps» y otra debajo, hasta las redes (Julio, 30-12-2026)
     const g0=parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0,k=$('instalar').offsetHeight?7:6;
     // Que quepan dos filas (Julio, 31-12-2026): si no caben, lo de en medio se hace más bajo (.baja); encabezado y pie, igual
-    const dos=m=>boton()-arriba()+(k-1)*g0-k*m+hueco>=2*((l.clientWidth-20)/3*.8+10);
+    // Cuántas casillas van por fila: tres en el móvil, más en la tablet
+    const col=l.classList.contains('cuadros')?getComputedStyle(l).gridTemplateColumns.split(' ').length:3;
+    const dos=m=>boton()-arriba()+(k-1)*g0-k*m+hueco>=2*((l.clientWidth-10*(col-1))/col*.8+10);
     if(!dos(14)){raiz.classList.add('baja');if(!dos(8))raiz.classList.remove('baja')}
     const baja=raiz.classList.contains('baja'),aire=baja?8:14;paso=(alto=li.offsetHeight)+hueco;
     // En cuadros, si con las casillas hasta un quinto más bajas cabe otra fila, se bajan lo justo
     const libre=boton()-arriba()+(k-1)*g0;
     if(l.classList.contains('cuadros')){
-      const sitio=libre-k*aire+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/3));
+      const sitio=libre-k*aire+hueco,n=Math.min(Math.floor(sitio/(ancho*.8+hueco)),Math.ceil(l.children.length/col));
       if(n>0){raiz.style.setProperty('--celda',Math.min(1,(sitio/n-hueco)/ancho).toFixed(3));alto=li.offsetHeight;paso=alto+hueco}}
     const caben=Math.floor((libre-k*(baja?6:10)+hueco)/paso);
     if(caben>0)raiz.style.setProperty('--sep',Math.min(30,(libre-caben*paso+hueco)/k)+'px')
     // Con lo de en medio más bajo, las dos distancias de abajo (hasta «Añadir apps» y hasta las redes) quedan como las de arriba
-    if(baja&&l.children.length>3){const y=e=>e.getBoundingClientRect(),arr=y($('fichas').firstElementChild).top-y(document.querySelector('.cab')).bottom,aba=y($('anadir')).top-(y(l).top+2*paso-hueco);
+    if(baja&&l.children.length>col){const y=e=>e.getBoundingClientRect(),arr=y($('fichas').firstElementChild).top-y(document.querySelector('.cab')).bottom,aba=y($('anadir')).top-(y(l).top+2*paso-hueco);
       if(arr>aba)raiz.style.setProperty('--sep',parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))-(arr-aba)/3.5+'px')}}
   const libre=boton()-(parseFloat(getComputedStyle(raiz).getPropertyValue('--sep'))||0)-arriba();
   if(l.offsetHeight<=libre+1)return;
